@@ -4,9 +4,9 @@ The intention for this document is for it to be a foundation and a starting poin
 
 May this lead to better communication, tighter collaboration, and beautiful outcomes for all.
 
-\- @pospi, April 2019
+\- [@pospi](https://github.com/pospi), April 2019
 
-*(Incidentally, I'm not sure of the correct location to file this so it may move; but I'll keep a link to the new content here if it does. @thedavidmeister, @willemolding, @philipbeadle or anyone else who may have strong feelings about a better place for this- please feel free to copy it into an appropriate location within the Holochain project wiki or elsewhere.)*
+*(Incidentally, I'm not sure of the correct location to file this so it may move; but I'll keep a link to the new content here if it does. [@thedavidmeister](https://github.com/thedavidmeister), [@willemolding](https://github.com/willemolding), [@philipbeadle](https://github.com/philipbeadle) or anyone else who may have strong feelings about a better place for this- please feel free to copy it into an appropriate location within the Holochain project wiki or elsewhere.)*
 
 
 
@@ -50,11 +50,11 @@ The github accounts & names I have tagged here are simply those I managed to loc
 
 
 
-**[HoloREA](https://github.com/holo-rea/)** - @pospi, @sqykly
+**[HoloREA](https://github.com/holo-rea/)** - [@pospi](https://github.com/pospi), [@sqykly](https://github.com/sqykly)
 
 - two developers currently avoiding paid work to build this system; and hopefully creating future work for themselves in the process
-- consulting with @bhaugen & @fosterlynn on protocol & implementation
-- Bob & Lynn also collaborating with other open-source teams: @Luandro on Scuttlebutt REA project, @ivanminutillo & @mayel on ActivityPub REA project, various others on forks of the original Django-based NRP, such as [LearnDeep Milwaukee](https://github.com/LearnDeepMilwaukee/valuenetwork)
+- consulting with [@bhaugen](https://github.com/bhaugen) & [@fosterlynn](https://github.com/fosterlynn) on protocol & implementation
+- Bob & Lynn also collaborating with other open-source teams: [@Luandro](https://github.com/Luandro) on Scuttlebutt REA project, [@ivanminutillo](https://github.com/ivanminutillo) & [@mayel](https://github.com/mayel) on ActivityPub REA project, various others on forks of the original Django-based NRP, such as [LearnDeep Milwaukee](https://github.com/LearnDeepMilwaukee/valuenetwork)
 - providing development effort & expert advice
 
 
@@ -66,11 +66,11 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - interested in providing ongoing financial support to developers working on commons projects, especially "meta-level" projects for the ecosystem
 
 
-**Peer7** - Colin Stewart, @dukejones
+**Peer7** - Colin Stewart, [@dukejones](https://github.com/dukejones)
 
 - goals: build the resource economy, fix the soil
 - legal entity (likely domiciled in Gibraltar) to protect IP ownership. Aims to use the Cryptographic Autonomy License, [Peer Production License](https://wiki.p2pfoundation.net/Peer_Production_License) or similar to safeguard IP. Looking to La Via Campesina as benchmark of board calibre.
-- **DirectHarvest** is current project in the works: P2P market maker for agricultural producers. Structured as a for-profit C-corp. **Peer7** will license software to **DirectHarvest** via one of the above licenses. @dukejones currently on board as lead developer, working on upgrading UI to GraphQL for eventual migration to HoloREA backend.
+- **DirectHarvest** is current project in the works: P2P market maker for agricultural producers. Structured as a for-profit C-corp. **Peer7** will license software to **DirectHarvest** via one of the above licenses. [@dukejones](https://github.com/dukejones) currently on board as lead developer, working on upgrading UI to GraphQL for eventual migration to HoloREA backend.
 - future project lined up with Mwamba Mining (Gold industry)
 - primarily interested in `planning` & `observation` layers
 - currently contributing future financial support by way of **DirectHarvest** equity
@@ -78,7 +78,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - will provide development assistance once current client/server backend has been launched
 
 
-**[Metavents](https://www.metavents.com/)** - @metavents @samboyall
+**[Metavents](https://www.metavents.com/)** - [@metavents](https://github.com/metavents) [@samboyall](https://github.com/samboyall)
 
 - goals: make events sustainable and a force for social good
 - creating an event management and disaster recovery platform (the two areas are basically attacking the same problems)
@@ -86,7 +86,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - interested in lending financial and development support
 
 
-**[Humm.earth](https://humm.earth/)** - Belinda Noakes, Nick Mitchell, @forcize, @delroh, @nmitch17
+**[Humm.earth](https://humm.earth/)** - Belinda Noakes, Nick Mitchell, [@forcize](https://github.com/forcize), [@delroh](https://github.com/delroh), [@nmitch17](https://github.com/nmitch17)
 
 - goals: champion story as a driving force in the value creation process
 - creating a blogging & storytelling platform
@@ -95,7 +95,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - interested in lending development support when it becomes relevant, if necessary
 
 
-**[Hylo](https://www.hylo.com/)** - @lorenjohnson
+**[Hylo](https://www.hylo.com/)** - [@lorenjohnson](https://github.com/lorenjohnson)
 
 - goals: help communities self-organise
 - creating an open-source community management and communication platform
@@ -113,7 +113,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - hoping to be an early adopter / tester
 
 
-**[BuildSort](https://buildsort.com/)** - @RyanHow
+**[BuildSort](https://buildsort.com/)** - [@RyanHow](https://github.com/RyanHow)
 
 - goals: disrupt and open up the construction industry supply chain, make the process of planning and building more streamlined and less risky
 - proprietary platform
@@ -121,7 +121,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - hoping to be an early adopter / tester
 
 
-**[RedGrid](https://redgrid.io/)** - @redgridone
+**[RedGrid](https://redgrid.io/)** - [@redgridone](https://github.com/redgridone)
 
 - goals: create a sustainable alternative to Big Energy
 - building distributed energy trading systems, using a mutual credit approach coupled with IoT to intelligently distribute energy across microgrids
@@ -130,7 +130,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - hoping to be an early adopter / tester
 
 
-**[WebCivics](http://webcivics.org/)** - @mediaprophet
+**[WebCivics](http://webcivics.org/)** - [@mediaprophet](https://github.com/mediaprophet)
 
 - goals: make the semantic web & Holochain best friends, build the knowledge economy, enable decentralised collaboration
 - connections with ISOC and possibility of extremely robust legal vessel for IP (110 chapters in 6 continents)
@@ -148,7 +148,7 @@ It is of really no consequence to the HoloREA team who develops which modules an
 
 For those groups already working on such legal protections, what is known about their efforts is detailed above. The hope is that some of these groups can collaborate and share learnings as they forge new territory into the legal system. In any case, the first one to get their ducks in order and offer something appropriate will likely become holder of the HoloREA IP.
 
-@artbrock tells me the Holochain Foundation could be used as a fallback copyright holder in the event of unforseen delays and complications, though it's stewarded by a loose handshake agreement.
+[@artbrock](https://github.com/artbrock) tells me the Holochain Foundation could be used as a fallback copyright holder in the event of unforseen delays and complications, though it's stewarded by a loose handshake agreement.
 
 The organisational nature of some groups has been denoted to best efforts in order to assist with the license reasoning process, though much is still unknown.
 
@@ -193,7 +193,7 @@ One common use of the `agent` module is to have application-specific behaviour i
 
 ### `group-agent`
 
-An additional area of functionality to provide is that of group agent behaviours. @bhaugen has put up some thoughts [here](https://pad.disroot.org/p/how-group-agents-work) on how such agents must behave in regard to access control and authorisation; essentially the functionality comes down to being able to act on another agent's behalf (eg. a CMO being able to make media-related decisions on behalf of a company).
+An additional area of functionality to provide is that of group agent behaviours. [@bhaugen](https://github.com/bhaugen) has put up some thoughts [here](https://pad.disroot.org/p/how-group-agents-work) on how such agents must behave in regard to access control and authorisation; essentially the functionality comes down to being able to act on another agent's behalf (eg. a CMO being able to make media-related decisions on behalf of a company).
 
 It is unknown whether this behaviour should be rolled into the `agent` module, or provided as a separate independent addon. As such, it is listed as `group-agent` since it is easier combined than separated.
 
@@ -251,7 +251,7 @@ Despite the importance of this feature it is a low priority for the HoloREA dev 
 
 Good places to start searching for common vocabs are https://lov.linkeddata.es/dataset/lov and http://linkeddata.org/data-sets.
 
-We're looking to recommendations for what the best general-purpose ontologies for different classifications might be, for example http://www.productontology.org/ for *Resource*s. *(@fosterlynn if there are issues in VF for these, please link!)*
+We're looking to recommendations for what the best general-purpose ontologies for different classifications might be, for example http://www.productontology.org/ for *Resource*s. *([@fosterlynn](https://github.com/fosterlynn) if there are issues in VF for these, please link!)*
 
 
 ### `CFAs`
@@ -276,12 +276,12 @@ Further reading:
 
 Pretty much every element outlined above needs an ability for users to comment on it, negotiate & generally discuss things. An abstract "comments" module could easily service this functionality with the correct architecture.
 
-@pospi has already started work on this as a learning exercise in [holo-threaded-comments](https://github.com/pospi/holo-threaded-comments/), but it has been decided that their efforts are better spent on stewarding HoloREA. Thus, someone else needs to take on the responsibility of this work. *(@lorenjohnson? Is there some existing work in Hylo's suite that its features could be merged into? Perhaps collaboration with @forcize, @delroh, @nmitch17 of Humm? We should do a design session / issue thread to merge @pospi's plans with your features.)*
+[@pospi](https://github.com/pospi) has already started work on this as a learning exercise in [holo-threaded-comments](https://github.com/pospi/holo-threaded-comments/), but it has been decided that their efforts are better spent on stewarding HoloREA. Thus, someone else needs to take on the responsibility of this work. *([@lorenjohnson](https://github.com/lorenjohnson)? Is there some existing work in Hylo's suite that its features could be merged into? Perhaps collaboration with [@forcize](https://github.com/forcize), [@delroh](https://github.com/delroh), [@nmitch17](https://github.com/nmitch17) of Humm? We should do a design session / issue thread to merge [@pospi](https://github.com/pospi)'s plans with your features.)*
 
 
 ### File uploads
 
-@RyanHow has started on this at [file-storage-zome](https://github.com/holochain/file-storage-zome), and recently announced that it has official support from the HDK developers and will become a community effort (hence the repo location). Community hangs out in the [app-file-storage](https://chat.holochain.org/appsup/channels/app-file-storage) room on the Holochain Mattermost.
+[@RyanHow](https://github.com/RyanHow) has started on this at [file-storage-zome](https://github.com/holochain/file-storage-zome), and recently announced that it has official support from the HDK developers and will become a community effort (hence the repo location). Community hangs out in the [app-file-storage](https://chat.holochain.org/appsup/channels/app-file-storage) room on the Holochain Mattermost.
 
 
 ## UI modules
@@ -305,14 +305,14 @@ See also https://github.com/valueflows/vf-apps.
 
 ## UI apps
 
-Beyond modules, there are also some fully-featured apps in the works which may have common characteristics and opportunities for re-use. There is some ongoing thought between @pospi, @ivanminutillo and @lorenjohnson about how to structure UI toolkits, with the last documented thoughts between @pospi and @ivanminutillo [available here](https://github.com/django-rea/rea-app/wiki/UI-Component-Architecture).
+Beyond modules, there are also some fully-featured apps in the works which may have common characteristics and opportunities for re-use. There is some ongoing thought between [@pospi](https://github.com/pospi), [@ivanminutillo](https://github.com/ivanminutillo) and [@lorenjohnson](https://github.com/lorenjohnson) about how to structure UI toolkits, with the last documented thoughts between [@pospi](https://github.com/pospi) and [@ivanminutillo](https://github.com/ivanminutillo) [available here](https://github.com/django-rea/rea-app/wiki/UI-Component-Architecture).
 
-*(@bhaugen @ivanminutillo - please add feature breakdown of Shroom and any other planned apps that may provide general-purpose functionality!)*
+*([@bhaugen](https://github.com/bhaugen) [@ivanminutillo](https://github.com/ivanminutillo) - please add feature breakdown of Shroom and any other planned apps that may provide general-purpose functionality!)*
 
 
 ### inventory management
 
-A key aspect in many systems, even outside of the production & supply chain space. **Metavents** & **DirectHarvest** certainly both have inventory management capabilities planned as part of their suite of apps, and @ivanminutillo's 'Shroom' app already has this feature.
+A key aspect in many systems, even outside of the production & supply chain space. **Metavents** & **DirectHarvest** certainly both have inventory management capabilities planned as part of their suite of apps, and [@ivanminutillo](https://github.com/ivanminutillo)'s 'Shroom' app already has this feature.
 
 There is likely much opportunity for cross-collaboration on UI kits.
 
@@ -363,7 +363,7 @@ This matrix can help us to inform the relative priority and importance of differ
 
 Unless indicated otherwise above, all modules are currently being developed by the HoloREA team. There are some informal offers for assistance from a handful of community members, but regardless we are a small and understaffed team given the task ahead.
 
-Our hope is that other groups will take on the responsibility of engineering some modules and drive their development with 'external' (hoping this term loses all meaning) involvement from *us*, not the other way around. @pospi has put some suggestions in the below table where stewardship seems appropriate to them.
+Our hope is that other groups will take on the responsibility of engineering some modules and drive their development with 'external' (hoping this term loses all meaning) involvement from *us*, not the other way around. [@pospi](https://github.com/pospi) has put some suggestions in the below table where stewardship seems appropriate to them.
 
 | Stewards   |           |
 |:-----------|:----------|
@@ -388,7 +388,7 @@ Our hope is that other groups will take on the responsibility of engineering som
 
 These last couple of weeks have been a lot of information to process and a lot of conversations to have, and it will take some time to convey all our individual understandings and cohere into action. We will probably need to have some community meetings to connect and strategise (I imagine Commons Engine will coordinate that). It all begs the question- can we augment these coordination activities to make them easier, and also scale them to work in larger group sizes? How do we create a management system for global-scale collaboration?
 
-...yeah, it's obvious I've been talking with @mediaprophet and other semantic web people, because the answer I have is that [there's an ontology for that](http://stratml.us/).
+...yeah, it's obvious I've been talking with [@mediaprophet](https://github.com/mediaprophet) and other semantic web people, because the answer I have is that [there's an ontology for that](http://stratml.us/).
 
 Ideally, this gives us an avenue towards collaborating with not just Holochain but communities outside of it. How can we do an integration between Hylo and [Solid](https://solid.inrupt.com/)? How can we make Holochain semantic web compatible? If we can join those two communities, potentially we can get SemWeb people and Holochain people contributing in each other's spaces&mdash; we can certainly get SemWeb people contributing to ValueFlows, because that's where it originated and all the core members come from a SemWeb background.
 
@@ -398,7 +398,7 @@ Possible steps forward:
 2. Implement a Solid server as a Holochain zome (seems simple, just HTTP verbs and RDF storage; you'd have to allow raw HTTP through the zome API though). This would also provide a foundation to enable the simple and speedy creation of various `ontology` DHTs.
 3. Connect the Holochain "collaboration database" to the global network of existing Solid PODs, allowing anyone to pick and choose where to store their data (at zero effort).
 4. Show other devs how to interact with it and encourage others to contribute.
-5. Build interfaces around managing this data and launch some kind of awesome global collaboration platform. @rushkoff is always saying, *"find the others"*. Tools like this should be in everyone's contacts database.
+5. Build interfaces around managing this data and launch some kind of awesome global collaboration platform. [@rushkoff](https://github.com/rushkoff) is always saying, *"find the others"*. Tools like this should be in everyone's contacts database.
 6. Extend with other ontologies to enhance functionality; specifically intersections between users, locations, projects & concepts / 'hashtags'. The importance of this kind of "ecosystem mapping" tool keeps repeatedly coming up for me in a variety of contexts lately.
 
 Just some hair-brained suggestions. All comment, improvement & thoughts welcome. Please feel free to update this page directly and to use [this project's issues](https://github.com/holo-rea/ecosystem/issues) to debate topics, ask questions or coordinate with other contributors. You can also clone this wiki as a git repo for editing via `git@github.com:holo-rea/ecosystem.wiki.git`.
