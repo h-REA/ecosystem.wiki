@@ -91,9 +91,10 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - goals: champion story as a driving force in the value creation process
 - creating a blogging/media & storytelling platform. 
 - distributed CMS and website builder
-- Patreon-like financial mixin
-- Creation economy and currency
+- Patreon-like funding mixin (currently talking to Colin and DirectHarvest about this)
+- Creation economy and currency - tracking value and funding flows from intention to impact 
 - currently working towards 3 month beta (basic blogging app), HoloREA / economy stuff comes after that
+- working on legal frameworks, licensing and IP with our legal team and liasing with David Atkinson from Holochain. 
 - primarily interested in `planning` layer & agreement-forming tools
 - interested in lending development support when it becomes relevant, if necessary
 
