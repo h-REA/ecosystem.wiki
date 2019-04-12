@@ -69,8 +69,8 @@ The github accounts & names I have tagged here are simply those I managed to loc
 **Peer7** - Colin Stewart, [@dukejones](https://github.com/dukejones)
 
 - goals: build the resource economy, fix the soil
-- legal entity (likely domiciled in Gibraltar) to protect IP ownership. Aims to use the Cryptographic Autonomy License, [Peer Production License](https://wiki.p2pfoundation.net/Peer_Production_License) or similar to safeguard IP. Looking to La Via Campesina as benchmark of board calibre.
-- **DirectHarvest** is current project in the works: P2P market maker for agricultural producers. Structured as a for-profit C-corp. **Peer7** will license software to **DirectHarvest** via one of the above licenses. [@dukejones](https://github.com/dukejones) currently on board as lead developer, working on upgrading UI to GraphQL for eventual migration to HoloREA backend.
+- legal entity to protect IP ownership. Aims to use the Cryptographic Autonomy License, [Peer Production License](https://wiki.p2pfoundation.net/Peer_Production_License) or similar to safeguard IP. Looking to La Via Campesina as benchmark of board calibre.
+- **DirectHarvest** is current project in the works: P2P market maker for natural resources. Structured as a for-profit C-corp. **Peer7** will license software to **DirectHarvest** via one of the above licenses. [@dukejones](https://github.com/dukejones) currently on board as lead developer, working on upgrading UI to GraphQL for eventual migration to HoloREA backend.
 - future project lined up with Mwamba Mining (Gold industry)
 - primarily interested in `planning` & `observation` layers
 - currently contributing future financial support by way of **DirectHarvest** equity
