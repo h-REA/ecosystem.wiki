@@ -401,4 +401,6 @@ Possible steps forward:
 5. Build interfaces around managing this data and launch some kind of awesome global collaboration platform. [@rushkoff](https://github.com/rushkoff) is always saying, *"find the others"*. Tools like this should be in everyone's contacts database.
 6. Extend with other ontologies to enhance functionality; specifically intersections between users, locations, projects & concepts / 'hashtags'. The importance of this kind of "ecosystem mapping" tool keeps repeatedly coming up for me in a variety of contexts lately.
 
-Just some hair-brained suggestions. All comment, improvement & thoughts welcome. Please feel free to update this page directly and to use [this project's issues](https://github.com/holo-rea/ecosystem/issues) to debate topics, ask questions or coordinate with other contributors. You can also clone this wiki as a git repo for editing via `git@github.com:holo-rea/ecosystem.wiki.git`.
+Just some hair-brained suggestions. All comment, improvement & thoughts welcome. Please feel free to update this page directly and to use [this project's issues](https://github.com/holo-rea/ecosystem/issues) to debate topics, ask questions or coordinate with other contributors.
+
+You can also clone this wiki as a git repo for editing via `git@github.com:holo-rea/ecosystem.wiki.git` and subscribe to its feed at `https://github.com/holo-rea/ecosystem/wiki.atom`.
