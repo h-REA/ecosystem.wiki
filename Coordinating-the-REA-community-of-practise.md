@@ -89,7 +89,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 **[Humm.earth](https://humm.earth/)** - Nick Haslem, Belinda Noakes, Nick Mitchell, [@forcize](https://github.com/forcize), [@delroh](https://github.com/delroh), [@nmitch17](https://github.com/nmitch17)
 
 - goals: champion story as a driving force in the value creation process
-- creating a blogging/media & storytelling platform. 
+- creating a publishing & storytelling platform. 
 - distributed CMS and website builder
 - Patreon-like funding mixin (currently talking to Colin and Peer7 about this)
 - Creation economy and currency - tracking value and funding flows from intention to impact 
