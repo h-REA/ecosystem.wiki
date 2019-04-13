@@ -182,7 +182,7 @@ VF will also continue to maintain its RDF-based standard at its core.  And will 
 
 *(...and possibly outside it.)*
 
-Given Holochain's modular design philosophy, it is worth defining our current thinking around which distinct and independent modules should be created as part of our economic toolkit.
+Given Holochain's modular design philosophy, it is worth defining our current thinking around which distinct and independent modules should be created as part of our economic toolkit.  Note: This current thinking has not been validated in practice, so will likely evolve.
 
 Zomes appear to us to be the most appropriate fundamental building block, as they can be combined into other DHTs or wrapped in some simple DNA config and deployed as DHTs of their own. This gives integrators the greatest flexibility in how they architect and deploy their own projects.
 
@@ -203,7 +203,7 @@ It is unknown whether this behaviour should be rolled into the `agent` module, o
 
 ### `observation`
 
-This is the 'bottom' layer of the REA vocabulary and records observed details about the real world into an economic ledger. It includes:
+This is the 'bottom' layer of the REA vocabulary and records observed details about the real world into an economic ledger.  This is the 'operational' layer. It includes:
 
 - *Resource*s (the 'things' in the economy) & *Event*s (which track when *Resource*s are manipulated by *Agent*s)
 - *Transfer*s & *Exchange*s (which combine *Event*s to move resources between *Agent*s)
@@ -211,7 +211,7 @@ This is the 'bottom' layer of the REA vocabulary and records observed details ab
 - The *ResourceSpecification*s which define the behaviour of various categories of *Resource*s, and *Action*s which define the behavioural characteristics of different *Event*s
     - *(note: logically present in `knowledge` layer, but need to be provided at this point in the system in order to avoid unnecessary coupling of `observation`)*
 
-Any application implementing REA requires this module to function.
+Any application implementing REA as operational software requires this module to function.
 
 ### `planning`
 
@@ -223,9 +223,9 @@ The next layer 'up' is `planning`, which allows *Agent*s to map out future event
 - *ExchangeAgreement*s (which combine *Commitment*s to swap resources between *Agent*s)
 - There are also some experimental structures such as *Plan*, which allows *Agent*s to group related *Event*s, *Commitment*s, *Process*es etc into logical units for managing.
 
-Note that not all organisations use *Intent*s- in more open & decentralised groups, often all work is modelled as publicly visible *Process*es and *Agent*s need merely *Commit* to the *Process* directly.
+Note that not all organisations use *Intent*s - if an organization plans with no need to seek matches for *Intent*s because the committing agents are pre-agreed, then planning can be done with just *Commitment*s.
 
-The `planing` module requires the `observation` module in order to function, as apps requiring planning must also necessarily include an ability to track the real-world events working toward those plans.
+The `planning` module will be often used with the `observation` module for operational apps, as most organizations combine these functions, planning their work then recording the actual work.  The `planning` module could be used by itself for such applications as intent matching, budgeting, etc.
 
 ### `knowledge`
 
@@ -236,7 +236,7 @@ The 'top' layer of the ValueFlows vocabulary provides functionality for complex 
 
 Thus, this module provides an ability to create repeatable "blueprints" from planning & events undertaken in 'lower' modules, as well as deploying patterns to follow in the form of *Intent*s, *Commitment*s & *Event*s in order to complete different tasks.
 
-`knowledge` requires both `planning` and `observation` in order to provide its services.
+If an organization wants to plan from recipe (for repeatable production or business processes), then this module will be needed along with `planning`.  If an app provides a facility for say open recipe creation, this module should be sufficient.
 
 
 
