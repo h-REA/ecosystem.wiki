@@ -53,7 +53,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 **[HoloREA](https://github.com/holo-rea/)** - [@pospi](https://github.com/pospi), [@sqykly](https://github.com/sqykly)
 
 - two developers currently avoiding paid work to build this system; and hopefully creating future work for themselves in the process
-- consulting with [@bhaugen](https://github.com/bhaugen) & [@fosterlynn](https://github.com/fosterlynn) on protocol & implementation
+- consulting with [@bhaugen](https://github.com/bhaugen) & [@fosterlynn](https://github.com/fosterlynn) on protocol & implementation ([Mikorizal Software](http://mikorizal.org))
 - Bob & Lynn also collaborating with other open-source teams: [@Luandro](https://github.com/Luandro) on Scuttlebutt REA project, [@ivanminutillo](https://github.com/ivanminutillo) & [@mayel](https://github.com/mayel) on ActivityPub REA project, various others on forks of the original Django-based NRP, such as [LearnDeep Milwaukee](https://github.com/LearnDeepMilwaukee/valuenetwork), [FairCoop/Bank of the Commons](https://github.com/FreedomCoop/valuenetwork)
 - providing development effort & expert advice
 
@@ -260,9 +260,9 @@ We're looking to recommendations for what the best general-purpose ontologies fo
 
 ### `CFAs`
 
-*[Conversations for Action](https://valueflo.ws/introduction/cfa.html)* is a framework which describes a simple state machine to model the process of *Agent*s coming to agreement about a task to be performed.
+*[Conversations for Action](https://valueflo.ws/introduction/cfa.html)* is a framework which describes a simple state machine to model the process of *Agent*s coming to agreement about a task to be performed.  VF intends to also extend this for multi-party agreements.
 
-Though separate from ValueFlows, the intention of the module in VF terms is to enable *Agent*s to agree upon the *Commitment*s they will make together in order to satisfy an *Intent* or *ExchangeAgreement*. We feel the best way to implement this is in a decoupled fashion such that the input flows are referenced by ID; however it may be necessary to include the `CFAs` module within the same DHT as the `planning` in order to validate that an agreement has been met before *Commitment*s can be made. Further investigation is needed.
+Though not defined yet in ValueFlows, the intention of the module in VF terms is to enable *Agent*s to agree upon the *Commitment*s they will make together in order to satisfy an *Intent* or *ExchangeAgreement*. We feel the best way to implement this is in a decoupled fashion such that the input flows are referenced by ID; however it may be necessary to include the `CFAs` module within the same DHT as the `planning` in order to validate that an agreement has been met before *Commitment*s can be made. Further investigation is needed.
 
 
 ### Compositional smart contracts
