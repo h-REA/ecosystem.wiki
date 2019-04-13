@@ -54,7 +54,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 
 - two developers currently avoiding paid work to build this system; and hopefully creating future work for themselves in the process
 - consulting with [@bhaugen](https://github.com/bhaugen) & [@fosterlynn](https://github.com/fosterlynn) on protocol & implementation
-- Bob & Lynn also collaborating with other open-source teams: [@Luandro](https://github.com/Luandro) on Scuttlebutt REA project, [@ivanminutillo](https://github.com/ivanminutillo) & [@mayel](https://github.com/mayel) on ActivityPub REA project, various others on forks of the original Django-based NRP, such as [LearnDeep Milwaukee](https://github.com/LearnDeepMilwaukee/valuenetwork)
+- Bob & Lynn also collaborating with other open-source teams: [@Luandro](https://github.com/Luandro) on Scuttlebutt REA project, [@ivanminutillo](https://github.com/ivanminutillo) & [@mayel](https://github.com/mayel) on ActivityPub REA project, various others on forks of the original Django-based NRP, such as [LearnDeep Milwaukee](https://github.com/LearnDeepMilwaukee/valuenetwork), [FairCoop/Bank of the Commons](https://github.com/FreedomCoop/valuenetwork)
 - providing development effort & expert advice
 
 
@@ -152,7 +152,7 @@ It is of really no consequence to the HoloREA team who develops which modules an
 
 For those groups already working on such legal protections, what is known about their efforts is detailed above. The hope is that some of these groups can collaborate and share learnings as they forge new territory into the legal system. In any case, the first one to get their ducks in order and offer something appropriate will likely become holder of the HoloREA IP.
 
-[@artbrock](https://github.com/artbrock) tells me the Holochain Foundation could be used as a fallback copyright holder in the event of unforseen delays and complications, though it's stewarded by a loose handshake agreement.
+[@artbrock](https://github.com/artbrock) tells us the Holochain Foundation could be used as a fallback copyright holder in the event of unforseen delays and complications, though it's stewarded by a loose handshake agreement.
 
 The organisational nature of some groups has been denoted to best efforts in order to assist with the license reasoning process, though much is still unknown.
 
@@ -160,13 +160,13 @@ The organisational nature of some groups has been denoted to best efforts in ord
 
 
 
-## Status of the ValueFlows protocol
+## Status of the ValueFlows (VF) protocol
 
-The VF community **very much** want the input and questions of end-users interested in building applications which conform to the spec. The general rule with ValueFlows is that they do not do *'build it and they will come'*, and the direction of the protocol is mostly driven by application demand.
+The VF core vocabulary is an implementation of the [REA (Resource-Event-Agent) model](https://valueflo.ws/appendix/rea.html), along with several software experiments. But, the VF community **very much** want the input and questions of end-users interested in building applications which conform to the spec. The general rule with ValueFlows is that they do not do *'build it and they will come'*, and the roadmap of the protocol is mostly driven by application demand.
 
 If there is something you are struggling to model that you believe is missing, it is recommended to file an issue in the [official repository](https://github.com/valueflows/valueflows/issues). Either you improve the standard or you learn how to model what you require and contribute documentation for others- win/win. To simply hang out and connect with the ValueFlows community or fire questions at them, their [Gitter chatroom](https://gitter.im/valueflows/welcome) is the best place to find them.
 
-The standard is continually evolving, but the core is solid enough to depend upon (unstable elements noted in each module's description). The current effort is to tie off all loose ends and decide how things look in [GraphQL](https://graphql.org/)-land, as the project has formerly been implemented as RDF. This will then lead to a stable, version-tagged specification which can be locked in and predictably worked with.
+The standard is continually evolving, but the core is solid enough to depend upon on a release-by-release basis. One current effort is to tie off all loose ends and decide how things look in [GraphQL](https://graphql.org/)-land, as the project has been documented as RDF.
 
 As mentioned in the HoloREA team summary, ValueFlows is a collaboration ongoing across many platforms, programming languages and systems. This necessitates some powerful tooling for keeping all efforts synchronised and compatible. That's what the [ValueFlows GraphQL reference](https://github.com/valueflows/vf-graphql/) is for- not just as a reference specification, but as a validator which can detect incompatibilities in any API aiming to work to the spec. The issues in this repo are the best indication as to the progress & readiness of the GraphQL version of the protocol. Note the potential & desire to [use the reference spec *as* the implementation](https://github.com/valueflows/vf-graphql/issues/8) where possible.
 
@@ -174,7 +174,7 @@ For many reasons GraphQL is becoming the de-facto standard for defining system b
 
 This technology also provides a foundation for drop-in UI components which can be ported between systems as simple, lightweight modules *including all necessary backend logic*, without any code changes necessary to port between different backend platforms. This is why related efforts such as the [Open App Ecosystem](https://github.com/open-app/), [Open Cooperative Ecosystem](https://opencoopecosystem.net/) and [Holochain UI](https://github.com/holochain/holochain-ui/) are considered as "ValueFlows-compatible" software.
 
-
+VF will also continue to maintain its RDF-based standard at its core.  And will add a json-schema reference based on the graphql reference.
 
 
 
