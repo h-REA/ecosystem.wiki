@@ -69,7 +69,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 **Peer7** - [@seajones7](https://github.com/seajones7), [@dukejones](https://github.com/dukejones)
 
 - goals: build the resource economy, fix the soil
-- legal entity to protect IP ownership. Aims to use the Cryptographic Autonomy License, [Peer Production License](https://wiki.p2pfoundation.net/Peer_Production_License) or similar to safeguard IP. Looking to La Via Campesina as benchmark of board calibre.
+- General use REA-powered market-maker that isn't beholden to corporate politics. Legal entity to protect IP. Aims to use the Cryptographic Autonomy License, [Peer Production License](https://wiki.p2pfoundation.net/Peer_Production_License) or similar to safeguard IP. Looking to La Via Campesina as benchmark of board calibre.
 - **DirectHarvest** is current project in the works: P2P market maker for natural resources. Structured as a for-profit C-corp. **Peer7** will license software to **DirectHarvest** via one of the above licenses. [@dukejones](https://github.com/dukejones) currently on board as lead developer, working on upgrading UI to GraphQL for eventual migration to HoloREA backend.
 - future project lined up with Mwamba Mining (Gold industry)
 - primarily interested in `planning` & `observation` layers
