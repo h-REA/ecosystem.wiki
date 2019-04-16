@@ -14,7 +14,7 @@ May this lead to better communication, tighter collaboration, and beautiful outc
 
 - [Organisations with an interest in this work](#organisations-with-an-interest-in-this-work)
 - [Copyright, IP and license holding](#copyright-ip-and-license-holding)
-- [Status of the ValueFlows protocol](#status-of-the-valueflows-protocol)
+- [Status of the ValueFlows \(VF\) protocol](#status-of-the-valueflows-vf-protocol)
 - [Modules in the REA API suite](#modules-in-the-rea-api-suite)
     - [`agent`](#agent)
     - [`group-agent`](#group-agent)
@@ -66,7 +66,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - interested in providing ongoing financial support to developers working on commons projects, especially "meta-level" projects for the ecosystem
 
 
-**Peer7** - Colin Stewart, [@dukejones](https://github.com/dukejones)
+**Peer7** - [@seajones7](https://github.com/seajones7), [@dukejones](https://github.com/dukejones)
 
 - goals: build the resource economy, fix the soil
 - legal entity to protect IP ownership. Aims to use the Cryptographic Autonomy License, [Peer Production License](https://wiki.p2pfoundation.net/Peer_Production_License) or similar to safeguard IP. Looking to La Via Campesina as benchmark of board calibre.
@@ -86,7 +86,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - interested in lending financial and development support
 
 
-**[Humm.earth](https://humm.earth/)** - Nick Haslem, Belinda Noakes, Nick Mitchell, [@forcize](https://github.com/forcize), [@delroh](https://github.com/delroh), [@nmitch17](https://github.com/nmitch17)
+**[Humm.earth](https://humm.earth/)** - [@cosnick](https://github.com/cosnick), [@belindanoakes](https://github.com/belindanoakes), [@nmitch17](https://github.com/nmitch17), [@forcize](https://github.com/forcize), [@delroh](https://github.com/delroh)
 
 - goals: champion story as a driving force in the value creation process
 - creating a publishing & storytelling platform. 
