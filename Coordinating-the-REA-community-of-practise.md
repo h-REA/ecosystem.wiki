@@ -139,7 +139,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - goals: make the semantic web & Holochain best friends, build the knowledge economy, enable decentralised collaboration
 - connections with ISOC and possibility of extremely robust legal vessel for IP (110 chapters in 6 continents)
 - primary interest in the wider inter-systems landscape (Holochain <-> web)
-- interested in funding or developing the `ontology` module
+- possible interest in creating compatible ontological modules
 
 
 
