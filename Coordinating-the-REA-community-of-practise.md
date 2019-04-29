@@ -134,16 +134,22 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - hoping to be an early adopter / tester
 
 
-**[WebCivics](http://webcivics.org/)** - [@mediaprophet](https://github.com/mediaprophet)
+**[WebCivics](https://au.webcivics.net/)** - [@mediaprophet](https://github.com/mediaprophet) [@webcivics](https://github.com/webcivics) [@webcivics](https://twitter.com/webcivics)
 
-- goals: make the semantic web & Holochain best friends, build the knowledge economy, enable decentralised collaboration
-- connections with ISOC and possibility of extremely robust legal vessel for IP (110 chapters in 6 continents)
-- primary interest in the wider inter-systems landscape (Holochain <-> web)
-- possible interest in creating compatible ontological modules
+- goals: To re:define the knowledge economy, using a RWW [see notes](https://www.webizen.net.au/rww-some-solid-history/) based extensible ecosystems.  (seeAlso notes about [Design of a New Medium](https://www.webizen.net.au/about/the-design-of-new-medium/)
+- To produce an international internet governance tenant designed to support 'web civics', as a foundation to the creation of an international knowledge banking industry.
+- To Advance relevent W3C ( [IP POLICY](https://www.w3.org/Consortium/Patent-Policy-20170801/) ) / [IETF](https://www.ietf.org/) IEEE ( [example](https://standards.ieee.org/content/dam/ieee-standards/standards/web/governance/iccom/IC17-002-01_Di.pdf) royalty free standards & related policy infrastructure to improve support for the implementation of socioeconomic web-systems in a knowledge economy built upon human-centric ideals, as to protect 'freedom of thought', amongst the many considerations.
 
+- To re:define the 'terms of work' in the knowledge economy ('knowledge work')
 
+Interest in REA
+ 
+- Interest in supporting the growth of the holochain community in hopes it will develop as to be a 'fit for purpose' technology constituent to far broader works.
+- Interest in supporting works not currently employing RDF / OWL (SemWeb) methods to expand 'world-view' to be equipped as to support broader 'web-scale' implementation capabilities
+- Interested in ensuring interoperability with broader RWW related standards based technology stack
+- Interest in resolving issues relating to the implementation of energy-effective micro-payments infrastructure.
 
-
+NOTE: Intellectual Property of works by @webcivics (inc. Trust Factory as registered in Australia) & @mediaprophet is controlled by [@ubiquitous](https://www.linkedin.com/in/ubiquitous/). Work on W3C and related open-standards environments shared pursuant to their IP Structures; Content on sites such as [webizen au](https://www.webizen.net.au/), google documents and similar shared on [Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/) with alliance based engagements (shared values) available for those interested.  Web Civics is dedicated to [Human Rights](https://www.un.org/en/documents/udhr/) and the articulation of [our principles](http://thecommonwealth.org/our-charter) as is in-part a foundation for our [Australian Way](https://vimeo.com/30416090)
 
 
 ## Copyright, IP and license holding
@@ -155,10 +161,6 @@ For those groups already working on such legal protections, what is known about 
 [@artbrock](https://github.com/artbrock) tells us the Holochain Foundation could be used as a fallback copyright holder in the event of unforseen delays and complications, though it's stewarded by a loose handshake agreement.
 
 The organisational nature of some groups has been denoted to best efforts in order to assist with the license reasoning process, though much is still unknown.
-
-
-
-
 
 ## Status of the ValueFlows (VF) protocol
 
