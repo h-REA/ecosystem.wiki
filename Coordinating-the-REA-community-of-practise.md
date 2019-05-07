@@ -60,7 +60,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 
 
 
-**[Commons Engine](https://commonsengine.org/)** - Jean Russell, Ferananda Ibarra, Emaline Friedman
+**[Commons Engine](https://commonsengine.org/)** - Jean Russell, [Ferananda Ibarra](https://github.com/Ferananda), Emaline Friedman
 
 - goals: build digital commons & bootstrap the Holochain app ecosystem, incubate projects, create communities of practice, asset-backed cryptocurrency and measurement infrastructures for Impact
 - working on legal structures & novel licensing to protect IP ownership for Holochain apps; see the [Cryptographic Autonomy License](https://medium.com/holochain/understanding-the-cryptographic-autonomy-license-172ac920966d)
