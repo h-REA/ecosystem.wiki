@@ -23,6 +23,7 @@ May this lead to better communication, tighter collaboration, and beautiful outc
     - [`knowledge`](#knowledge)
 - [Auxiliary API modules](#auxiliary-api-modules)
     - [`ontology`](#ontology)
+    - [`registry`](#registry)
     - [`CFAs`](#cfas)
     - [Compositional smart contracts](#compositional-smart-contracts)
     - [Threaded conversations](#threaded-conversations)
@@ -258,6 +259,18 @@ Despite the importance of this feature it is a low priority for the HoloREA dev 
 Good places to start searching for common vocabs are https://lov.linkeddata.es/dataset/lov and http://linkeddata.org/data-sets.
 
 We're looking to recommendations for what the best general-purpose ontologies for different classifications might be, for example http://www.productontology.org/ for *Resource*s. *([@fosterlynn](https://github.com/fosterlynn) if there are issues in VF for these, please link!)*
+
+
+### `registry`
+
+Some public registry of all REA-based networks is also likely to be needed. This would be similar to the "hApp of hApps"- kind of like an app store.
+
+In addition to registering networks for discovery, it will likely also need to contain some metadata about the various networks to assist new groups in integrating. This includes, but is not limited to:
+
+- The ontologies that each network uses to describe its resources, events & processes. In other words, the language spoken within the network.
+- Expectations for how other networks may integrate (which types of records are considered to be useful in marketplaces, for example).
+
+Further details will be uncovered naturally as development progresses.
 
 
 ### `CFAs`
