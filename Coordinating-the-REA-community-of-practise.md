@@ -62,9 +62,10 @@ The github accounts & names I have tagged here are simply those I managed to loc
 
 **[Commons Engine](https://commonsengine.org/)** - Jean Russell, Ferananda Ibarra, Emaline Friedman
 
-- goals: build digital commons & bootstrap the Holochain app ecosystem, incubate projects, create communities of practise
+- goals: build digital commons & bootstrap the Holochain app ecosystem, incubate projects, create communities of practice, asset-backed cryptocurrency and measurement infrastructures for Impact
 - working on legal structures & novel licensing to protect IP ownership for Holochain apps; see the [Cryptographic Autonomy License](https://medium.com/holochain/understanding-the-cryptographic-autonomy-license-172ac920966d)
 - interested in providing ongoing financial support to developers working on commons projects, especially "meta-level" projects for the ecosystem
+- holding a cohort of Regenerative Agriculture projects that include supply chain apps as well as self-management and operations for food systems
 
 
 **Peer7** - [@seajones7](https://github.com/seajones7), [@dukejones](https://github.com/dukejones)
