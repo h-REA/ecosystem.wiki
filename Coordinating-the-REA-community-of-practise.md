@@ -27,6 +27,7 @@ May this lead to better communication, tighter collaboration, and beautiful outc
     - [`CFAs`](#cfas)
     - [Compositional smart contracts](#compositional-smart-contracts)
     - [Threaded conversations](#threaded-conversations)
+    - [Location mapping](#location-mapping)
     - [File uploads](#file-uploads)
 - [UI modules](#ui-modules)
 - [UI apps](#ui-apps)
@@ -301,6 +302,13 @@ Further reading:
 Pretty much every element outlined above needs an ability for users to comment on it, negotiate & generally discuss things. An abstract "comments" module could easily service this functionality with the correct architecture.
 
 [@pospi](https://github.com/pospi) has already started work on this as a learning exercise in [holo-threaded-comments](https://github.com/pospi/holo-threaded-comments/), but it has been decided that their efforts are better spent on stewarding HoloREA. Thus, someone else needs to take on the responsibility of this work. *([@lorenjohnson](https://github.com/lorenjohnson)? Is there some existing work in Hylo's suite that its features could be merged into? Perhaps collaboration with [@forcize](https://github.com/forcize), [@delroh](https://github.com/delroh), [@nmitch17](https://github.com/nmitch17) of Humm? We should do a design session / issue thread to merge [@pospi](https://github.com/pospi)'s plans with your features.)*
+
+
+### Location mapping
+
+[@vanarchist](https://github.com/vanarchist) has been working on a [mapping module](https://github.com/vanarchist/holochain-point-of-interest) which uses geoJSON for location data. It uses geohash to group points into buckets to reduce DHT hotspots.
+
+This is functionality we'll need that would make sense to be developed externally and integrated via cross-DNA linking logic.
 
 
 ### File uploads
