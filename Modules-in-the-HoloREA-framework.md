@@ -283,7 +283,7 @@ As such, it is recommended that development of this module be postponed until an
 
 This module is provided to manage the *ResourceSpecification*s which define the behaviour of various categories of *Resource*s, *Unit* types for measuring resources, and *Action*s which define the behavioural characteristics of different *Event*s.
 
-*(\*Note: in almost all cases, the default hard-coded actions are that is needed.)*
+*(\*Note: in almost all cases, the default hard-coded actions are all that is needed.)*
 
 Keeping this module separate from the recipe creation behaviours allows for a more refined data sharing approach than if the two were combined. Such specifications need to be referenced in other modules when identifying resources & events (eg. [observation](#observation) & [planning](#planning)), as well as in flow planning workflows like [recipe creation](#recipe). It is also likely that they can be integrated with [registry](#registry) functionality in order to intelligently discover and manage the ontological relationships between data from different networks.
 
