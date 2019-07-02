@@ -903,7 +903,11 @@ TBC.
 
 An important part of the roadmap is migrating all the UIs building Holochain apps toward using GraphQL to interface with the DHT. This enables composition of multiple ValueFlows applications at the UI layer, including implementations authored on other platforms (such as Scuttlebutt and ActivityPub). To quote the OAE description: the goal is to make experimenting with "transparent, democratic, and decentralized organizing" as frictionless as possible.
 
-All these projects have embraced GraphQL and are moving towards drop-in compatibility via [the spec](https://github.com/valueflows/vf-graphql). Listed in order of start date:
+Some effort needs to be put in to align us all on common UI patterns and reusable UI kits. With so many efforts underway it is hard to know who should take the lead on this.
+
+That aside, all ValueFlows-based apps (Holochain, Scuttlebutt, ActivityPub / Solid & Django) are converging on the [vf-graphql](https://github.com/valueflows/vf-graphql/) specification for their API bindings. Building to this standard will ensure that any UI components created for VF apps can be pulled into other systems and correctly link up to other backends with zero coding or reconfiguration needed.
+
+Listed in order of start date:
 
 - [Open App Ecosystem](https://github.com/open-app/)
 - [Open Cooperative Ecosystem](https://opencoopecosystem.net/)
@@ -915,10 +919,6 @@ All these projects have embraced GraphQL and are moving towards drop-in compatib
 See also https://github.com/valueflows/vf-apps.
 
 ### UI collaboration
-
-Some effort needs to be put in to align us all on common UI patterns and reusable UI kits. With so many efforts underway it is hard to know who should take the lead on this.
-
-That aside, all ValueFlows-based apps (Holochain, Scuttlebutt, ActivityPub / Solid & Django) are converging on the [vf-graphql](https://github.com/valueflows/vf-graphql/) specification for their API bindings. Building to this standard will ensure that any UI components created for VF apps can be pulled into other systems and correctly link up to other backends with zero coding or reconfiguration needed.
 
 Another thing to note about UIs is that most groups seem to be focused on React. It may be time to move past this into W3C standard web components; so that UI kits can be used in vanilla JS apps as well as React, Angular, Polymer or anything else a developer might choose to create a UI with. [Svelte](https://svelte.dev/) or [Stencil](https://stenciljs.com/) could be appropriate technology choices; but support for Flow or TypeScript, as well as the difficulty of integrating routing & GraphQL UI components, needs to be explored further.
 
