@@ -97,7 +97,8 @@ LF: is there any use for zomes in terms of modularization?  Or just 1:1 with DNA
 
 ### Holochain app architecture
 
-- Zomes add namespacing to groups of functionality within a DNA, but have little purpose otherwise.
+- Zomes add namespacing to groups of functionality within a DNA, and are appropriate when logic needs to be reused in different DNAs but data needs to be stored locally (separately) within every DNA.
+- DNAs are entirely separate networks, and are appropriate when a feature requires both its own independent storage and functionality. 
 - It adds little friction to split functionality between DNAs or zomes rather than having things bundled together into the same module; it simply requires different helper methods be used to manage the logic.
 - By decoupling functionality you enable more permeable membranes between groups by creating small pockets of functionality that participants in slightly wider circles of trust can engage in.
 
