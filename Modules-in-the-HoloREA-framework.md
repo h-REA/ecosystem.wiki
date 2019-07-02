@@ -7,6 +7,7 @@
 - [Terminology](#terminology)
 - [Constraints & features of the platform](#constraints--features-of-the-platform)
 - [Guiding truths](#guiding-truths)
+    - [REA guiding truths](#rea-guiding-truths)
 - [Guiding questions](#guiding-questions)
 - [Overarching assumptions](#overarching-assumptions)
     - [General software architecture](#general-software-architecture)
@@ -15,6 +16,8 @@
     - [Advantages of modularisation](#advantages-of-modularisation)
     - [Disadvantages of modularisation](#disadvantages-of-modularisation)
 - [Assumptions to check](#assumptions-to-check)
+    - [Holochain](#holochain)
+    - [REA](#rea)
 - [Open questions for Holochain team](#open-questions-for-holochain-team)
 - [Core module breakdown](#core-module-breakdown)
     - [Personas](#personas)
@@ -69,6 +72,10 @@ LF: is there any use for zomes in terms of modularization?  Or just 1:1 with DNA
     - Thus, there is an exact correlation between a DNA and the group of people collaborating within it.
 - The same group of people may utilise multiple DNAs, all cooperating together, to coordinate their actions as a whole.
     - Different members of a shared group may have access to different sets of DNAs. Thus, the boundaries between groups can be softened in a deliberate way by configuring different bridges between networks.
+
+### REA guiding truths
+
+[@bhaugen](https://github.com/bhaugen) has started a great list of these stemming from past experience at [holo-rea#30](https://github.com/holo-rea/holo-rea/issues/30).
 
 
 ## Guiding questions
@@ -141,6 +148,8 @@ More outlined in https://github.com/holo-rea/holo-rea/issues/26.
 
 ## Assumptions to check
 
+### Holochain
+
 - It is still possible to validate an entry from another zome or DNA within a validation handler
     - The entry can be read as a raw `JsonString` via `call()`
     - The entry can be manually decoded into its destination struct via use of shared framework code, after which fields can be accessed
@@ -150,15 +159,33 @@ More outlined in https://github.com/holo-rea/holo-rea/issues/26.
     - We may not want to implement this, since 'untrusted' external entities linking in to a network would be non-validateable
         - Determination of whether to fire cross-check logic should come from zome trait
 - Network overhead of splitting logic between DNAs / zomes is trivial
+    - We should not let the fact of whether data is stored locally within a DNA or in a remote DNA affect any decisions
+- We can have arbitrary numbers of DNAs connected, detected and managed as remote connections
+
+### REA
+
+- Isolating sections of the ValueFlows specification which are experimental or have been contentious in their implementation into their own DNAs is a good idea.
+
+
+
+
+
 
 ## Open questions for Holochain team
 
+- What do we think of a pattern for capability management DNA which applies capabilities to *other* DNAs?
+- Can you have an agent key which no single person has access to? NO.
+    - Can you generate a capability token for a non-agent identity?
+        - Can you generate arbitrary capability tokens on the fly & validate them by hand within a zome callback?
 - How is validation for links deferred until the source entry is present?
     - Could the same logic be used from the HDK layer to defer an update until dependant pieces of data have been written?
 - How will 'UI DNA packages' work? What will be involved in releasing Holochain apps with no DNA backend which connect to *other* installed DNAs?
 - What will configuring an app like a HoloREA installation look like to the end-participant; regarding the need for so many bridge configurations?
 - How will data migration look when upgrading an hApp? What is the usability cost to the end-participant?
 - How can one bridge an arbitrary number of networks which all provide the same functionality trait?
+- What's the best way of implementing general-purpose data lookups by network hash / entry hash?
+    - How do I call a remote DNA by network hash rather than bridge ID?
+- Is it possible to create a capability token and lock it up within a DNA somehow, so that it can *only* be used in operations that are triggered by the DNA (rather than triggered directly by an agent)?
 
 
 
@@ -222,6 +249,8 @@ LF: I wonder if it should be Person:Profile/Persona 1:M, or 1:1, or just the Pro
 
 The expected parameters needed to allow for delegated authority are detailed [in this Github issue](https://github.com/holo-rea/holo-rea/issues/9) but the details are pending decisions to be made by the HDK core team.
 
+We probably want this module to orchestrate permissions and bridging for agents who join & leave managed groups, and filter those permissions down through the connected / deployed networks via way of capability grants. In implementing this we may want a split- one zome for the governance processes & agent relationships, another for applying REA-specific capabilities to the rest of the network. The latter would be reusable with other governance frameworks, the former would not. Capabilities (and access control logic) are always local to each module- to modules other than *agent relationships*, the agents who interact with them are all just anonymous people who happen to have permission to do certain things.
+
 Further reading:
 
 - https://pad.disroot.org/p/group-agents
@@ -230,6 +259,7 @@ Further reading:
 #### Bundled UIs
 
 - Administration dashboard for configuring organisational structure and permissions (capability grants)
+- Visibility of managed networks and the users whom have access to various capabilities within the network
 
 #### Dependencies
 
@@ -240,8 +270,6 @@ Further reading:
 [@thedavidmeister](https://github.com/thedavidmeister) has been leading discussions on group-related functionality as it relates to Holochain's capability-based access control and has useful insight for anyone aiming to implement such behaviour. It seems certain that any delegated authority patterns will need to access the Holochain capabilities API in order to achieve their goals; and this API has not yet stabilised at the time of writing.
 
 As such, it is recommended that development of this module be postponed until an appropriate implementation architecture becomes clear, and that extensive consultation with the Holochain core & HDK teams is undertaken prior to starting any development.
-
-LF: Yes!
 
 - **Status:** on hold
 
@@ -254,15 +282,18 @@ LF: Yes!
 
 This module is provided to manage the *ResourceSpecification*s which define the behaviour of various categories of *Resource*s, *Unit* types for measuring resources, and *Action*s which define the behavioural characteristics of different *Event*s.
 
-LF: Note, actions are 'hard-coded'.
+*(\*Note: in almost all cases, the default hard-coded actions are that is needed.)*
 
 Keeping this module separate from the recipe creation behaviours allows for a more refined data sharing approach than if the two were combined. Such specifications need to be referenced in other modules when identifying resources & events (eg. [observation](#observation) & [planning](#planning)), as well as in flow planning workflows like [recipe creation](#recipe). It is also likely that they can be integrated with [registry](#registry) functionality in order to intelligently discover and manage the ontological relationships between data from different networks.
 
 *ResourceSpecifications*, *Units* and *Actions* are tightly coupled since they form the core *'signal'* grammar found within each collaboration space (where ValueFlows is the *'carrier'* grammar which transmits the signal). As such, it makes sense to have these attributes encapsulated within the same module in order that other DNAs which need to know about the semantic cartography of networks can query them.
 
+Being able to have globally accessible deployments of this module which come with preconfigured records that can be copied into localised module configurations seems like a worthwhile goal. For example, we could publish every measurement unit in the [QUDT vocabulary](http://www.qudt.org/pages/QUDToverviewPage.html) into a QUDT specification DNA and groups who are setting up new installs could pick a starting set of measurement units from a list.
+
 #### Bundled UIs
 
 - Administrative configuration interface for managing available resource & action types, as well as any supporting ontological bindings which may assist with interpreting a collaboration space's data records.
+- UI for importing knowledge definitions from other DNAs.
 
 #### Dependencies
 
