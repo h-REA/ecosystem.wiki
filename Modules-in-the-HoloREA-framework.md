@@ -85,9 +85,8 @@
 ## Guiding questions
 
 - What is the *semantic meaning* of the relationships *between networks*?
-    - Should we open a VF issue for this? VF operational structure ontology?
-    BH: the declared relationships are captured in AgentRelationships which are participant-defined.
-    The actual relationships are captured in Agreements, Commitments and EconomicEvents.
+    - This differs from relationships *between participants*, which cross-cut network relationships in a different configuration. You may have many networks of people sharing use of many networks of a system.
+    - This also differs from the *actual* relationships between participants in the real world, which are captured in `Agreements`, `Commitments` and `EconomicEvents`.
 - What are the useful user interfaces that could be included with each 'backend' DNA?
 
 
@@ -191,6 +190,7 @@ More outlined in https://github.com/holo-rea/holo-rea/issues/26.
 - What's the best way of implementing general-purpose data lookups by network hash / entry hash?
     - How do I call a remote DNA by network hash rather than bridge ID?
 - Is it possible to create a capability token and lock it up within a DNA somehow, so that it can *only* be used in operations that are triggered by the DNA (rather than triggered directly by an agent)?
+- Are validation callbacks allowed to `call`? If not- what if there was a system trait (even a compiler-enforced one?) that indicated that a DNA method was read-only?
 
 
 
@@ -240,35 +240,48 @@ None.
 
 <!-- I'm not too worried about these right now; Holochain needs to provide for them anyway -->
 
-LF: We might want to think about it though, depending on what model they would like to use for them. Ours is very flexible. And has groups as agents. But yes if at all possible, they should do it.
-
-BH: 1. How will Holochain provide agent relationships? 2: everything I've seen is lame compared to Lynn's. So I am skeptical that they shd do it.
+We suspect that the Holochain team might want to provide for this functionality, but aren't sure what the name for that is or where to look for it. The REA team also have [a very flexible model](https://github.com/valueflows/vf-graphql/blob/master/lib/schemas/agent.gql#L185) for managing agent relationships that has worked well in real projects. Most of the organisational management stuff we've seen on Holochain so far has been based on rigid predefined hierarchical relationships between entities.
 
 #### Description / rationale
 
 A common use-case in REA networks is to have application-specific behaviour in other modules coded to respond to different types of *AgentRelationship*s. For example, a *Person* who is a `member` of an *Organisation* may have special privileges that non-members do not.
 
-This module deals with *People*, *Organisation*s and recording the *AgentRelationship*s between different entities- nothing further. Having a separate collaboration space to record this information allows for organisational structures to be shared with other modules without the logic for managing such structures needing to be replicated in each module. It may be accessed via other modules to perform access checks; though it is more likely that such access checks would reference the local Holochain capability register rather than data in other modules.
+It seems ideal to split this module into two zomes- one for managing agent relationships and another for managing group configurations.
 
-LF: I wonder if it should be Person:Profile/Persona 1:M, or 1:1, or just the Profile is the Person and we handle equivalence in the vocabulary somehow?
+**The agent relationships zome** deals with *People*, *Organisation*s and recording the *AgentRelationship*s between different entities- nothing further. It manages the governance system of a participant's collaboration space. Having a separate **framework zome** to record this information allows for organisational structures to be experimented with and evolved more easily, without requiring the logic for managing the permissions stemming from such structures to be replicated in each module.
 
-The expected parameters needed to allow for delegated authority are detailed [in this Github issue](https://github.com/holo-rea/holo-rea/issues/9) but the details are pending decisions to be made by the HDK core team.
+It may be accessed via other modules to perform access checks; though it is more likely that such access checks would reference their local Holochain capability register rather than data in other modules.
+
+> @fosterlynn: I wonder if it should be Person:Profile/Persona 1:M, or 1:1, or just the Profile is the Person and we handle equivalence in the vocabulary somehow?
+>
+> @pospi: That might be a question for [@philipbeadle](https://github.com/philipbeadle)- will tag him!
+
+**The capability management zome** manages sets of zome capabilities across (and beyond) the REA suite of apps. For example- there is related functionality for querying REA `Fulfillments` on both the *'observation'* and *'planning'* **framework DNAs**. A typical *'genesis sequence'* for an REA-based Open Value Network might be to deploy one of these 'master' capability management networks which in turn would install a set of dependent **framework DNAs** based on one's initial configuration options (chosen from a bundled UI).
+
+It would also assign a set of initial capability grants to the agent deploying it, which that agent would then be free to delegate or share with other agents. The role played by a participant undergoing this process is very much one of the systems administrator.
 
 We probably want this module to orchestrate permissions and bridging for agents who join & leave managed groups, and filter those permissions down through the connected / deployed networks via way of capability grants. In implementing this we may want a split- one zome for the governance processes & agent relationships, another for applying REA-specific capabilities to the rest of the network. The latter would be reusable with other governance frameworks, the former would not. Capabilities (and access control logic) are always local to each module- to modules other than *agent relationships*, the agents who interact with them are all just anonymous people who happen to have permission to do certain things.
 
-Further reading:
+**API compatibility patterns**
+
+The expected parameters needed to allow for delegated authority are detailed [in this Github issue](https://github.com/holo-rea/holo-rea/issues/9) but the details are pending decisions to be made by the HDK core team.
+
+**Further reading**
 
 - https://pad.disroot.org/p/group-agents
 - https://pad.disroot.org/p/how-group-agents-work
 
 #### Bundled UIs
 
+- Network deployment wizard
+- Network connections management
 - Administration dashboard for configuring organisational structure and permissions (capability grants)
 - Visibility of managed networks and the users whom have access to various capabilities within the network
 
 #### Dependencies
 
 - [Ontology modules](#ontology) for referencing agent & relationship classifications
+- [Links](#links) DNA may be needed to extend network management functionality 
 
 #### Collaborators
 
@@ -311,7 +324,7 @@ Being able to have globally accessible deployments of this module which come wit
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** unstarted
 
-LF: I'm in the process of trying a bit of untangling on ResourceSpecification and the resource classification references, triggered by reading some recent McCarthy doc. Like the distinction should be does it "typify" or "group" the resource.  Typify is 1 and is the definitive specification of the resource, group would allow multiples and be used for searching, matching, etc.  Also what you wrote is making me think about the possibility of separating ResourceSpecification and something like RecipeResource.  This is because most of the properties that are part of ResourceSpecification are there because they are needed for the recipe.
+> @fosterlynn: I'm in the process of trying a bit of untangling on `ResourceSpecification` and the resource classification references, triggered by reading some recent McCarthy doc. Like the distinction should be does it "typify" or "group" the resource.  Typify is 1 and is the definitive specification of the resource, group would allow multiples and be used for searching, matching, etc.  Also what you wrote is making me think about the possibility of separating `ResourceSpecification` and something like `RecipeResource`.  This is because most of the properties that are part of `ResourceSpecification` are there because they are needed for the recipe.
 
 
 
@@ -324,7 +337,7 @@ The 'top' layer of the ValueFlows vocabulary provides functionality for complex 
 - *RecipeProcess* (for declaring that a certain *Process* should be carried out as part of a larger task)
 - *RecipeFlow* (for indicating what type of *Event*s need to happen via their intended *Action*s & *ResourceSpecification*s)
 
-LF: and per above, most of ResourceSpecification properties.
+> @fosterlynn: and per above, most of ResourceSpecification properties.
 
 Thus, this module provides an ability to create repeatable "blueprints" from planning & events undertaken in 'lower' modules, as well as deploying patterns to follow in the form of *Intent*s, *Commitment*s & *Event*s in order to complete different tasks.
 
@@ -342,9 +355,9 @@ If an organization wants to plan from recipe (for repeatable production or busin
 
 It is yet to be determined as to the appropriate coupling between *Recipe* modules and related [planning](#planning) & [observation](#observation) DNAs. It may make sense for a *planning* DNA to read the recipe definition directly from the DNA when creating a set of *Intents* & *Commitments* from recipe data; or alternatively, it may make more sense for the UI to pass the data through & perform some optional modifications on the way.
 
-LF: I picture a frequent use case that people planning and working will use other people's recipes.  Open hardware designs kind of thing for example.  Also, once planning is done from a recipe it often happens that the plan has to be tweaked.  Once the plan is made, it is basically decoupled from the recipe, and does not know where it came from, except that is references "types" that are embedded in the recipe currently.  I also think I need to rethink a couple things in VF based on this, also referenced above - but for resource specifications/classifications as well as process classifications.
-
-BH: Depending on whether we want to do reactive replanning, and how we want to do it, the plan might need to access the recipe. The references to the "types" do couple the plan to the recipe, maybe sufficiently. If we allow multiple recipes for an output ResourceSpecification, we might need to know which one. But those considerations can wait until we have live user groups that want them.
+> @fosterlynn: I picture a frequent use case that people planning and working will use other people's recipes.  Open hardware designs kind of thing for example.  Also, once planning is done from a recipe it often happens that the plan has to be tweaked.  Once the plan is made, it is basically decoupled from the recipe, and does not know where it came from, except that is references "types" that are embedded in the recipe currently.  I also think I need to rethink a couple things in VF based on this, also referenced above - but for `ResourceSpecifications` /classifications as well as process classifications.
+>
+> @bhaugen: Depending on whether we want to do reactive replanning, and how we want to do it, the plan might need to access the recipe. The references to the "types" do couple the plan to the recipe, maybe sufficiently. If we allow multiple recipes for an output ResourceSpecification, we might need to know which one. But those considerations can wait until we have live user groups that want them.
 
 #### Collaborators
 
@@ -362,15 +375,11 @@ BH: Depending on whether we want to do reactive replanning, and how we want to d
 
 #### Description / rationale
 
-This is the 'bottom' layer of the REA vocabulary and records observed details about the real world into an economic ledger. This is the 'operational' layer. It includes:
+This is the 'bottom' layer of the REA vocabulary and serves to record participant's observed details about the real world into an economic ledger. It includes:
 
 - *EconomicResource*s (the 'things' in the economy) & *EconomicEvent*s (which track when *EconomicResource*s are manipulated by *Agent*s)
 - *Transfer*s (which combine *EconomicEvent*s to move resources between *Agent*s)
 - *Process*es (which change input *EconomicResource*s into different outputs)
-
-Any application implementing REA as operational software requires this module to function.
-
-LF: Note it is a bit confusing to call it the 'operational layer'.  Low level planning is also operational.  Also note that Processes (and Transfers but that is going away as it is now modelled) are created during planning, if planning is done.
 
 #### Bundled UIs
 
@@ -390,21 +399,17 @@ LF: Note it is a bit confusing to call it the 'operational layer'.  Low level pl
     - `EconomicEvent`s may be recorded `under` some `Agreement`
     - `EconomicEvent`s are a `realizationOf` some `Agreement` if they help to complete it
 - *observation* `hasClaimsMadeBy` zero or more *claims* modules:
-    - A `Claim` may be made against a previously logged `EconomicEvent`
-
-LF: True, but I think of it more as a claim is triggered by an event, based on some agreement.  Less often would people look backwards at previous events to log a claim.
-
+    - A `Claim` may be triggered by a previously logged `EconomicEvent`
     - `Claim`s may be `settledBy` any newly created `EconomicEvent`s
 - *observation* `isDesignedBy` zero or more *recipe* modules:
     - A `Process` may be `basedOn` some `RecipeProcess`
 - Observation data may be mixed and matched between different networks (eg. a process completed partially within different organisational scopes)
     - Observation data may be 'broadcast' to other linked networks at the discretion of each participant in each action, with automated ontological translation of fields
-
-LF: I don't think this is actually true.  If there is no organizational scope, then it will be done by different agents without considering themselves a team or project or whatever.  But I think mostly there will be an organizational scope, and every agent working on a process will have some relationship with that organization.  But, probably needs some discussion and an example, I may be wrong.
-
 - [Specification](#specification) modules for referencing shared resource specifications, measurement units and action types
 - [Ontology modules](#ontology) for referencing resource & process classifications
 - [Location mapping](#location-mapping) to link observations & resources to physical locations
+
+> @fosterlynn: I don't think the need for data 'broadcast' between networks is a real one.  If there is no organizational scope, then it will be done by different agents without considering themselves a team or project or whatever.  But I think mostly there will be an organizational scope, and every agent working on a process will have some relationship with that organization.  But, probably needs some discussion and an example, I may be wrong.
 
 #### Collaborators
 
@@ -424,8 +429,6 @@ A separate framework DNA for handling "gift economy" appreciation data. Allows f
 It is thought it best to keep this functionality in a separate module as it both isolates raw production observation data to its own module in [observation](#observation); and keeps contentious reciprocation logic isolated into a small decoupled unit that can be experimented with in different ways. It also allows for events recorded in different networks to be marked as appreciations for one another.
 
 It should be noted that there are many differing views about how appreciations should be recorded in the gift economy&mdash; for example, some commentators believe that recording an acknowledgement transforms an act of gratitude into a transactional obligation.
-
-LF: I agree this makes sense as a separate module.
 
 #### Bundled UIs
 
@@ -452,11 +455,9 @@ We'd love to hear from anyone interested in building this functionality or in cr
 
 #### Description / rationale
 
-A module which is perhaps loosely related to the [appreciation](#appreciation) module, or perhaps the direct opposite of it? Allows for participants to make a claim for future resources based on the occurrence of past events. You could look at this as being part of the gift economy, or as subverting the gift economy by providing a facility for participants to demand payment for past gifts. The outcome depends on how the module is leveraged- especially when considering who has the ability to create such claims (ie. the intended recipient or the provider of the claimed resources).
+A module which is perhaps the direct opposite of the appreciation module? Allows for participants to make a claim for future resources based on the occurrence of past events and some prior agreement. You could look at this as being part of the gift economy, or as subverting the gift economy by providing a facility for participants to demand payment for past gifts. The outcome depends on how the module is leveraged- especially when considering who has the ability to create such claims (ie. the intended recipient or the provider of the claimed resources).
 
 Given the way this plays into the social dynamics of the gift economy and contributory economies it is left as a separate module so that it can be experimented with and deployed independently.
-
-LF: I think of this as more the direct opposite.  Although I don't think participants can demand payment for past gifts.  A claim has to be based on a prior agreement.  A claim also does not necessarily need to be instantiated to be a real thing legally or ethically.  Given I think this will be triggered by events, I'm not sure it makes sense as a separate module.  But I'm not totally sure either.
 
 #### Bundled UIs
 
@@ -486,7 +487,9 @@ A dedicated framework DNA for managing agreements between various actors allows 
 
 It also allows for more complex agreement processes or agreement records to be implemented in place of a basic no-frills agreement tracking module. For example, a [conversation for action](#conversations-for-action) module could generate its own agreement data and be used in place of this DNA; or it could be connected via a bridge and simply drive the management of agreement records rather than re-implementing them.
 
-LF: I think this is a pretty loose part of VF and can use some work, sorry about that.  I suspect that others will take on complex agreement logic (including smart contracts).  What we do need in VF is something that acts as an "exchange", bundling commitments that are part of that exchange agreement.  Many other kinds of agreements (like say a value equation, but lots of other things) may be referenced outside of VF with "under".  Given all that, I'd recommend this should be pretty low priority.  Also note that the commitments that are part of an exchange (agreement) are all part of planning, possibly as simple as an order.
+> @fosterlynn: I think this is a pretty loose part of VF and can use some work.  I suspect that others will take on complex agreement logic (including smart contracts).  What we do need in VF is something that acts as an "exchange", bundling commitments that are part of that exchange agreement.  Many other kinds of agreements (like say a value equation, but lots of other things) may be referenced outside of VF with "under".  Given all that, I'd recommend this should be pretty low priority.  Also note that the commitments that are part of an exchange (agreement) are all part of planning, possibly as simple as an order.
+>
+> @pospi: makes sense. I think it's good to have this super-simple form as part of the suite- simply so that we have a place to dangle something that semantically means 'agreement' in a note and tag some agents in it.
 
 #### Bundled UIs
 
@@ -526,7 +529,7 @@ Note that not all organisations use *Intent*s - if an organization plans with no
 
 The *planning* module will be often used with the *observation* module for operational apps, as most organizations combine these functions, planning their work then recording the actual work.  The *planning* module could be used by itself for such applications as intent matching, budgeting, etc.
 
-LF: Yeah, I wonder if intent matching, or more so budgeting, should be separate apps. Part of why I say that is that separate apps exist for those things now out in the world.  Might depend on architectural considerations.  It is probably more in the logic than the underlying data model.
+> @fosterlynn: Yeah, I wonder if intent matching, or more so budgeting, should be separate apps. Part of why I say that is that separate apps exist for those things now out in the world.  Might depend on architectural considerations.  It is probably more in the logic than the underlying data model.
 
 #### Bundled UIs
 
@@ -534,9 +537,11 @@ LF: Yeah, I wonder if intent matching, or more so budgeting, should be separate 
 - Work logging & time tracking
 - Skills marketplace (*Intent* matching functionality)
 
-LF: There will be other kinds of intent publishing and matching than skills.  Also it will be for stuff, think classified "ads" (for lack of a better word atm), or even most of e-commerce.
-
-LF: I have also wondered if it makes any sense to split transfer/exchange and process/produce into different apps.  There are a lot of apps that are for exchange, but don't want to do any production.  Don't know the answer.
+> @fosterlynn: There will be other kinds of intent publishing and matching than skills.  Also it will be for stuff, think classified "ads" (for lack of a better word atm), or even most of e-commerce.
+>
+> @fosterlynn: I have also wondered if it makes any sense to split transfer/exchange and process/produce into different apps.  There are a lot of apps that are for exchange, but don't want to do any production.  Don't know the answer.
+>
+> @pospi: like what you're thinking on all of the above. I haven't listed "marketplace" as a UI in any DNAs yet since I was thinking that marketplaces might be domain-specific third-party DNAs which connect to the related networks they're brokering between to add the intent matching functionality there. But you're right, we also need that as a UI somewhere in this mix so there's a built-in one for participants based in the same collaboration space. And we can pull that same UI into higher-order marketplace components we might build down the track for easily connecting economic networks via resource exchanges.
 
 #### Dependencies
 
@@ -573,7 +578,7 @@ Proposals are a proposed addition to the ValueFlows spec which allows relating a
 
 Rationale for keeping this separate is much the same as for [agreement](#agreement)&mdash; namely, more fluid collaboration across organisational boundaries and an ability to experiment with alternative proposal creation & management workflows.
 
-LF: Thinking about this, it is hard to imagine Proposal in a separate app from Intent.  But it might make sense if we can't duplicate schemas in different apps.  I have general questions about technical constraints on modularizing by feature or use case vs modularizing by data.
+> @fosterlynn: Thinking about this, it is hard to imagine `Proposal` in a separate app from `Intent`.  But it might make sense if we can't duplicate schemas in different apps. I have general questions about technical constraints on modularizing by feature or use case vs modularizing by data.
 
 #### Bundled UIs
 
@@ -605,7 +610,9 @@ It seems sensible that the `ontology` service always be deployed as a separate i
 
 An added benefit we get when using Holochain for ontological storage is versioning of ontology data, which we don't get with the current web. With Solid, for example, if the person hosting an ontology you're referencing decides to change it you have no visibility of this and can't do anything about it (unless they provide a Linked Data Notifications service, you have subscribed to it, and you have setup your own storage / logic to manage updates).
 
-LF: That's a big benefit if mostly true.  It makes me nervous though in terms of keeping things in sync.  But I don't have any real opinion on it yet.  If we just use the web, where does that happen in the architecture?
+> @fosterlynn: That's a big benefit if mostly true.  It makes me nervous though in terms of keeping things in sync.  But I don't have any real opinion on it yet.  If we just use the web, where does that happen in the architecture?
+>
+> @pospi: versioning? It wouldn't- we'd just be 
 
 #### Bundled UIs
 
@@ -811,9 +818,7 @@ There are some specific use-cases that consumers of the HoloREA framework will l
 
 #### Description / rationale
 
-*[Conversations for Action](https://valueflo.ws/introduction/cfa.html)* is a framework which describes a simple state machine to model the process of *Agent*s coming to agreement about a task to be performed. This is useful in situations where insight into the current progress of creating an agreement is needed. VF intends to also extend this for multi-party agreements.
-
-LF: In addition to task to be performed, for trading resources.  (Unless that is included in performing tasks.)  But I agree it should be its own module.
+*[Conversations for Action](https://valueflo.ws/introduction/cfa.html)* is a framework which describes a simple state machine to model the process of *Agent*s coming to agreement about a task to be performed or trading of resources. This is useful in situations where insight into the current progress of creating an agreement is needed. VF intends to also extend this for multi-party agreements.
 
 Though not defined yet in ValueFlows, the intention of the module in VF terms is to enable *Agent*s to agree upon the *Commitment*s they will make together in order to satisfy an *Intent* or *ExchangeAgreement*. We feel the best way to implement this is in a decoupled fashion such that the input flows are referenced by ID.
 
