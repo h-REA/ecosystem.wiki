@@ -7,6 +7,7 @@
 - [Terminology](#terminology)
 - [Constraints & features of the platform](#constraints--features-of-the-platform)
 - [Guiding truths](#guiding-truths)
+    - [Holochain guiding truths](#holochain-guiding-truths)
     - [REA guiding truths](#rea-guiding-truths)
 - [Guiding questions](#guiding-questions)
 - [Overarching assumptions](#overarching-assumptions)
@@ -76,6 +77,10 @@
     - Thus, there is an exact correlation between a DNA and the group of people collaborating within it.
 - The same group of people may utilise multiple DNAs, all cooperating together, to coordinate their actions as a whole.
     - Different members of a shared group may have access to different sets of DNAs. Thus, the boundaries between groups can be softened in a deliberate way by configuring different bridges between networks.
+
+### Holochain guiding truths
+
+- We shouldn't see cross-zome or cross-DNA communication as a significant performance issue, nor let it influence our design choices. [Via](https://chat.holochain.org/appsup/pl/7x35bffjfbysfk3bkjo1h8othw) [@lucksus](https://github.com/lucksus): *"The extra run-time effort of spawning a clean WASM sandbox for this other call is something that was optimized a bit and will get optimized even more in the future. That should not be a reason to not do that."*
 
 ### REA guiding truths
 
@@ -162,8 +167,6 @@ More outlined in https://github.com/holo-rea/holo-rea/issues/26.
     - May be advisable to have a 'record exists' API on every DNA; however...
     - We may not want to implement this, since 'untrusted' external entities linking in to a network would be non-validateable
         - Determination of whether to fire cross-check logic should come from zome trait
-- Network overhead of splitting logic between DNAs / zomes is trivial
-    - We should not let the fact of whether data is stored locally within a DNA or in a remote DNA affect any decisions
 - We can have arbitrary numbers of DNAs connected, detected and managed as remote connections
 
 ### REA
