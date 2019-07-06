@@ -16,23 +16,6 @@ May this lead to better communication, tighter collaboration, and beautiful outc
 - [Copyright, IP and license holding](#copyright-ip-and-license-holding)
 - [Status of the ValueFlows \(VF\) protocol](#status-of-the-valueflows-vf-protocol)
 - [Modules in the REA API suite](#modules-in-the-rea-api-suite)
-    - [`agent`](#agent)
-    - [`group-agent`](#group-agent)
-    - [`observation`](#observation)
-    - [`planning`](#planning)
-    - [`knowledge`](#knowledge)
-- [Auxiliary API modules](#auxiliary-api-modules)
-    - [`ontology`](#ontology)
-    - [`registry`](#registry)
-    - [`CFAs`](#cfas)
-    - [Compositional smart contracts](#compositional-smart-contracts)
-    - [Threaded conversations](#threaded-conversations)
-    - [Location mapping](#location-mapping)
-    - [File uploads](#file-uploads)
-- [UI modules](#ui-modules)
-- [UI apps](#ui-apps)
-    - [inventory management](#inventory-management)
-    - [exchanges & markets](#exchanges--markets)
 - [Strategic summary](#strategic-summary)
     - [Required REA dependencies](#required-rea-dependencies)
     - [Module stewards](#module-stewards)
@@ -185,175 +168,26 @@ VF will also continue to maintain its RDF-based standard at its core.  And will 
 
 ## Modules in the REA API suite
 
-*(...and possibly outside it.)*
-
-Given Holochain's modular design philosophy, it is worth defining our current thinking around which distinct and independent modules should be created as part of our economic toolkit.  Note: This current thinking has not been validated in practice, so will likely evolve.
-
-Zomes appear to us to be the most appropriate fundamental building block, as they can be combined into other DHTs or wrapped in some simple DNA config and deployed as DHTs of their own. This gives integrators the greatest flexibility in how they architect and deploy their own projects.
-
-For those not familiar with the ValueFlows grammar, this next section can potentially act as your high-level introduction. Those who *are* familiar will note the migration of some concepts away from their expected module- in some cases there are architectural reasons for the placement of different record types which supercede the "expected" module assignment.
-
-
-### `agent`
-
-The `agent` module deals with *People*, *Organisation*s and the *AgentRelationship*s between different entities. In initial versions it may serve purely as a query gateway into the rest of the system- for example, providing functionality to search all the resources in an *Agent*'s inventory.
-
-One common use of the `agent` module is to have application-specific behaviour in other modules coded to respond to different types of *AgentRelationship*s. For example, a *Person* who is a `member` of an *Organisation* may have special privileges that non-members do not.
-
-### `group-agent`
-
-An additional area of functionality to provide is that of group agent behaviours. [@bhaugen](https://github.com/bhaugen) has put up some thoughts [here](https://pad.disroot.org/p/how-group-agents-work) on how such agents must behave in regard to access control and authorisation; essentially the functionality comes down to being able to act on another agent's behalf (eg. a CMO being able to make media-related decisions on behalf of a company).
-
-It is unknown whether this behaviour should be rolled into the `agent` module, or provided as a separate independent addon. As such, it is listed as `group-agent` since it is easier combined than separated.
-
-### `observation`
-
-This is the 'bottom' layer of the REA vocabulary and records observed details about the real world into an economic ledger.  This is the 'operational' layer. It includes:
-
-- *Resource*s (the 'things' in the economy) & *Event*s (which track when *Resource*s are manipulated by *Agent*s)
-- *Transfer*s & *Exchange*s (which combine *Event*s to move resources between *Agent*s)
-- *Process*es (which change input *Resource*s into different outputs)
-- The *ResourceSpecification*s which define the behaviour of various categories of *Resource*s, and *Action*s which define the behavioural characteristics of different *Event*s
-    - *(note: logically present in `knowledge` layer, but need to be provided at this point in the system in order to avoid unnecessary coupling of `observation`)*
-
-Any application implementing REA as operational software requires this module to function.
-
-### `planning`
-
-The next layer 'up' is `planning`, which allows *Agent*s to map out future events & processes and coordinate their actions toward completing them. It includes:
-
-- *Intent*s (a specification by an *Agent* that they desire some action to occur in future)
-- *Commitment*s (an acknowledgement by an *Agent* that they have agreed to perform some action)
-- *Satisfactions* (to record when *Commitment*s or *Event*s have contributed towards an *Intent*) & *Fulfilment*s (to record when *Events* have contributed towards completing *Commitment*s)
-- *ExchangeAgreement*s (which combine *Commitment*s to swap resources between *Agent*s)
-- There are also some experimental structures such as *Plan*, which allows *Agent*s to group related *Event*s, *Commitment*s, *Process*es etc into logical units for managing.
-
-Note that not all organisations use *Intent*s - if an organization plans with no need to seek matches for *Intent*s because the committing agents are pre-agreed, then planning can be done with just *Commitment*s.
-
-The `planning` module will be often used with the `observation` module for operational apps, as most organizations combine these functions, planning their work then recording the actual work.  The `planning` module could be used by itself for such applications as intent matching, budgeting, etc.
-
-### `knowledge`
-
-The 'top' layer of the ValueFlows vocabulary provides functionality for complex process templating, improvement and experimentation. This includes:
-
-- *RecipeProcess* (for declaring that a certain *Process* should be carried out as part of a larger task)
-- *RecipeFlow* (for indicating what type of *Event*s need to happen via their intended *Action*s & *ResourceSpecification*s)
-
-Thus, this module provides an ability to create repeatable "blueprints" from planning & events undertaken in 'lower' modules, as well as deploying patterns to follow in the form of *Intent*s, *Commitment*s & *Event*s in order to complete different tasks.
-
-If an organization wants to plan from recipe (for repeatable production or business processes), then this module will be needed along with `planning`.  If an app provides a facility for say open recipe creation, this module should be sufficient.
-
-
-
-
-## Auxiliary API modules
-
-### `ontology`
-
-Though it is listed as "auxiliary", a robust ontology system for defining the classifications of *Event*s, *Resource*s, *Process*es & *AgentRelationship*s is **of utmost importance** when considering implementing a ValueFlows app. Essentially, defining your own terms here means you're making it harder for other economies to integrate with yours (eg. if you have two different ontologies with ideas about "tomatoes", you are going to have to translate between those two types of *Resource* classifications when managing interactions between them. If they are the same, it already works without effort).
-
-It seems sensible that the `ontology` service always be deployed as a separate isolated DHT. It also likely makes sense that every existing semantic web ontology be deployed as its own DNA, and that these be global public services which anyone can join and help to distribute.
-
-An added benefit we get when using Holochain for ontological storage is versioning of ontology data, which we don't get with the current web. With Solid, for example, if the person hosting an ontology you're referencing decides to change it you have no visibility of this and can't do anything about it (unless they provide a Linked Data Notifications service, you have subscribed to it, and you have setup your own storage / logic to manage updates).
-
-Despite the importance of this feature it is a low priority for the HoloREA dev team, who need to focus on the core ValueFlows system first. Appropriate emphasis on the importance of good ontological choices should be made at every available opportunity when assisting app developers with the creation of ValueFlows systems. We acknowledge that this is a far from perfect solution, and that developers are lazy. Some mess is bound to occur which will have to be resolved when proper stringent ontological frameworks are in place... but hey, it's an imperfect world and this is the nature of software.
-
-Good places to start searching for common vocabs are https://lov.linkeddata.es/dataset/lov and http://linkeddata.org/data-sets.
-
-We're looking to recommendations for what the best general-purpose ontologies for different classifications might be, for example http://www.productontology.org/ for *Resource*s. *([@fosterlynn](https://github.com/fosterlynn) if there are issues in VF for these, please link!)*
-
-
-### `registry`
-
-Some public registry of all REA-based networks is also likely to be needed. This would be similar to the "hApp of hApps"- kind of like an app store.
-
-In addition to registering networks for discovery, it will likely also need to contain some metadata about the various networks to assist new groups in integrating. This includes, but is not limited to:
-
-- The ontologies that each network uses to describe its resources, events & processes. In other words, the language spoken within the network.
-- Expectations for how other networks may integrate (which types of records are considered to be useful in marketplaces, for example).
-
-Further details will be uncovered naturally as development progresses.
-
-
-### `CFAs`
-
-*[Conversations for Action](https://valueflo.ws/introduction/cfa.html)* is a framework which describes a simple state machine to model the process of *Agent*s coming to agreement about a task to be performed.  VF intends to also extend this for multi-party agreements.
-
-Though not defined yet in ValueFlows, the intention of the module in VF terms is to enable *Agent*s to agree upon the *Commitment*s they will make together in order to satisfy an *Intent* or *ExchangeAgreement*. We feel the best way to implement this is in a decoupled fashion such that the input flows are referenced by ID; however it may be necessary to include the `CFAs` module within the same DHT as the `planning` in order to validate that an agreement has been met before *Commitment*s can be made. Further investigation is needed.
-
-Further reading:
-
-- https://github.com/valueflows/forum.valueflo.ws/issues/131
-
-
-### Compositional smart contracts
-
-These will be a useful component in many cases where legal enforceability is desired to hold an agreement in place.
-
-Further reading:
-
-- https://www.microsoft.com/en-us/research/publication/composing-contracts-an-adventure-in-financial-engineering/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fum%2Fpeople%2Fsimonpj%2Fpapers%2Ffinancial-contracts%2Fcontracts-icfp.htm
-- https://www.academia.edu/2667600/Compositional_contract_specification_for_REA
-- http://www.itu.dk/people/kasper/REA2004/pospapers/KasperOsterbye.pdf
-
-
-### Threaded conversations
-
-Pretty much every element outlined above needs an ability for users to comment on it, negotiate & generally discuss things. An abstract "comments" module could easily service this functionality with the correct architecture.
-
-[@pospi](https://github.com/pospi) has already started work on this as a learning exercise in [holo-threaded-comments](https://github.com/pospi/holo-threaded-comments/), but it has been decided that their efforts are better spent on stewarding HoloREA. Thus, someone else needs to take on the responsibility of this work. *([@lorenjohnson](https://github.com/lorenjohnson)? Is there some existing work in Hylo's suite that its features could be merged into? Perhaps collaboration with [@forcize](https://github.com/forcize), [@delroh](https://github.com/delroh), [@nmitch17](https://github.com/nmitch17) of Humm? We should do a design session / issue thread to merge [@pospi](https://github.com/pospi)'s plans with your features.)*
-
-
-### Location mapping
-
-[@vanarchist](https://github.com/vanarchist) has been working on a [mapping module](https://github.com/vanarchist/holochain-point-of-interest) which uses geoJSON for location data. It uses geohash to group points into buckets to reduce DHT hotspots.
-
-This is functionality we'll need that would make sense to be developed externally and integrated via cross-DNA linking logic.
-
-
-### File uploads
-
-[@RyanHow](https://github.com/RyanHow) has started on this at [file-storage-zome](https://github.com/holochain/file-storage-zome), and recently announced that it has official support from the HDK developers and will become a community effort (hence the repo location). Community hangs out in the [app-file-storage](https://chat.holochain.org/appsup/channels/app-file-storage) room on the Holochain Mattermost.
-
-
-## UI modules
-
-An important part of the roadmap is migrating all the UIs building Holochain apps toward using GraphQL to interface with the DHT. This enables composition of multiple ValueFlows applications at the UI layer, including implementations authored on other platforms (such as Scuttlebutt and ActivityPub). To quote the OAE description: the goal is to make experimenting with "transparent, democratic, and decentralized organizing" as frictionless as possible.
-
-All these projects have embraced GraphQL and are moving towards drop-in compatibility via [the spec](https://github.com/valueflows/vf-graphql). Listed in order of start date:
-
-- [Open App Ecosystem](https://github.com/open-app/)
-- [Open Cooperative Ecosystem](https://opencoopecosystem.net/)
-- [REA-app](https://github.com/django-rea/rea-app/) (abandoned, but useful stuff to pull out)
-- [Hylo-redux](https://github.com/Hylozoic/hylo-redux)
-- [Holochain UI](https://github.com/holochain/holochain-ui/)
-- [Shroom](https://github.com/ivanminutillo/shroom/)
-
-See also https://github.com/valueflows/vf-apps.
-
-
-
-
-
-## UI apps
-
-Beyond modules, there are also some fully-featured apps in the works which may have common characteristics and opportunities for re-use. There is some ongoing thought between [@pospi](https://github.com/pospi), [@ivanminutillo](https://github.com/ivanminutillo) and [@lorenjohnson](https://github.com/lorenjohnson) about how to structure UI toolkits, with the last documented thoughts between [@pospi](https://github.com/pospi) and [@ivanminutillo](https://github.com/ivanminutillo) [available here](https://github.com/django-rea/rea-app/wiki/UI-Component-Architecture).
-
-*([@bhaugen](https://github.com/bhaugen) [@ivanminutillo](https://github.com/ivanminutillo) - please add feature breakdown of Shroom and any other planned apps that may provide general-purpose functionality!)*
-
-
-### inventory management
-
-A key aspect in many systems, even outside of the production & supply chain space. **Metavents** & **DirectHarvest** certainly both have inventory management capabilities planned as part of their suite of apps, and [@ivanminutillo](https://github.com/ivanminutillo)'s 'Shroom' app already has this feature.
-
-There is likely much opportunity for cross-collaboration on UI kits.
-
-
-### exchanges & markets
-
-**DirectHarvest** is certainly centred on a market maker, but pretty much every other project is going to want one of these. They'll likely be developed for specific contexts, but some repeatable UI patterns leading to reusable UI components are also very likely to emerge.
-
-Implementors should expect many different exchanges to integrate with their app's economy, provided they make good ontological choices. Indeed, this is where the compounded nature of these interlinked economic networks starts to shine- app users get extra reach for their requests and offers in neighbouring marketplaces for free. The role of exchange developers thus evolves, mostly becoming a case of performing ontological translation- stitching together the *Resource*, *Event* & *Process* categories from different economies so that they can be interchanged through a common gateway. And yes, marketplaces to request & offer assistance with carrying out *Event*s and *Process*es are as much a reality in these networks as resource markets.
+Details of the proposed module breakdown and user-interface components have now been moved to [[Modules in the HoloREA framework]].
+
+<!-- provided to preserve stale external links -->
+<a name="agent"></a>
+<a name="group-agent"></a>
+<a name="observation"></a>
+<a name="planning"></a>
+<a name="knowledge"></a>
+<a name="auxilliary-api-modules"></a>
+<a name="ontology"></a>
+<a name="registry"></a>
+<a name="cfas"></a>
+<a name="compositional-smart-contracts"></a>
+<a name="threaded-conversations"></a>
+<a name="location-mapping"></a>
+<a name="file-uploads"></a>
+<a name="ui-modules"></a>
+<a name="ui-apps"></a>
+<a name="inventory-management"></a>
+<a name="exchanges--markets"></a>
 
 
 
@@ -361,6 +195,8 @@ Implementors should expect many different exchanges to integrate with their app'
 
 
 ## Strategic summary
+
+**Outdated:** this section requires review and re-alignment with the revised [[Modules in the HoloREA framework]] and new potential integration partners in the mix.
 
 
 ### Required REA dependencies
