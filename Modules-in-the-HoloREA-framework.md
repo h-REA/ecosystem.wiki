@@ -21,27 +21,28 @@
     - [REA](#rea)
 - [Open questions for Holochain team](#open-questions-for-holochain-team)
 - [Core module breakdown](#core-module-breakdown)
-    - [Personas](#personas)
     - [Agent relationships](#agent-relationships)
     - [Specification](#specification)
-    - [Recipe](#recipe)
     - [Observation](#observation)
+    - [Planning](#planning)
+    - [Recipe](#recipe)
     - [Appreciation](#appreciation)
     - [Claim](#claim)
     - [Agreement](#agreement)
-    - [Planning](#planning)
     - [Proposal](#proposal)
     - [Ontology](#ontology)
     - [Registry](#registry)
+- [Specialised module breakdown](#specialised-module-breakdown)
+    - [Conversations for Action](#conversations-for-action)
+    - [Compositional smart contracts](#compositional-smart-contracts)
+    - [Legal dispute resolution](#legal-dispute-resolution)
+- [Dependent module breakdown](#dependent-module-breakdown)
+    - [Personas](#personas)
     - [Links](#links)
     - [Location mapping](#location-mapping)
     - [File uploads](#file-uploads)
     - [Indexing](#indexing)
     - [Threaded conversations](#threaded-conversations)
-- [Specialised module breakdown](#specialised-module-breakdown)
-    - [Conversations for Action](#conversations-for-action)
-    - [Compositional smart contracts](#compositional-smart-contracts)
-    - [Legal dispute resolution](#legal-dispute-resolution)
 - [UI framework](#ui-framework)
     - [UI collaboration](#ui-collaboration)
 
@@ -214,31 +215,6 @@ These are the set of modules deemed to be necessary to implement a general-purpo
 
 
 
-### Personas
-
-#### Description / rationale
-
-The standard Holochain 'Personas & Profiles' hApp should be used to manage an REA agent's profile data- limited to name, image, email address, primary location & other basic fields. No bespoke logic is needed, the app services all needs via its detailed 'fieldspec' API.
-
-#### Bundled UIs
-
-- Profile pages for editing one's own details in the REA ecosystem directory
-
-#### Dependencies
-
-None.
-
-#### Collaborators
-
-[@philipbeadle](https://github.com/philipbeadle) is currently leading this project as of July 2019.
-
-- **Code:** https://github.com/holochain/personas-profiles
-- **Community:** https://github.com/holochain/personas-profiles/issues
-- **Status:** open beta in tandem with HOLO testnet
-
-
-
-
 ### Agent relationships
 
 <!-- I'm not too worried about these right now; Holochain needs to provide for them anyway -->
@@ -331,47 +307,6 @@ Being able to have globally accessible deployments of this module which come wit
 
 
 
-### Recipe
-
-#### Description / rationale
-
-The 'top' layer of the ValueFlows vocabulary provides functionality for complex process templating, improvement and experimentation. This includes:
-
-- *RecipeProcess* (for declaring that a certain *Process* should be carried out as part of a larger task)
-- *RecipeFlow* (for indicating what type of *Event*s need to happen via their intended *Action*s & *ResourceSpecification*s)
-
-> @fosterlynn: and per above, most of ResourceSpecification properties.
-
-Thus, this module provides an ability to create repeatable "blueprints" from planning & events undertaken in 'lower' modules, as well as deploying patterns to follow in the form of *Intent*s, *Commitment*s & *Event*s in order to complete different tasks.
-
-If an organization wants to plan from recipe (for repeatable production or business processes), then this module will be needed along with [planning](#planning). If an app provides standalone facility for open recipe creation, this module should be sufficient.
-
-#### Bundled UIs
-
-- Graphical value flow design interface for building recipes
-- Interfaces for connecting & managing linked ontology data accessible in recipe authoring workflow
-
-#### Dependencies
-
-- [Specification](#specification) modules for referencing shared resource specifications, measurement units and action types
-- [Ontology modules](#ontology) for referencing resource & process classifications
-
-It is yet to be determined as to the appropriate coupling between *Recipe* modules and related [planning](#planning) & [observation](#observation) DNAs. It may make sense for a *planning* DNA to read the recipe definition directly from the DNA when creating a set of *Intents* & *Commitments* from recipe data; or alternatively, it may make more sense for the UI to pass the data through & perform some optional modifications on the way.
-
-> @fosterlynn: I picture a frequent use case that people planning and working will use other people's recipes.  Open hardware designs kind of thing for example.  Also, once planning is done from a recipe it often happens that the plan has to be tweaked.  Once the plan is made, it is basically decoupled from the recipe, and does not know where it came from, except that is references "types" that are embedded in the recipe currently.  I also think I need to rethink a couple things in VF based on this, also referenced above - but for `ResourceSpecifications` /classifications as well as process classifications.
->
-> @bhaugen: Depending on whether we want to do reactive replanning, and how we want to do it, the plan might need to access the recipe. The references to the "types" do couple the plan to the recipe, maybe sufficiently. If we allow multiple recipes for an output ResourceSpecification, we might need to know which one. But those considerations can wait until we have live user groups that want them.
-
-#### Collaborators
-
-[@pospi](https://github.com/pospi) has a strong interest in assisting with the development of the value flow design interface. See [valueflows/#507](https://github.com/valueflows/valueflows/issues/507).
-
-- **Code:** to be implemented as part of [HoloREA codebase](https://github.com/holo-rea/holo-rea)
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** unstarted
-
-
-
 
 
 ### Observation
@@ -419,6 +354,106 @@ This is the 'bottom' layer of the REA vocabulary and serves to record participan
 - **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/observation
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** in progress
+
+
+
+
+
+### Planning
+
+#### Description / rationale
+
+The middle layer of REA is `planning`, which allows *Agent*s to map out future events & processes and coordinate their actions toward completing them. It includes:
+
+- *Intent*s (a specification by an *Agent* that they desire some action to occur in future)
+- *Commitment*s (an acknowledgement by an *Agent* that they have agreed to perform some action)
+- *Satisfactions* (to record when *Commitment*s or *Event*s have contributed towards an *Intent*) & *Fulfilment*s (to record when *Events* have contributed towards completing *Commitment*s)
+- There are also some experimental structures such as *Plan*, which allows *Agent*s to group related *Event*s, *Commitment*s, *Process*es etc into logical units for managing.
+
+Note that not all organisations use *Intent*s - if an organization plans with no need to seek matches for *Intent*s because the committing agents are pre-agreed, then planning can be done with just *Commitment*s.
+
+The *planning* module will be often used with the *observation* module for operational apps, as most organizations combine these functions, planning their work then recording the actual work.  The *planning* module could be used by itself for such applications as intent matching, budgeting, etc.
+
+> @fosterlynn: Yeah, I wonder if intent matching, or more so budgeting, should be separate apps. Part of why I say that is that separate apps exist for those things now out in the world.  Might depend on architectural considerations.  It is probably more in the logic than the underlying data model.
+
+#### Bundled UIs
+
+- Project management
+- Work logging & time tracking
+- Skills marketplace (*Intent* matching functionality)
+
+> @fosterlynn: There will be other kinds of intent publishing and matching than skills.  Also it will be for stuff, think classified "ads" (for lack of a better word atm), or even most of e-commerce.
+>
+> @fosterlynn: I have also wondered if it makes any sense to split transfer/exchange and process/produce into different apps.  There are a lot of apps that are for exchange, but don't want to do any production.  Don't know the answer.
+>
+> @pospi: like what you're thinking on all of the above. I haven't listed "marketplace" as a UI in any DNAs yet since I was thinking that marketplaces might be domain-specific third-party DNAs which connect to the related networks they're brokering between to add the intent matching functionality there. But you're right, we also need that as a UI somewhere in this mix so there's a built-in one for participants based in the same collaboration space. And we can pull that same UI into higher-order marketplace components we might build down the track for easily connecting economic networks via resource exchanges.
+
+#### Dependencies
+
+- *planning* `isObservedWithin` one or more *observation* modules:
+    - `Commitment`s and `Intent`s are linkable as the input / output of a related `Process` or `Transfer`
+    - `Commitment`s may be `fulfilledBy` an `EconomicEvent`
+    - `Intent`s may be `satisfiedBy` an `EconomicEvent`
+    - `Plan`s can be linked to `Process`es which describe what work must be undertaken to complete the plan
+- *planning* `isGovernedBy` one or more *agreement* modules:
+    - `Commitment`s & `Intent`s may be recorded `under` some `Agreement`
+    - `Commitment`s are a `clauseOf` some `Agreement` if they help to complete it
+- *planning* `isCoordinatedWithin` one or more *proposal* modules:
+    - An `Intent` may be `publishedIn` a `Proposal`
+- Planning data may be mixed and matched between different networks (eg. a process completed partially within different organisational scopes)
+    - Planning data may be 'broadcast' to other linked networks at the discretion of each participant in each action, with automated ontological translation of fields (eg. broadcasting *Intents* to skill & resource marketplaces)
+- [Specification](#specification) modules for referencing shared resource specifications, measurement units and action types
+- [Ontology modules](#ontology) for referencing resource & process classifications
+- [Location mapping](#location-mapping) to link observations & resources to physical locations
+
+#### Collaborators
+
+- **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/planning
+- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
+- **Status:** in progress
+
+
+
+
+
+### Recipe
+
+#### Description / rationale
+
+The 'top' layer of the ValueFlows vocabulary provides functionality for complex process templating, improvement and experimentation. This includes:
+
+- *RecipeProcess* (for declaring that a certain *Process* should be carried out as part of a larger task)
+- *RecipeFlow* (for indicating what type of *Event*s need to happen via their intended *Action*s & *ResourceSpecification*s)
+
+> @fosterlynn: and per above, most of ResourceSpecification properties.
+
+Thus, this module provides an ability to create repeatable "blueprints" from planning & events undertaken in 'lower' modules, as well as deploying patterns to follow in the form of *Intent*s, *Commitment*s & *Event*s in order to complete different tasks.
+
+If an organization wants to plan from recipe (for repeatable production or business processes), then this module will be needed along with [planning](#planning). If an app provides standalone facility for open recipe creation, this module should be sufficient.
+
+#### Bundled UIs
+
+- Graphical value flow design interface for building recipes
+- Interfaces for connecting & managing linked ontology data accessible in recipe authoring workflow
+
+#### Dependencies
+
+- [Specification](#specification) modules for referencing shared resource specifications, measurement units and action types
+- [Ontology modules](#ontology) for referencing resource & process classifications
+
+It is yet to be determined as to the appropriate coupling between *Recipe* modules and related [planning](#planning) & [observation](#observation) DNAs. It may make sense for a *planning* DNA to read the recipe definition directly from the DNA when creating a set of *Intents* & *Commitments* from recipe data; or alternatively, it may make more sense for the UI to pass the data through & perform some optional modifications on the way.
+
+> @fosterlynn: I picture a frequent use case that people planning and working will use other people's recipes.  Open hardware designs kind of thing for example.  Also, once planning is done from a recipe it often happens that the plan has to be tweaked.  Once the plan is made, it is basically decoupled from the recipe, and does not know where it came from, except that is references "types" that are embedded in the recipe currently.  I also think I need to rethink a couple things in VF based on this, also referenced above - but for `ResourceSpecifications` /classifications as well as process classifications.
+>
+> @bhaugen: Depending on whether we want to do reactive replanning, and how we want to do it, the plan might need to access the recipe. The references to the "types" do couple the plan to the recipe, maybe sufficiently. If we allow multiple recipes for an output ResourceSpecification, we might need to know which one. But those considerations can wait until we have live user groups that want them.
+
+#### Collaborators
+
+[@pospi](https://github.com/pospi) has a strong interest in assisting with the development of the value flow design interface. See [valueflows/#507](https://github.com/valueflows/valueflows/issues/507).
+
+- **Code:** to be implemented as part of [HoloREA codebase](https://github.com/holo-rea/holo-rea)
+- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
+- **Status:** unstarted
 
 
 
@@ -512,63 +547,6 @@ It also allows for more complex agreement processes or agreement records to be i
 - **Code:** to be implemented as part of [HoloREA codebase](https://github.com/holo-rea/holo-rea)
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** unstarted
-
-
-
-
-
-### Planning
-
-#### Description / rationale
-
-The middle layer of REA is `planning`, which allows *Agent*s to map out future events & processes and coordinate their actions toward completing them. It includes:
-
-- *Intent*s (a specification by an *Agent* that they desire some action to occur in future)
-- *Commitment*s (an acknowledgement by an *Agent* that they have agreed to perform some action)
-- *Satisfactions* (to record when *Commitment*s or *Event*s have contributed towards an *Intent*) & *Fulfilment*s (to record when *Events* have contributed towards completing *Commitment*s)
-- There are also some experimental structures such as *Plan*, which allows *Agent*s to group related *Event*s, *Commitment*s, *Process*es etc into logical units for managing.
-
-Note that not all organisations use *Intent*s - if an organization plans with no need to seek matches for *Intent*s because the committing agents are pre-agreed, then planning can be done with just *Commitment*s.
-
-The *planning* module will be often used with the *observation* module for operational apps, as most organizations combine these functions, planning their work then recording the actual work.  The *planning* module could be used by itself for such applications as intent matching, budgeting, etc.
-
-> @fosterlynn: Yeah, I wonder if intent matching, or more so budgeting, should be separate apps. Part of why I say that is that separate apps exist for those things now out in the world.  Might depend on architectural considerations.  It is probably more in the logic than the underlying data model.
-
-#### Bundled UIs
-
-- Project management
-- Work logging & time tracking
-- Skills marketplace (*Intent* matching functionality)
-
-> @fosterlynn: There will be other kinds of intent publishing and matching than skills.  Also it will be for stuff, think classified "ads" (for lack of a better word atm), or even most of e-commerce.
->
-> @fosterlynn: I have also wondered if it makes any sense to split transfer/exchange and process/produce into different apps.  There are a lot of apps that are for exchange, but don't want to do any production.  Don't know the answer.
->
-> @pospi: like what you're thinking on all of the above. I haven't listed "marketplace" as a UI in any DNAs yet since I was thinking that marketplaces might be domain-specific third-party DNAs which connect to the related networks they're brokering between to add the intent matching functionality there. But you're right, we also need that as a UI somewhere in this mix so there's a built-in one for participants based in the same collaboration space. And we can pull that same UI into higher-order marketplace components we might build down the track for easily connecting economic networks via resource exchanges.
-
-#### Dependencies
-
-- *planning* `isObservedWithin` one or more *observation* modules:
-    - `Commitment`s and `Intent`s are linkable as the input / output of a related `Process` or `Transfer`
-    - `Commitment`s may be `fulfilledBy` an `EconomicEvent`
-    - `Intent`s may be `satisfiedBy` an `EconomicEvent`
-    - `Plan`s can be linked to `Process`es which describe what work must be undertaken to complete the plan
-- *planning* `isGovernedBy` one or more *agreement* modules:
-    - `Commitment`s & `Intent`s may be recorded `under` some `Agreement`
-    - `Commitment`s are a `clauseOf` some `Agreement` if they help to complete it
-- *planning* `isCoordinatedWithin` one or more *proposal* modules:
-    - An `Intent` may be `publishedIn` a `Proposal`
-- Planning data may be mixed and matched between different networks (eg. a process completed partially within different organisational scopes)
-    - Planning data may be 'broadcast' to other linked networks at the discretion of each participant in each action, with automated ontological translation of fields (eg. broadcasting *Intents* to skill & resource marketplaces)
-- [Specification](#specification) modules for referencing shared resource specifications, measurement units and action types
-- [Ontology modules](#ontology) for referencing resource & process classifications
-- [Location mapping](#location-mapping) to link observations & resources to physical locations
-
-#### Collaborators
-
-- **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/planning
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** in progress
 
 
 
@@ -669,6 +647,144 @@ Further details will be uncovered naturally as development progresses.
 - **Code:** to be implemented as part of [HoloREA codebase](https://github.com/holo-rea/holo-rea)
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** unstarted
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Specialised module breakdown
+
+There are some specific use-cases that consumers of the HoloREA framework will likely want solved in some particular scenarios. Good examples are environments that require more legal rigour around agreement management procedures, repudiation and accountability.
+
+
+
+
+### Conversations for Action
+
+#### Description / rationale
+
+*[Conversations for Action](https://valueflo.ws/introduction/cfa.html)* is a framework which describes a simple state machine to model the process of *Agent*s coming to agreement about a task to be performed or trading of resources. This is useful in situations where insight into the current progress of creating an agreement is needed. VF intends to also extend this for multi-party agreements.
+
+Though not defined yet in ValueFlows, the intention of the module in VF terms is to enable *Agent*s to agree upon the *Commitment*s they will make together in order to satisfy an *Intent* or *ExchangeAgreement*. We feel the best way to implement this is in a decoupled fashion such that the input flows are referenced by ID.
+
+Further reading:
+
+- https://github.com/valueflows/forum.valueflo.ws/issues/131
+
+#### Bundled UIs
+
+- Interfaces for viewing current agreements being attempted and progressing through the CFA process.
+- Differs from standard conversational UIs by the addition of controls for managing the internal CFA state machine.
+
+#### Dependencies
+
+- Could be coupled with a [threaded conversations](#threaded-conversations) module in order to not reinvent the wheel and keep the human-readable conversation data separate to the CFA machine status.
+    - Possibly has advantages in discoverability;
+    - Possibly disadvantages in being able to see the conversation outside CFA context (may lead to participants breaking association between ongoing dialogue and CFA status).
+
+#### Collaborators
+
+[@bhaugen](https://github.com/bhaugen) has a strong interest in consulting on development of this functionality with anyone who is interested in the implementation.
+
+- **Status:** unstarted
+
+
+
+
+
+### Compositional smart contracts
+
+#### Description / rationale
+
+These will be a useful component in many cases where legal enforceability is desired to hold an agreement in place.
+
+Further reading:
+
+- https://www.microsoft.com/en-us/research/publication/composing-contracts-an-adventure-in-financial-engineering/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fum%2Fpeople%2Fsimonpj%2Fpapers%2Ffinancial-contracts%2Fcontracts-icfp.htm
+- https://www.academia.edu/2667600/Compositional_contract_specification_for_REA
+- http://www.itu.dk/people/kasper/REA2004/pospapers/KasperOsterbye.pdf
+
+#### Bundled UIs
+
+TBC.
+
+#### Dependencies
+
+TBC.
+
+#### Collaborators
+
+[@tommycp3](https://github.com/tommycp3) and [@seajones7](https://github.com/seajones7) have both expressed a wish to see this module developed.
+
+- **Status:** unstarted
+
+
+
+
+
+### Legal dispute resolution
+
+#### Description / rationale
+
+A useful component for any collaboration spaces coordinating loosely-trusted parties who may require help in solving disputes from time to time.
+
+#### Bundled UIs
+
+TBC. [@tommycp3](https://github.com/tommycp3) to provide based on participant requirements.
+
+#### Dependencies
+
+TBC.
+
+#### Collaborators
+
+[@tommycp3](https://github.com/tommycp3) is working on this module along with collaborators at [NXT.Legal](https://www.nxt.legal/).
+
+- **Status:** undergoing initial research & design
+
+
+
+
+
+
+
+
+
+## Dependent module breakdown
+
+These are lower-level modules which are not considered part of the HoloREA components, but are necessary building blocks in order for an REA-based collaboration space to function.
+
+
+
+### Personas
+
+#### Description / rationale
+
+The standard Holochain 'Personas & Profiles' hApp should be used to manage an REA agent's profile data- limited to name, image, email address, primary location & other basic fields. No bespoke logic is needed, the app services all needs via its detailed 'fieldspec' API.
+
+#### Bundled UIs
+
+- Profile pages for editing one's own details in the REA ecosystem directory
+
+#### Dependencies
+
+None.
+
+#### Collaborators
+
+[@philipbeadle](https://github.com/philipbeadle) is currently leading this project as of July 2019.
+
+- **Code:** https://github.com/holochain/personas-profiles
+- **Community:** https://github.com/holochain/personas-profiles/issues
+- **Status:** open beta in tandem with HOLO testnet
 
 
 
@@ -799,106 +915,6 @@ None.
 - **Status:** prototype
 
 
-
-
-
-
-
-
-
-
-
-
-
-## Specialised module breakdown
-
-There are some specific use-cases that consumers of the HoloREA framework will likely want solved in some particular scenarios. Good examples are environments that require more legal rigour around agreement management procedures, repudiation and accountability.
-
-
-
-
-### Conversations for Action
-
-#### Description / rationale
-
-*[Conversations for Action](https://valueflo.ws/introduction/cfa.html)* is a framework which describes a simple state machine to model the process of *Agent*s coming to agreement about a task to be performed or trading of resources. This is useful in situations where insight into the current progress of creating an agreement is needed. VF intends to also extend this for multi-party agreements.
-
-Though not defined yet in ValueFlows, the intention of the module in VF terms is to enable *Agent*s to agree upon the *Commitment*s they will make together in order to satisfy an *Intent* or *ExchangeAgreement*. We feel the best way to implement this is in a decoupled fashion such that the input flows are referenced by ID.
-
-Further reading:
-
-- https://github.com/valueflows/forum.valueflo.ws/issues/131
-
-#### Bundled UIs
-
-- Interfaces for viewing current agreements being attempted and progressing through the CFA process.
-- Differs from standard conversational UIs by the addition of controls for managing the internal CFA state machine.
-
-#### Dependencies
-
-- Could be coupled with a [threaded conversations](#threaded-conversations) module in order to not reinvent the wheel and keep the human-readable conversation data separate to the CFA machine status.
-    - Possibly has advantages in discoverability;
-    - Possibly disadvantages in being able to see the conversation outside CFA context (may lead to participants breaking association between ongoing dialogue and CFA status).
-
-#### Collaborators
-
-[@bhaugen](https://github.com/bhaugen) has a strong interest in consulting on development of this functionality with anyone who is interested in the implementation.
-
-- **Status:** unstarted
-
-
-
-
-
-### Compositional smart contracts
-
-#### Description / rationale
-
-These will be a useful component in many cases where legal enforceability is desired to hold an agreement in place.
-
-Further reading:
-
-- https://www.microsoft.com/en-us/research/publication/composing-contracts-an-adventure-in-financial-engineering/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fum%2Fpeople%2Fsimonpj%2Fpapers%2Ffinancial-contracts%2Fcontracts-icfp.htm
-- https://www.academia.edu/2667600/Compositional_contract_specification_for_REA
-- http://www.itu.dk/people/kasper/REA2004/pospapers/KasperOsterbye.pdf
-
-#### Bundled UIs
-
-TBC.
-
-#### Dependencies
-
-TBC.
-
-#### Collaborators
-
-[@tommycp3](https://github.com/tommycp3) and [@seajones7](https://github.com/seajones7) have both expressed a wish to see this module developed.
-
-- **Status:** unstarted
-
-
-
-
-
-### Legal dispute resolution
-
-#### Description / rationale
-
-A useful component for any collaboration spaces coordinating loosely-trusted parties who may require help in solving disputes from time to time.
-
-#### Bundled UIs
-
-TBC. [@tommycp3](https://github.com/tommycp3) to provide based on participant requirements.
-
-#### Dependencies
-
-TBC.
-
-#### Collaborators
-
-[@tommycp3](https://github.com/tommycp3) is working on this module along with collaborators at [NXT.Legal](https://www.nxt.legal/).
-
-- **Status:** undergoing initial research & design
 
 
 
