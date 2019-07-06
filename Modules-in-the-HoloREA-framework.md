@@ -233,7 +233,7 @@ It may be accessed via other modules to perform access checks; though it is more
 
 > @fosterlynn: I wonder if it should be Person:Profile/Persona 1:M, or 1:1, or just the Profile is the Person and we handle equivalence in the vocabulary somehow?
 >
-> @pospi: That might be a question for [@philipbeadle](https://github.com/philipbeadle)- will tag him!
+> @philipbeadle: what you have is, Device:Person:Personas:Profiles; so yes 1:M
 
 **The capability management zome** manages sets of zome capabilities across (and beyond) the REA suite of apps. For example- there is related functionality for querying REA `Fulfillments` on both the *'observation'* and *'planning'* **framework DNAs**. A typical *'genesis sequence'* for an REA-based Open Value Network might be to deploy one of these 'master' capability management networks which in turn would install a set of dependent **framework DNAs** based on one's initial configuration options (chosen from a bundled UI).
 
