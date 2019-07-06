@@ -166,10 +166,6 @@ VF will also continue to maintain its RDF-based standard at its core.  And will 
 
 
 
-## Modules in the REA API suite
-
-Details of the proposed module breakdown and user-interface components have now been moved to [[Modules in the HoloREA framework]].
-
 <!-- provided to preserve stale external links -->
 <a name="agent"></a>
 <a name="group-agent"></a>
@@ -188,6 +184,10 @@ Details of the proposed module breakdown and user-interface components have now 
 <a name="ui-apps"></a>
 <a name="inventory-management"></a>
 <a name="exchanges--markets"></a>
+
+## Modules in the REA API suite
+
+Details of the proposed module breakdown and user-interface components have now been moved to [[Modules in the HoloREA framework]].
 
 
 
