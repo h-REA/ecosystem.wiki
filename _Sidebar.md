@@ -2,6 +2,7 @@
 
 **System architecture**
 
+- [[System design rationale]]
 - [[Modules in the HoloREA framework]]
 
 **Group structure**
