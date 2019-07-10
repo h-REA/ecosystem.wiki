@@ -423,6 +423,8 @@ An added benefit we get when using Holochain for ontological storage is versioni
 > @fosterlynn: That's a big benefit if mostly true.  It makes me nervous though in terms of keeping things in sync.  But I don't have any real opinion on it yet.  If we just use the web, where does that happen in the architecture?
 >
 > @pospi: versioning? It wouldn't- we'd just be 
+>
+> @fosterlynn: no, where does retrieving web based linked open data happen in the HC architecture?
 
 #### Bundled UIs
 
