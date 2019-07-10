@@ -63,6 +63,8 @@ It may be accessed via other modules to perform access checks; though it is more
 > @fosterlynn: I wonder if it should be Person:Profile/Persona 1:M, or 1:1, or just the Profile is the Person and we handle equivalence in the vocabulary somehow?
 >
 > @philipbeadle: what you have is, Device:Person:Personas:Profiles; so yes 1:M
+>
+> @fosterlynn: Thanks, so 1:M. Note for future conversation, we will want Person:Device as a 1:M (or M:M?), so will need to reconcile that into the picture somehow.  (Our Person tries to be actually a person.)
 
 **The capability management zome** manages sets of zome capabilities across (and beyond) the REA suite of apps. For example- there is related functionality for querying REA `Fulfillments` on both the *'observation'* and *'planning'* **framework DNAs**. A typical *'genesis sequence'* for an REA-based Open Value Network might be to deploy one of these 'master' capability management networks which in turn would install a set of dependent **framework DNAs** based on one's initial configuration options (chosen from a bundled UI).
 
@@ -106,13 +108,15 @@ As such, it is recommended that development of this module be postponed until an
 
 #### Description / rationale
 
-This module is provided to manage the *ResourceSpecification*s which define the behaviour of various categories of *Resource*s, *Unit* types for measuring resources, and *Action*s which define the behavioural characteristics of different *Event*s.
+This module is provided to manage the *ResourceSpecification*s which define the behaviour of types of *Resource*s, *ProcessSpecification*s which define the behavior of types of processes, *Unit* types for measuring resources, and *Action*s which define the behavioural characteristics of different *Event*s.
 
 *(\*Note: in almost all cases, the default hard-coded actions are all that is needed.)*
 
+> @fosterlynn: We think at this point that all the actions will be hard-coded.  If a new action is needed, it would be good to get that added to ValueFlows.  But we'll see how it goes...
+
 Keeping this module separate from the recipe creation behaviours allows for a more refined data sharing approach than if the two were combined. Such specifications need to be referenced in other modules when identifying resources & events (eg. [observation](#observation) & [planning](#planning)), as well as in flow planning workflows like [recipe creation](#recipe). It is also likely that they can be integrated with [registry](#registry) functionality in order to intelligently discover and manage the ontological relationships between data from different networks.
 
-*ResourceSpecifications*, *Units* and *Actions* are tightly coupled since they form the core *'signal'* grammar found within each collaboration space (where ValueFlows is the *'carrier'* grammar which transmits the signal). As such, it makes sense to have these attributes encapsulated within the same module in order that other DNAs which need to know about the semantic cartography of networks can query them.
+*ResourceSpecifications*, *ProcessSpecifications*, *Units* and *Actions* are tightly coupled since they form the core *'signal'* grammar found within each collaboration space (where ValueFlows is the *'carrier'* grammar which transmits the signal). As such, it makes sense to have these attributes encapsulated within the same module in order that other DNAs which need to know about the semantic cartography of networks can query them.
 
 Being able to have globally accessible deployments of this module which come with preconfigured records that can be copied into localised module configurations seems like a worthwhile goal. For example, we could publish every measurement unit in the [QUDT vocabulary](http://www.qudt.org/pages/QUDToverviewPage.html) into a QUDT specification DNA and groups who are setting up new installs could pick a starting set of measurement units from a list.
 
@@ -132,10 +136,6 @@ Being able to have globally accessible deployments of this module which come wit
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** unstarted
 
-> @fosterlynn: I'm in the process of trying a bit of untangling on `ResourceSpecification` and the resource classification references, triggered by reading some recent McCarthy doc. Like the distinction should be does it "typify" or "group" the resource.  Typify is 1 and is the definitive specification of the resource, group would allow multiples and be used for searching, matching, etc.  Also what you wrote is making me think about the possibility of separating `ResourceSpecification` and something like `RecipeResource`.  This is because most of the properties that are part of `ResourceSpecification` are there because they are needed for the recipe.
-
-
-
 
 
 ### Observation
@@ -144,9 +144,8 @@ Being able to have globally accessible deployments of this module which come wit
 
 This is the 'bottom' layer of the REA vocabulary and serves to record participant's observed details about the real world into an economic ledger. It includes:
 
-- *EconomicResource*s (the 'things' in the economy) & *EconomicEvent*s (which track when *EconomicResource*s are manipulated by *Agent*s)
-- *Transfer*s (which combine *EconomicEvent*s to move resources between *Agent*s)
-- *Process*es (which change input *EconomicResource*s into different outputs)
+- *EconomicResource*s (the 'things' in the economy) & *EconomicEvent*s (which track when *EconomicResource*s are transformed, transported, or transferred by *Agent*s)
+- *Process*es (which transform or transport input *EconomicResource*s into outputs)
 
 #### Bundled UIs
 
@@ -196,14 +195,16 @@ The middle layer of REA is `planning`, which allows *Agent*s to map out future e
 
 - *Intent*s (a specification by an *Agent* that they desire some action to occur in future)
 - *Commitment*s (an acknowledgement by an *Agent* that they have agreed to perform some action)
-- *Satisfactions* (to record when *Commitment*s or *Event*s have contributed towards an *Intent*) & *Fulfilment*s (to record when *Events* have contributed towards completing *Commitment*s)
+- *Satisfactions* (to record when *Commitment*s or *Event*s have contributed towards an *Intent*) & *Fulfillment*s (to record when *Events* have contributed towards completing *Commitment*s)
 - There are also some experimental structures such as *Plan*, which allows *Agent*s to group related *Event*s, *Commitment*s, *Process*es etc into logical units for managing.
+
+> @fosterlynn: The name `Plan` and some details of the model are under discussion, but the structure is needed and has been used in applications in production.  For example, a Plan is what is created from a Recipe.
 
 Note that not all organisations use *Intent*s - if an organization plans with no need to seek matches for *Intent*s because the committing agents are pre-agreed, then planning can be done with just *Commitment*s.
 
 The *planning* module will be often used with the *observation* module for operational apps, as most organizations combine these functions, planning their work then recording the actual work.  The *planning* module could be used by itself for such applications as intent matching, budgeting, etc.
 
-> @fosterlynn: Yeah, I wonder if intent matching, or more so budgeting, should be separate apps. Part of why I say that is that separate apps exist for those things now out in the world.  Might depend on architectural considerations.  It is probably more in the logic than the underlying data model.
+> @fosterlynn: Yeah, I wonder if intent matching, or more so budgeting, should be separate apps. Part of why I say that is that separate apps exist for those things now out in the world.  Might depend on architectural considerations.  Note the VF model for budgeting is under discussion, related to the discussion on Plan.
 
 #### Bundled UIs
 
@@ -252,9 +253,8 @@ The *planning* module will be often used with the *observation* module for opera
 The 'top' layer of the ValueFlows vocabulary provides functionality for complex process templating, improvement and experimentation. This includes:
 
 - *RecipeProcess* (for declaring that a certain *Process* should be carried out as part of a larger task)
-- *RecipeFlow* (for indicating what type of *Event*s need to happen via their intended *Action*s & *ResourceSpecification*s)
-
-> @fosterlynn: and per above, most of ResourceSpecification properties.
+- *RecipeFlow* (for indicating what type of *Event*s need to happen via their intended *Action*s & *RecipeResource*s)
+- *RecipeResource* (for defining the type of resource as it relates to the *RecipeFlow*)
 
 Thus, this module provides an ability to create repeatable "blueprints" from planning & events undertaken in 'lower' modules, as well as deploying patterns to follow in the form of *Intent*s, *Commitment*s & *Event*s in order to complete different tasks.
 
@@ -275,6 +275,8 @@ It is yet to be determined as to the appropriate coupling between *Recipe* modul
 > @fosterlynn: I picture a frequent use case that people planning and working will use other people's recipes.  Open hardware designs kind of thing for example.  Also, once planning is done from a recipe it often happens that the plan has to be tweaked.  Once the plan is made, it is basically decoupled from the recipe, and does not know where it came from, except that is references "types" that are embedded in the recipe currently.  I also think I need to rethink a couple things in VF based on this, also referenced above - but for `ResourceSpecifications` /classifications as well as process classifications.
 >
 > @bhaugen: Depending on whether we want to do reactive replanning, and how we want to do it, the plan might need to access the recipe. The references to the "types" do couple the plan to the recipe, maybe sufficiently. If we allow multiple recipes for an output ResourceSpecification, we might need to know which one. But those considerations can wait until we have live user groups that want them.
+>
+> @fosterlynn: I did a PR for ValueFlows to separate out the specifications (types) from the recipe.  This should help, and I think that while we are waiting for VF to wind through its sometimes lengthy discussion, we should go with that here.  In general, I think the planning and observation layers should be decoupled from the recipe, but will need to know their specifications.  But I agree with Bob, we'll find out in practice.  (We have practice with planning from recipe, but we haven't tried versioning and forking of recipes, or more than one recipe that creates a specified resource.)
 
 #### Collaborators
 
@@ -312,7 +314,7 @@ It should be noted that there are many differing views about how appreciations s
 We'd love to hear from anyone interested in building this functionality or in creating alternative implementations with different social considerations.
 
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** unstarted
+- **Status:** unstarted, currently low priority
 
 
 
@@ -322,7 +324,7 @@ We'd love to hear from anyone interested in building this functionality or in cr
 
 #### Description / rationale
 
-A module which is perhaps the direct opposite of the appreciation module? Allows for participants to make a claim for future resources based on the occurrence of past events and some prior agreement. You could look at this as being part of the gift economy, or as subverting the gift economy by providing a facility for participants to demand payment for past gifts. The outcome depends on how the module is leveraged- especially when considering who has the ability to create such claims (ie. the intended recipient or the provider of the claimed resources).
+A module which is perhaps the direct opposite of the appreciation module? Allows for participants to make a claim for future events based on the occurrence of past events and some prior agreement. You could look at this as being part of the gift economy, or as subverting the gift economy by providing a facility for participants to demand payment for past gifts. The outcome depends on how the module is leveraged- especially when considering who has the ability to create such claims (ie. the intended recipient or the provider of the claimed resources).
 
 Given the way this plays into the social dynamics of the gift economy and contributory economies it is left as a separate module so that it can be experimented with and deployed independently.
 
@@ -389,6 +391,8 @@ Proposals are a proposed addition to the ValueFlows spec which allows relating a
 Rationale for keeping this separate is much the same as for [agreement](#agreement)&mdash; namely, more fluid collaboration across organisational boundaries and an ability to experiment with alternative proposal creation & management workflows.
 
 > @fosterlynn: Thinking about this, it is hard to imagine `Proposal` in a separate app from `Intent`.  But it might make sense if we can't duplicate schemas in different apps. I have general questions about technical constraints on modularizing by feature or use case vs modularizing by data.
+>
+> @fosterlynn: Under discussion in VF: the scope of Intent outside of Proposals.
 
 #### Bundled UIs
 
@@ -418,13 +422,15 @@ A robust ontology system for defining the classifications of *Event*s, *Resource
 
 It seems sensible that the `ontology` service always be deployed as a separate isolated DHT. It also likely makes sense that every existing semantic web ontology be deployed as its own DNA, and that these be global public services which anyone can join and help to distribute.
 
+> @fosterlynn: A terminology note to minimize confusion.  Some people (like me) would call this "taxonomy", although it will include more than taxonomies - other classification schemes like facets, tags, etc.  So maybe "classification" or something similar.  Those people would call models like REA an "ontology" (a domain ontology in that case) - because it contains relationships besides hierarchy.  I understand some people use the word "ontology" in the way used here, at least for the taxonomy structure.  So all cool, maybe just clarify the definition somewhere.
+
 An added benefit we get when using Holochain for ontological storage is versioning of ontology data, which we don't get with the current web. With Solid, for example, if the person hosting an ontology you're referencing decides to change it you have no visibility of this and can't do anything about it (unless they provide a Linked Data Notifications service, you have subscribed to it, and you have setup your own storage / logic to manage updates).
 
 > @fosterlynn: That's a big benefit if mostly true.  It makes me nervous though in terms of keeping things in sync.  But I don't have any real opinion on it yet.  If we just use the web, where does that happen in the architecture?
 >
 > @pospi: versioning? It wouldn't- we'd just be 
 >
-> @fosterlynn: no, where does retrieving web based linked open data happen in the HC architecture?
+> @fosterlynn: no, where does retrieving web based linked open data happen in the HC architecture?  and how does it get updates from that system of record?
 
 #### Bundled UIs
 
@@ -439,7 +445,7 @@ None.
 
 Despite the importance of this feature it is a low priority for the HoloREA dev team, who need to focus on the core ValueFlows system first. Appropriate emphasis on the importance of good ontological choices should be made at every available opportunity when assisting app developers with the creation of ValueFlows systems. We acknowledge that this is a far from perfect solution, and that developers are lazy. Some mess is bound to occur which will have to be resolved when proper stringent ontological frameworks are in place... but hey, it's an imperfect world and this is the nature of software. In the meantime developers should simply reference existing semantic web ontology terms via their absolute HTTP URLs. 
 
-Good places to start searching for common vocabs are https://lov.linkeddata.es/dataset/lov and http://linkeddata.org/data-sets.
+Good places to start searching for common vocabs are https://lov.linkeddata.es/dataset/lov and http://linkeddata.org/data-sets.  Also check out https://www.wikidata.org/wiki/Wikidata:Main_Page.  And there are lots of domain specific ones - the food/ag group has a number identified.
 
 - **Status:** unknown, though some work likely exists
 
