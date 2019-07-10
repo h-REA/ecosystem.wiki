@@ -8,3 +8,7 @@
 **Group structure**
 
 - [[Coordinating the REA community of practise]]
+
+**Collaborating projects**
+
+- [[Comakery]]
