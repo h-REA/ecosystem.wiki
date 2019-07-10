@@ -41,5 +41,8 @@ As an initial exploration, here is a rough mapping of CoMakery and HoloREA. (Onc
 | Review.acceptReject | ? |  |
 | Review.payContributor | EconomicEvent that pays? |  |
 
-I'm missing where the task gets assigned and the work gets done and submitted....
+Questions:
+1. How does submission of a deliverable trigger the review?
+
+
 
