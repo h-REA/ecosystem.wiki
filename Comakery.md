@@ -36,6 +36,10 @@ As an initial exploration, here is a rough mapping of CoMakery and HoloREA. (Onc
 | Task.workManyTimes | ? |  |
 | Task.whereSubmitWork | ? |  project owners review the work. Probably related to REA Claims. |
 | Task.status | ? | ready, started, submitted, approved, paid, rejected - mostly can be derived |
+| Submission | EconomicEvent | |
+| Submission.url | ? |  |
+| Submission.comment | EconomicEvent.note |  |
+| Submission.image | EconomicEvent.image |  |
 | Review | ? | when work is submitted it hangs out until the project owner approves it. Project owner can be a person, company, DAO, or other entity with approval decision making authority. |
 | Review.comment | ? |  |
 | Review.acceptReject | ? |  |
