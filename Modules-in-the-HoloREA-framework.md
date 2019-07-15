@@ -426,11 +426,9 @@ It seems sensible that the `ontology` service always be deployed as a separate i
 
 An added benefit we get when using Holochain for ontological storage is versioning of ontology data, which we don't get with the current web. With Solid, for example, if the person hosting an ontology you're referencing decides to change it you have no visibility of this and can't do anything about it (unless they provide a Linked Data Notifications service, you have subscribed to it, and you have setup your own storage / logic to manage updates).
 
-> @fosterlynn: That's a big benefit if mostly true.  It makes me nervous though in terms of keeping things in sync.  But I don't have any real opinion on it yet.  If we just use the web, where does that happen in the architecture?
+> @fosterlynn: That's a big benefit if mostly true.  It makes me nervous though in terms of keeping things in sync.  But I don't have any real opinion on it yet.  If we just use the web, where does retrieving web based linked open data happen in the HC architecture?  and how does it get updates from that system of record?
 >
-> @pospi: versioning? It wouldn't- we'd just be 
->
-> @fosterlynn: no, where does retrieving web based linked open data happen in the HC architecture?  and how does it get updates from that system of record?
+> @pospi: It doesn't. If we "use" web-based architecture, we would simply be using the URLs of semantic web ontology terms as IDs from within Holochain. There would be no real linkage or updates, except when done manually (probably only at import time).
 
 #### Bundled UIs
 
