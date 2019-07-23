@@ -569,11 +569,25 @@ TBC.
 
 #### Description / rationale
 
-A useful component for any collaboration spaces coordinating loosely-trusted parties who may require help in solving disputes from time to time.
+A useful component for any collaboration spaces coordinating loosely-trusted parties who may require help in solving disputes from time to time.  We could focus on Alternative Dispute Resolution (ADR).  Alternative Dispute Resolution is an umbrella term for a variety of means designed to assist people and organisations to settle a legal dispute without having to go to court.  The current accepted ADRs are:
+* Mediation
+* Conciliation
+* Arbitration
+* Justice Mediation
+* Collaborative Law
+
+As a first cab off the rank, we could focus on one of these out of court legal processes where each party submits written evidence of their case.
+
+All these also need to fall under a jurisdiction.
+
 
 #### Bundled UIs
 
-TBC. [@tommycp3](https://github.com/tommycp3) to provide based on participant requirements.
+- Ability for parties to pre choose their jurisdiction legal process before entering into an agreement.
+- Interfaces for viewing current agreements and ability to select transactions to escalate to one of the dispute processes mentioned above.
+- Forms for parties involved in dispute to submit further evidence.
+- Interface for a chosen mediator to review all further information and final decision made where economic resources could be requested to be redistributed and perhaps a ranking system if an agent does not follow through with the legal resource reallocation order.
+
 
 #### Dependencies
 
