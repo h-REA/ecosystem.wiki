@@ -51,6 +51,12 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - interested in providing ongoing financial support to developers working on commons projects, especially "meta-level" projects for the ecosystem
 - holding a cohort of Regenerative Agriculture projects that include supply chain apps as well as self-management and operations for food systems
 
+**Sensorica** - [The Sensorica OVN](http://www.sensorica.co/)
+ - Goals: develop and implement the open value network (OVN) model for commons-based peer production, applied to production of material goods. 
+ - A community of practice with a makerspace-type lab in Montreal, Canada. 
+ - An incubator for collaborative ventures, using collaborative entrepreneurship methodologies. 
+ - Was involved in the making of the NRP (network resource planning), developed in collaboration by Bob and Lynn, with help from Tiberius (Tibi)
+ - Interested in building the next generation NRP, as the IT infrastructure to support economic activity in network environments, based on Valueflows / HoloREA 
 
 **Peer7** - [@seajones7](https://github.com/seajones7), [@dukejones](https://github.com/dukejones)
 
