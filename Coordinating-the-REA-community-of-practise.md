@@ -55,7 +55,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
  - Goals: develop and implement the open value network (OVN) model for commons-based peer production, applied to production of material goods. 
  - A community of practice with a makerspace-type lab in Montreal, Canada. 
  - An incubator for collaborative ventures, using collaborative entrepreneurship methodologies. 
- - Was involved in the making of the NRP (network resource planning), developed in collaboration by Bob and Lynn, with help from Tiberius (Tibi)
+ - Was involved in the making of the NRP (network resource planning), developed in collaboration by Bob and Lynn, with help from Tiberius [(Tibi)](http://www.sensorica.co/home/about-us/tiberius-brastaviceanu)
  - Interested in building the next generation NRP, as the IT infrastructure to support economic activity in network environments, based on Valueflows / HoloREA 
 
 **Peer7** - [@seajones7](https://github.com/seajones7), [@dukejones](https://github.com/dukejones)
