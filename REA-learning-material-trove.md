@@ -1,5 +1,3 @@
-# REA & ValueFlows Learning Material
-
 <!-- MarkdownTOC -->
 
 - [The 10,000ft Overview](#the-10000ft-overview)
