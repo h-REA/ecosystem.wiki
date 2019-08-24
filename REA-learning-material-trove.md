@@ -1,3 +1,5 @@
+An (incomplete) consolidation of works relevant to REA accounting, ValueFlows and the various implementations thereof.
+
 <!-- MarkdownTOC -->
 
 - [The 10,000ft Overview](#the-10000ft-overview)
