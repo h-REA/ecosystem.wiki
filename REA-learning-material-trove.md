@@ -156,6 +156,7 @@ A technique for balancing supply & demand to avoid overproduction.
 - [P2P Accounting for Planetary Survival](http://commonstransition.org/p2p-accounting-for-planetary-survival/) (report)
 - [Value in the Commons Economy: Developments in Open and Contributory Value Accounting](https://www.boell.de/en/2017/02/01/value-commons-economy-developments-open-and-contributory-value-accounting) (report)
 - [Accounting for a New Economy](https://sites.google.com/site/economicgroups/neweconomy) (article)
+- [Accounting for good: Ending money and creating resilient communities](https://docs.google.com/presentation/d/1qpjqBv4dU4J7FxWTacFKfu-XqnsOx5GRYF58z9VKSMs/edit) (slides & notes)
 
 
 ### Specific topics
