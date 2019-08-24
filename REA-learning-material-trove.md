@@ -1,0 +1,227 @@
+# REA & ValueFlows Learning Material
+
+<!-- MarkdownTOC -->
+
+- [The 10,000ft Overview](#the-10000ft-overview)
+- [History](#history)
+- [REA: The Theory](#rea-the-theory)
+- [ValueFlows: The Protocol](#valueflows-the-protocol)
+    - [ValueFlows code](#valueflows-code)
+- [Open Source Implementations](#open-source-implementations)
+- [ValueFlows-compatible apps](#valueflows-compatible-apps)
+- [Applying the model](#applying-the-model)
+    - [Open Value Networks](#open-value-networks)
+    - [Value Equations](#value-equations)
+    - [Dependant demand](#dependant-demand)
+    - [Others](#others)
+- [Case studies](#case-studies)
+- [Visions of the future](#visions-of-the-future)
+    - [Specific topics](#specific-topics)
+    - [System designs & technical explorations](#system-designs--technical-explorations)
+- [Documentation and guides](#documentation-and-guides)
+    - [Documentation for particular REA-based systems](#documentation-for-particular-rea-based-systems)
+    - [Implementation guidelines for developers and communities](#implementation-guidelines-for-developers-and-communities)
+- [Example data](#example-data)
+- [Related works](#related-works)
+- [Communities to connect with](#communities-to-connect-with)
+
+<!-- /MarkdownTOC -->
+
+
+
+
+## The 10,000ft Overview
+
+- The [official ValueFlows site](https://valueflo.ws) details the protocol & conceptual overview as well as some examples and use-cases.
+- [What is REA?](http://reatechnology.com/what-is-rea.html) on the REA Technology website provides a good overview from a business perspective, though some terminology is outdated.
+- The [P2P Foundation wiki page on REA](https://wiki.p2pfoundation.net/Resource-Event-Agent_Model)
+- A recorded [ValueFlows information session](https://soundcloud.com/pos-pi/valueflows-info-session-scuttlecamp2019) from the inaugral [Scuttlebutt](https://www.scuttlebutt.nz/) camp (audio, 42min)
+
+
+
+
+
+## History
+
+- [Chronology of events](https://github.com/django-rea/rea-app/wiki#background-info) in `rea-app` wiki (most material also linked on this page)
+- [Mikorizal's 3.5 paths to the future](http://mikorizal.org/futures.html)
+
+
+
+
+
+## REA: The Theory
+
+- Bill McCarthy's [seminal paper that defines REA](https://msu.edu/user/mccarth4/McCarthy.pdf)
+- McCarthy's other [early papers on the REA theoretical model](https://msu.edu/~mccarth4/)
+- Bob Haugen & Bill McCarthy evolve [the application of REA to internet supply chains](http://www.jeffsutherland.org/oopsla2000/mccarthy/mccarthy.htm)
+- [Expanding REA to cover ad-hoc networks](http://mikorizal.org/BeyondTheEnterprise.html) of external economic entities
+- [REA as a foundation for business modelling](https://www.researchgate.net/profile/Wim_Laurier/publication/229058875_The_Resource-Event-Agent_Ontology_as_a_foundation_for_business_modeling/links/09e414ffd5784bb751000000/The-Resource-Event-Agent-Ontology-as-a-foundation-for-business-modeling.pdf)
+
+
+
+
+
+
+## ValueFlows: The Protocol
+
+- [April 2019 deep dive on ValueFlows protocol](https://www.youtube.com/watch?v=N4M0hmq3GEc) (video, 2hrs)
+
+### ValueFlows code
+
+- [ValueFlows RDF grammar](https://github.com/valueflows/valueflows)
+- [ValueFlows GraphQL reference spec](https://github.com/valueflows/vf-graphql) (includes visual schema browser)
+
+
+
+
+
+
+## Open Source Implementations
+
+These are public domain systems which implement the ValueFlows protocol.
+
+- [Django (Sensorica NRP)](https://github.com/django-rea/nrp)
+    - See also these forks: [OCP](https://github.com/django-rea/rea-app/), [FreedomCoop](https://github.com/freedomcoop/valuenetwork/), [LearnDeep](https://github.com/LearnDeepMilwaukee/valuenetwork)
+- [Holochain (HoloREA)](https://github.com/holo-rea/holo-rea)
+    - [Module breakdown](https://github.com/holo-rea/ecosystem/wiki/Modules-in-the-HoloREA-framework)
+    - [Prototype demo](https://www.youtube.com/watch?v=4MujZoqZx70&feature=youtu.be) (video)
+- [Scuttlebutt (`economic-sentences-graphql`)](https://github.com/open-app/economic-sentences-graphql)
+- [Solid (SolidBase)](https://app.solidbase.info/)
+
+
+
+
+
+## ValueFlows-compatible apps
+
+- Older [list of apps](https://github.com/valueflows/vf-apps) in the VF wiki
+- https://www.workday.com/
+- http://www.fifthseasoncoop.com/
+- [Quick Response Engine](https://en.wikipedia.org/wiki/Quick_Response_Engine), the original prototype built by [@bhaugen](https://github.com/bhaugen) at Bosch. Featured realtime material requirements planning and immediate interactive trouble-shooting of problems.
+
+https://openfoodnetwork.org/ also deserves an honourable mention, as it is an REA-like system.
+
+
+
+
+
+## Applying the model
+
+These are things that REA accounting can be applied in order to achieve. In most cases there are real case studies to support these theories; others are as yet untested.
+
+### Open Value Networks
+
+Open networks of contributors co-creating value, pioneered by Sensorica.
+
+- Fantastic [definition of OVNs](http://valuenetwork.referata.com/wiki/Main_Page) on the ValueNetwork wiki
+- [Open Value Networks: A Third Coasian Alternative to Firms and Markets](https://drive.google.com/file/d/0BxlqOeaPnXHfTkpPRlFNbzcxR0k/view) (slides)
+
+### Value Equations
+
+One possible model for determining exchange rates and value equivalence in REA systems, designed by [@fosterlynn](https://github.com/fosterlynn) for Sensorica NRP.
+
+- [NRP value equation concepts and tutorial](https://speakerdeck.com/mikorizal/10-nrp-value-equation-concepts-and-tutorial)
+- [NRP round trip](https://speakerdeck.com/mikorizal/nrp-round-trip) for value creation and reward
+- Deep dive into the [value equation algorithm](https://docs.google.com/document/d/1hg0q7zNyuM1OM-8OOoZrkCPpB_EUH8YGLLnfoDFopy4/edit)
+
+### Dependant demand
+
+A technique for balancing supply & demand to avoid overproduction.
+
+- [How the signals used by capitalist supply chains could serve a mutual coordination economy](https://blog.p2pfoundation.net/how-the-signals-used-by-capitalist-supply-chains-could-serve-a-mutual-coordination-economy/2016/02/10) (article)
+- [Dependent Demand - a Business Pattern for Balancing Supply and Demand](https://hillside.net/plop/plop97/Proceedings/haugen.pdf) (paper)
+
+### Others
+
+- [Automatic always up-to-date accounting](https://valueflo.ws/introduction/accounting.html)
+- [Ethics equations](https://www.youtube.com/watch?v=O69MWPHYBL8) (video, 45min)
+
+
+
+
+## Case studies
+
+- [Local economic development](http://locecon.org/) case studies
+    - [more on Mikorizal site](http://mikorizal.org/groups.html)
+- [Sensorica](http://www.sensorica.co/): the world's first *Open Value Network*
+    - [on what it means](https://www.youtube.com/watch?v=Ixgp8_B9g5A) (video, 18min)
+    - [on how it works](https://www.youtube.com/watch?v=CKrScVH0NlY) (video, 19min)
+- Sensorica [proposal to develop a recycling economy](https://docs.google.com/document/d/1g-7Xopde463xW0dGSDwZudhWlUFLzBhnJLzxOBxDEqE/edit) in Montreal
+
+
+
+
+
+## Visions of the future
+
+- [P2P Accounting for Planetary Survival](http://commonstransition.org/p2p-accounting-for-planetary-survival/) (report)
+- [Value in the Commons Economy: Developments in Open and Contributory Value Accounting](https://www.boell.de/en/2017/02/01/value-commons-economy-developments-open-and-contributory-value-accounting) (report)
+- [Accounting for a New Economy](https://sites.google.com/site/economicgroups/neweconomy) (article)
+
+
+### Specific topics
+
+- [The uneasy transition from supply chains to ecosystems: the value creation / value capture dilemma](https://www.academia.edu/10252910/The_uneasy_transition_from_supply_chains_to_ecosystems_The_value-creation_value-capture_dilemma) (paper)
+
+
+### System designs & technical explorations
+
+- [A minimal bottom-up P2P economic system](https://docs.google.com/document/d/1fNcmyzol72FctBbF3Nh8gLoRj6UbL9CnqLM2F7iuF2o/edit#heading=h.3scqy3a7w6uv) (document)
+- ValueFlows as an [economic sentence structure](https://ivanminutillo.com/2018/10/14/an-enconomic-markdown/), and [possible UI/UX](https://cryptpad.fr/pad/#/2/pad/view/64P7o1b-7n8WCppvlhlHoC6xqs6TYqgfuQsE7rrMxn8/) to fit
+- Sensorica's [OVN 3.0](https://docs.google.com/document/d/1QX2TK_UaQhSQubp01fByk6_Ruxae7pY8rJ_pWt2xut4/edit) proposal and [technical designs](https://docs.google.com/document/d/1tQXSUid9dvjz8IJ6sM-l77sinR3CPaR6y027lVrlEio/edit)
+
+
+
+
+## Documentation and guides
+
+### Documentation for particular REA-based systems
+
+- Sensorica [NRP training slides](https://speakerdeck.com/mikorizal):
+    - start with [the overview](https://speakerdeck.com/mikorizal/1-nrp-overview)
+    - and then [the one about configuration](https://speakerdeck.com/mikorizal/configuring-nrp)
+    - and then follow your nose from there.
+
+### Implementation guidelines for developers and communities
+
+- [Holochain REA community of practise](https://github.com/holo-rea/ecosystem/wiki/Coordinating-the-REA-community-of-practise)
+
+
+
+
+
+
+## Example data
+
+Some REA-based systems feature publicly available datasets which can be used on other platforms, especially at the *Recipe* and *Knowledge* layers.
+
+- Sensorica:
+    - [Types of resources](http://nrp.sensorica.co/accounting/resources/) traded in Sensorica's contributory economy
+    - A [recipe for building a wind turbine](http://nrp.webfactional.com/accounting/xbomfg/16/)
+        - A [plan generated from that recipe](http://nrp.webfactional.com/accounting/order-schedule/7/)
+    - A [budgeting process](http://nrp.sensorica.co/accounting/process/1114/)
+    - *...and many more!*
+
+
+
+
+## Related works
+
+These projects have no official affiliation with REA accounting or the ValueFlows protocol, but have been explored in the context of REA and could provide mutually beneficial features.
+
+- [Conversations for Action](https://valueflo.ws/introduction/cfa.html)- a structured grammar for forming agreements ([possible revisions](https://github.com/valueflows/forum.valueflo.ws/issues/131))
+- Compositional smart contracts: creating composable legal frameworks
+    - [General overview](https://www.microsoft.com/en-us/research/publication/composing-contracts-an-adventure-in-financial-engineering/) from Microsoft (paper)
+    - [Compositional contract specification for REA](https://www.academia.edu/2667600/Compositional_contract_specification_for_REA) (paper)
+    - [Structured REA contracts](http://www.itu.dk/people/kasper/REA2004/pospapers/KasperOsterbye.pdf) (paper)
+- The [MetaIntegral](https://www.metaintegral.com/) impact assessment framework are actively exploring ways to derive their qualitative metrics from quantitative REA data
+- [Kinpesa: a system for building reciprocity games](https://github.com/utunga/thankful/blob/master/doc/theory.md) outlines a framework for an abundance economy based on gifting, which focuses on de-leveraging debt and could be built on top of REA data
+- A [great list of value accounting initiatives](https://docs.google.com/document/d/1UK9eWFjQRbGtF7wAMBNyntT7kZNpvSIe5cSY_VAuE0Q/edit)
+
+
+## Communities to connect with
+
+- Official [ValueFlows chat group](https://gitter.im/valueflows/welcome)
+- The `#valueflows` channel on [Scuttlebutt](https://www.scuttlebutt.nz/)
+- The [HoloREA project section](https://forum.holochain.org/c/projects/holorea) on the Holochain forum
