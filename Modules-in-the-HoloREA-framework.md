@@ -513,6 +513,7 @@ Though not defined yet in ValueFlows, the intention of the module in VF terms is
 Further reading:
 
 - https://github.com/valueflows/forum.valueflo.ws/issues/131
+- https://github.com/valueflows/forum.valueflo.ws/issues/133
 
 #### Bundled UIs
 
