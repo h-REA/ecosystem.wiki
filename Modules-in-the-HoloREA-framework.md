@@ -802,4 +802,4 @@ There is some ongoing thought between [@pospi](https://github.com/pospi), [@ivan
 
 Another thing to note about UIs is that most groups seem to be focused on React. It may be time to move past this into W3C standard web components; so that UI kits can be used in vanilla JS apps as well as React, Angular, Polymer or anything else a developer might choose to create a UI with. [Svelte](https://svelte.dev/) or [Stencil](https://stenciljs.com/) could be appropriate technology choices; but support for Flow or TypeScript, as well as the difficulty of integrating routing & GraphQL UI components, needs to be explored further.
 
-- **Community:** https://chat.holochain.org/appsup/channels/dev-user-interface
+- **Community:** https://forum.holochain.org/t/composable-uis/540
