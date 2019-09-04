@@ -709,7 +709,7 @@ Utility zome- most components are going to want such functionality. Integrators 
 
 #### Collaborators
 
-Official Holochain project, originally started by [@RyanHow](https://github.com/RyanHow).
+Official Holochain project, originally started by [@RyanHow](https://github.com/RyanHow). Looking for new stewards, please contact [@RyanHow](https://github.com/RyanHow) or [@pdaoust](https://github.com/pdaoust) if interested.
 
 - **Code:** https://github.com/holochain/file-storage-zome
 - **Community:** https://chat.holochain.org/appsup/channels/app-file-storage
