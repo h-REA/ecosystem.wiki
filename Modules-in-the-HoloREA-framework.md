@@ -31,6 +31,13 @@ To explore and understand the rationale behind this plan and architectural decis
     - [Threaded conversations](#threaded-conversations)
 - [UI framework](#ui-framework)
     - [UI collaboration](#ui-collaboration)
+- [UI applications](#ui-applications)
+    - [Network configuration](#network-configuration)
+    - [Knowledge management](#knowledge-management)
+    - [Economy configuration](#economy-configuration)
+    - [Operational system](#operational-system)
+    - [Agreement management](#agreement-management)
+    - [Dependent functionality](#dependent-functionality)
 
 <!-- /MarkdownTOC -->
 
@@ -81,12 +88,6 @@ The expected parameters needed to allow for delegated authority are detailed [in
 - https://pad.disroot.org/p/group-agents
 - https://pad.disroot.org/p/how-group-agents-work
 
-#### Bundled UIs
-
-- Network deployment wizard
-- Network connections management
-- Administration dashboard for configuring organisational structure and permissions (capability grants)
-- Visibility of managed networks and the users whom have access to various capabilities within the network
 
 #### Dependencies
 
@@ -120,11 +121,6 @@ Keeping this module separate from the recipe creation behaviours allows for a mo
 
 Being able to have globally accessible deployments of this module which come with preconfigured records that can be copied into localised module configurations seems like a worthwhile goal. For example, we could publish every measurement unit in the [QUDT vocabulary](http://www.qudt.org/pages/QUDToverviewPage.html) into a QUDT specification DNA and groups who are setting up new installs could pick a starting set of measurement units from a list.
 
-#### Bundled UIs
-
-- Administrative configuration interface for managing available resource & action types, as well as any supporting ontological bindings which may assist with interpreting a collaboration space's data records.
-- UI for importing knowledge definitions from other DNAs.
-
 #### Dependencies
 
 - May have a dependency on [agent relationships](#agent-relationships) functionality for managing access, or may simply be administered by a participant in a 'sysadmin' type role.
@@ -146,11 +142,6 @@ This is the 'bottom' layer of the REA vocabulary and serves to record participan
 
 - *EconomicResource*s (the 'things' in the economy) & *EconomicEvent*s (which track when *EconomicResource*s are transformed, transported, or transferred by *Agent*s)
 - *Process*es (which transform or transport input *EconomicResource*s into outputs)
-
-#### Bundled UIs
-
-- Supply chain provenance & resource tracking apps
-- Inventory management
 
 #### Dependencies
 
@@ -206,18 +197,6 @@ The *planning* module will be often used with the *observation* module for opera
 
 > @fosterlynn: Yeah, I wonder if intent matching, or more so budgeting, should be separate apps. Part of why I say that is that separate apps exist for those things now out in the world.  Might depend on architectural considerations.  Note the VF model for budgeting is under discussion, related to the discussion on Plan.
 
-#### Bundled UIs
-
-- Project management
-- Work logging & time tracking
-- Skills marketplace (*Intent* matching functionality)
-
-> @fosterlynn: There will be other kinds of intent publishing and matching than skills.  Also it will be for stuff, think classified "ads" (for lack of a better word atm), or even most of e-commerce.
->
-> @fosterlynn: I have also wondered if it makes any sense to split transfer/exchange and process/produce into different apps.  There are a lot of apps that are for exchange, but don't want to do any production.  Don't know the answer.
->
-> @pospi: like what you're thinking on all of the above. I haven't listed "marketplace" as a UI in any DNAs yet since I was thinking that marketplaces might be domain-specific third-party DNAs which connect to the related networks they're brokering between to add the intent matching functionality there. But you're right, we also need that as a UI somewhere in this mix so there's a built-in one for participants based in the same collaboration space. And we can pull that same UI into higher-order marketplace components we might build down the track for easily connecting economic networks via resource exchanges.
-
 #### Dependencies
 
 - *planning* `isObservedWithin` one or more *observation* modules:
@@ -260,11 +239,6 @@ Thus, this module provides an ability to create repeatable "blueprints" from pla
 
 If an organization wants to plan from recipe (for repeatable production or business processes), then this module will be needed along with [planning](#planning). If an app provides standalone facility for open recipe creation, this module should be sufficient.
 
-#### Bundled UIs
-
-- Graphical value flow design interface for building recipes
-- Interfaces for connecting & managing linked ontology data accessible in recipe authoring workflow
-
 #### Dependencies
 
 - [Specification](#specification) modules for referencing shared resource specifications, measurement units and action types
@@ -279,8 +253,6 @@ It is yet to be determined as to the appropriate coupling between *Recipe* modul
 > @fosterlynn: I did a PR for ValueFlows to separate out the specifications (types) from the recipe.  This should help, and I think that while we are waiting for VF to wind through its sometimes lengthy discussion, we should go with that here.  In general, I think the planning and observation layers should be decoupled from the recipe, but will need to know their specifications.  But I agree with Bob, we'll find out in practice.  (We have practice with planning from recipe, but we haven't tried versioning and forking of recipes, or more than one recipe that creates a specified resource.)
 
 #### Collaborators
-
-[@pospi](https://github.com/pospi) has a strong interest in assisting with the development of the value flow design interface. See [valueflows/#507](https://github.com/valueflows/valueflows/issues/507).
 
 - **Code:** to be implemented as part of [HoloREA codebase](https://github.com/holo-rea/holo-rea)
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
@@ -298,10 +270,6 @@ A separate framework DNA for handling "gift economy" appreciation data. Allows f
 It is thought it best to keep this functionality in a separate module as it both isolates raw production observation data to its own module in [observation](#observation); and keeps contentious reciprocation logic isolated into a small decoupled unit that can be experimented with in different ways. It also allows for events recorded in different networks to be marked as appreciations for one another.
 
 It should be noted that there are many differing views about how appreciations should be recorded in the gift economy&mdash; for example, some commentators believe that recording an acknowledgement transforms an act of gratitude into a transactional obligation.
-
-#### Bundled UIs
-
-- Perhaps a "gratitude dashboard" showcasing the giving in one's local economy, similar to [@utunga](https://github.com/utunga)'s [designs](https://github.com/utunga/thankful/raw/master/doc/images/thankyous_page.jpg) for [KinPesa](https://github.com/utunga/thankful/blob/master/doc/theory.md).
 
 #### Dependencies
 
@@ -327,10 +295,6 @@ We'd love to hear from anyone interested in building this functionality or in cr
 A module which is perhaps the direct opposite of the appreciation module? Allows for participants to make a claim for future events based on the occurrence of past events and some prior agreement. You could look at this as being part of the gift economy, or as subverting the gift economy by providing a facility for participants to demand payment for past gifts. The outcome depends on how the module is leveraged- especially when considering who has the ability to create such claims (ie. the intended recipient or the provider of the claimed resources).
 
 Given the way this plays into the social dynamics of the gift economy and contributory economies it is left as a separate module so that it can be experimented with and deployed independently.
-
-#### Bundled UIs
-
-- Status dashboard allowing users to see the progress towards settling their open claims
 
 #### Dependencies
 
@@ -359,10 +323,6 @@ It also allows for more complex agreement processes or agreement records to be i
 > @fosterlynn: I think this is a pretty loose part of VF and can use some work.  I suspect that others will take on complex agreement logic (including smart contracts).  What we do need in VF is something that acts as an "exchange", bundling commitments that are part of that exchange agreement.  Many other kinds of agreements (like say a value equation, but lots of other things) may be referenced outside of VF with "under".  Given all that, I'd recommend this should be pretty low priority.  Also note that the commitments that are part of an exchange (agreement) are all part of planning, possibly as simple as an order.
 >
 > @pospi: makes sense. I think it's good to have this super-simple form as part of the suite- simply so that we have a place to dangle something that semantically means 'agreement' in a note and tag some agents in it.
-
-#### Bundled UIs
-
-- View & inspect prior agreements with other participants and check on the progress of agreed work
 
 #### Dependencies
 
@@ -393,11 +353,6 @@ Rationale for keeping this separate is much the same as for [agreement](#agreeme
 > @fosterlynn: Thinking about this, it is hard to imagine `Proposal` in a separate app from `Intent`.  But it might make sense if we can't duplicate schemas in different apps. I have general questions about technical constraints on modularizing by feature or use case vs modularizing by data.
 >
 > @fosterlynn: Under discussion in VF: the scope of Intent outside of Proposals.
-
-#### Bundled UIs
-
-- View & inspect prior proposals with other participants and check on the progress of agreed work
-- Matchmaking features to locate proposals which may be of interest
 
 #### Dependencies
 
@@ -430,11 +385,6 @@ An added benefit we get when using Holochain for ontological storage is versioni
 >
 > @pospi: It doesn't. If we "use" web-based architecture, we would simply be using the URLs of semantic web ontology terms as IDs from within Holochain. There would be no real linkage or updates, except when done manually (probably only at import time).
 
-#### Bundled UIs
-
-- Semantic data explorer, similar to eg. [TopIncs](https://www.topincs.com/SemanticCartography)
-- Ontology mapping capabilities for authoring translations between networks (perhaps stored in separate DNAs)
-
 #### Dependencies
 
 None.
@@ -462,11 +412,6 @@ In addition to registering networks for discovery, it will likely also need to c
 - Expectations for how other networks may integrate (which types of records are considered to be useful in marketplaces, for example).
 
 Further details will be uncovered naturally as development progresses.
-
-#### Bundled UIs
-
-- Network index showcasing and describing the economic activity of every publicly registered HoloREA collaboration space.
-- Master value flow explorer allowing traversal of resource flows between networks.
 
 #### Dependencies
 
@@ -515,11 +460,6 @@ Further reading:
 - https://github.com/valueflows/forum.valueflo.ws/issues/131
 - https://github.com/valueflows/forum.valueflo.ws/issues/133
 
-#### Bundled UIs
-
-- Interfaces for viewing current agreements being attempted and progressing through the CFA process.
-- Differs from standard conversational UIs by the addition of controls for managing the internal CFA state machine.
-
 #### Dependencies
 
 - Could be coupled with a [threaded conversations](#threaded-conversations) module in order to not reinvent the wheel and keep the human-readable conversation data separate to the CFA machine status.
@@ -547,10 +487,6 @@ Further reading:
 - https://www.microsoft.com/en-us/research/publication/composing-contracts-an-adventure-in-financial-engineering/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fum%2Fpeople%2Fsimonpj%2Fpapers%2Ffinancial-contracts%2Fcontracts-icfp.htm
 - https://www.academia.edu/2667600/Compositional_contract_specification_for_REA
 - http://www.itu.dk/people/kasper/REA2004/pospapers/KasperOsterbye.pdf
-
-#### Bundled UIs
-
-TBC.
 
 #### Dependencies
 
@@ -580,14 +516,6 @@ A useful component for any collaboration spaces coordinating loosely-trusted par
 As a first cab off the rank, we could focus on one of these out of court legal processes where each party submits written evidence of their case.
 
 All these also need to fall under a jurisdiction.
-
-
-#### Bundled UIs
-
-- Ability for parties to pre choose their jurisdiction legal process before entering into an agreement.
-- Interfaces for viewing current agreements and ability to select transactions to escalate to one of the dispute processes mentioned above.
-- Forms for parties involved in dispute to submit further evidence.
-- Interface for a chosen mediator to review all further information and final decision made where economic resources could be requested to be redistributed and perhaps a ranking system if an agent does not follow through with the legal resource reallocation order.
 
 
 #### Dependencies
@@ -620,10 +548,6 @@ These are lower-level modules which are not considered part of the HoloREA compo
 
 The standard Holochain 'Personas & Profiles' hApp should be used to manage an REA agent's profile data- limited to name, image, email address, primary location & other basic fields. No bespoke logic is needed, the app services all needs via its detailed 'fieldspec' API.
 
-#### Bundled UIs
-
-- Profile pages for editing one's own details in the REA ecosystem directory
-
 #### Dependencies
 
 None.
@@ -649,10 +573,6 @@ Having a public broadcast space for linked REA data also plays a role in ensurin
 
 The most likely applicable format for the data in this module is the [XDI standard](https://en.wikipedia.org/wiki/XDI)- many fields of which can be filled in by the Holochain platform request context.
 
-#### Bundled UIs
-
-- Something as detailed in [@lucksus](https://github.com/lucksus)' ultimate goals linked above; probably similar to [Noomap](http://iwg.life/s7foundation/) in appearance and functionality.
-
 #### Dependencies
 
 - The [hApp Store](https://github.com/holochain/hApp-Store) is needed to provide on-demand installation functionality
@@ -672,11 +592,6 @@ The most likely applicable format for the data in this module is the [XDI standa
 #### Description / rationale
 
 Many records in ValueFlows reference a location where something occurred or was located. It makes sense to keep such locations in a separate module such that they can be shared between other modules easily. It also makes sense to have external parties collaborate in such mapping activities in order to facilitate sharing and discoverability of new locations. We also want to provide for groups which share location data with different expectations of privacy- achievable by allowing multiple location databases to reference other network spaces.
-
-#### Bundled UIs
-
-- Map interface for authoring and exploring geospatial datasets (no proprietary UI frameworks preferred- use [Leaflet](http://leafletjs.com/) & OpenStreetMap instead of Google Maps!)
-- Ability to share and collaborate on mapping efforts.
 
 #### Dependencies
 
@@ -699,10 +614,6 @@ None.
 
 Utility zome- most components are going to want such functionality. Integrators will also want an ability to have a mixture of different file repository networks, with different levels of trust extended to collaborators.
 
-#### Bundled UIs
-
-- File manager for accessing, searching and viewing all files
-
 #### Dependencies
 
 - May depend on an [indexing DNA](#indexing) for fulltext search capability over document content.
@@ -724,10 +635,6 @@ Official Holochain project, originally started by [@RyanHow](https://github.com/
 
 Similar to the [Holodex](https://github.com/holochain/holodex) written for the Holochain Go prototype. It may be highly advantageous to have a plug-and-play module that can provide high-performance search capabilities over data from other networks so that such functionality does not have to be written within the source DNA each time.
 
-#### Bundled UIs
-
-- A powerful search interface similar to LogStash or GrayLog which redirects to the appropriate app for interacting with matched content.
-
 #### Dependencies
 
 None.
@@ -747,10 +654,6 @@ None.
 #### Description / rationale
 
 Pretty much every piece of data in REA needs an ability for participants to comment on it, negotiate & generally discuss things. An abstract "comments" module could easily service this functionality with the correct architecture.
-
-#### Bundled UIs
-
-- Conversation dashboard; something like an email client for checking your messages and responding to posts
 
 #### Dependencies
 
@@ -803,3 +706,98 @@ There is some ongoing thought between [@pospi](https://github.com/pospi), [@ivan
 Another thing to note about UIs is that most groups seem to be focused on React. It may be time to move past this into W3C standard web components; so that UI kits can be used in vanilla JS apps as well as React, Angular, Polymer or anything else a developer might choose to create a UI with. [Svelte](https://svelte.dev/) or [Stencil](https://stenciljs.com/) could be appropriate technology choices; but support for Flow or TypeScript, as well as the difficulty of integrating routing & GraphQL UI components, needs to be explored further.
 
 - **Community:** https://forum.holochain.org/t/composable-uis/540
+
+
+
+
+
+
+
+
+
+## UI applications
+
+These are "end-user facing" applications which could be (and are being) built on top of the HoloREA DNA modules. Note that they also aim for compatibility with Scuttlebutt, Django and other REA implementations via the `vf-graphql` schema bindings.
+
+Each application is listed along with its DNA module dependencies. Those under active development are expanded with details & current status of the project.
+
+
+
+### Network configuration
+
+General-purpose functionality required for configuring & managing groups and organisations in fractally composable Holochain networks.
+
+(*Holochain Core functionality?*)-
+
+- Network deployment wizard (?)
+- Network connections management (?)
+- Visibility of managed networks and the users whom have access to various capabilities within the network (?)
+- Profile pages for editing one's own details in the REA ecosystem directory (*Personas*)
+- Administration dashboard for configuring organisational structure and permissions / capability grants (*Agent Relationships*) 
+
+(*Indexing & discoverability*)-
+
+- Network index showcasing and describing the economic activity of every publicly registered HoloREA collaboration space (*Registry* or built-in Holochain hApp store functionality)
+- Master value flow explorer allowing traversal of resource flows between networks (*Registry* or built-in Holochain hApp store functionality; plus connected *Observation*, *Planning* & potentially *Recipe* DNAs)
+
+
+
+### Knowledge management
+
+- Semantic data explorer, similar to eg. [TopIncs](https://www.topincs.com/SemanticCartography) (*Ontology*)
+- Ontology mapping capabilities for authoring translations between networks (perhaps stored in separate DNAs) (*Ontology* & *Specification*)
+- Management of any supporting ontological bindings which may assist with interpreting a collaboration space's data records (*Ontology*)
+
+
+
+### Economy configuration
+
+More or less any application integrating with HoloREA will require these interfaces to be present in order to configure and set up a network.
+
+- Administrative configuration interface for managing available resource, process & unit types (*Specification*)
+- UI for importing predefined configurations and/or knowledge definitions from other DNAs (*Specification*)
+- UI for managing linked ontology data in resource & process specifications (*Specification* & *Ontology*)
+- Interfaces for connecting & managing linked ontology data accessible in recipe authoring workflow (*Recipe* & *Ontology*)
+- Graphical value flow design interface for building recipes (*Specification* & *Recipe*)
+    - [@pospi](https://github.com/pospi) has a strong interest in assisting with the development of the value flow design interface; see [valueflows/#507](https://github.com/valueflows/valueflows/issues/507).
+
+
+
+### Operational system
+
+These are "runtime" HoloREA modules which the bulk of participants interact with in their daily activities.
+
+- Supply chain provenance & resource tracking apps (*Specification* & *Observation*)
+- Inventory management (*Specification* & *Observation*)
+- Project management (*Specification*, *Observation* & *Planning*)
+- Work logging & time tracking (*Specification*, *Observation* & *Planning*)
+- Skills marketplace / *Intent* matching functionality (*Specification*, *Observation* & *Planning*)  
+    > @fosterlynn: There will be other kinds of intent publishing and matching than skills.  Also it will be for stuff, think classified "ads" (for lack of a better word atm), or even most of e-commerce.
+    >
+    > @fosterlynn: I have also wondered if it makes any sense to split transfer/exchange and process/produce into different apps.  There are a lot of apps that are for exchange, but don't want to do any production.  Don't know the answer.
+    >
+    > @pospi: like what you're thinking on all of the above. I haven't listed "marketplace" as a UI in any DNAs yet since I was thinking that marketplaces might be domain-specific third-party DNAs which connect to the related networks they're brokering between to add the intent matching functionality there. But you're right, we also need that as a UI somewhere in this mix so there's a built-in one for participants based in the same collaboration space. And we can pull that same UI into higher-order marketplace components we might build down the track for easily connecting economic networks via resource exchanges.
+- Perhaps a "gratitude dashboard" showcasing the giving in one's local economy, similar to [@utunga](https://github.com/utunga)'s [designs](https://github.com/utunga/thankful/raw/master/doc/images/thankyous_page.jpg) for [KinPesa](https://github.com/utunga/thankful/blob/master/doc/theory.md) (*Specification*, *Observation* & *Appreciation*)
+- Status dashboard allowing users to see the progress towards settling their open claims (*Specification*, *Observation* & *Claim*)
+
+
+### Agreement management
+
+- View & inspect prior agreements with other participants and check on the progress of agreed work (*Specification*, *Observation*, *Planning* & *Agreement*)
+- View & inspect prior proposals with other participants and check on the progress of agreed work (*Specification*, *Observation*, *Planning*, *Agreement* & *Proposal*)
+- Matchmaking features to locate proposals which may be of interest (*Specification*, *Observation* & *Proposal*)
+- Interfaces for viewing current agreements being attempted and progressing through the CFA process (*CfAs*, *Agreement* & *Proposal*)
+- Ability for parties to pre choose their jurisdiction legal process before entering into an agreement (*Legal dispute resolution*)
+- Interfaces for viewing current agreements and ability to select transactions to escalate to a dispute resolution process (*Legal dispute resolution*, *Agreement*)
+- Forms for parties involved in dispute to submit further evidence (*Legal dispute resolution*, *Agreement*, *Planning*, *Observation* & *Specification*)
+- Interface for a chosen mediator to review all further information and final decision made where economic resources could be requested to be redistributed and perhaps a ranking system if an agent does not follow through with the legal resource reallocation order (*Legal dispute resolution*, *Agreement*, *Planning*, *Observation* & *Specification*)
+
+
+
+### Dependent functionality
+
+- Something as detailed in [@lucksus](https://github.com/lucksus)' ultimate goals linked above; probably similar to [Noomap](http://iwg.life/s7foundation/) in appearance and functionality (*Links*)
+- Map interface for authoring and exploring geospatial datasets (no proprietary UI frameworks preferred- use [Leaflet](http://leafletjs.com/) & OpenStreetMap instead of Google Maps!). Ability to share and collaborate on mapping efforts. (*Location Mapping*)
+- File manager for accessing, searching and viewing all files (*File uploads*)
+- A powerful search interface similar to LogStash or GrayLog which redirects to the appropriate app for interacting with matched content (*Indexing*)
+- Conversation dashboard; something like an email client for checking your messages and responding to posts (*Threaded Conversations*)
