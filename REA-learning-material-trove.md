@@ -221,10 +221,12 @@ These projects have no official affiliation with REA accounting or the ValueFlow
 - [Modular Organizing Terminology](https://github.com/gcassel/Modular-Organizing-Terminology) intends to facilitate useful communication, coordination and collaboration in diverse social contexts without requiring potentially noisy complexity or specificity.
 - [Kinpesa: a system for building reciprocity games](https://github.com/utunga/thankful/blob/master/doc/theory.md) outlines a framework for an abundance economy based on gifting, which focuses on de-leveraging debt and could be built on top of REA data
 - A [great list of value accounting initiatives](https://docs.google.com/document/d/1UK9eWFjQRbGtF7wAMBNyntT7kZNpvSIe5cSY_VAuE0Q/edit)
+- Another [list of economic experiments](http://mikorizal.org/links.html) on the Mikorizal site
 
 
 ## Communities to connect with
 
 - Official [ValueFlows chat group](https://gitter.im/valueflows/welcome)
+- [Open App Ecosystem](https://www.loomio.org/g/exAKrBUp/open-app-ecosystem) Loomio group (broader discussion of projects involved with the creation of independent economic networks)
 - The `#valueflows` channel on [Scuttlebutt](https://www.scuttlebutt.nz/)
 - The [HoloREA project section](https://forum.holochain.org/c/projects/holorea) on the Holochain forum
