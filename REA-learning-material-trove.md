@@ -217,6 +217,8 @@ These projects have no official affiliation with REA accounting or the ValueFlow
     - [Compositional contract specification for REA](https://www.academia.edu/2667600/Compositional_contract_specification_for_REA) (paper)
     - [Structured REA contracts](http://www.itu.dk/people/kasper/REA2004/pospapers/KasperOsterbye.pdf) (paper)
 - The [MetaIntegral](https://www.metaintegral.com/) impact assessment framework are actively exploring ways to derive their qualitative metrics from quantitative REA data
+- [Rapid Sensemaking Framework](https://github.com/rapid-sensemaking-framework/noflo-rsf#non-technical-overview) has a lot of commonalities and some overlap with ValueFlows, particularly `Process`es and `Recipe`s.
+- [Modular Organizing Terminology](https://github.com/gcassel/Modular-Organizing-Terminology) intends to facilitate useful communication, coordination and collaboration in diverse social contexts without requiring potentially noisy complexity or specificity.
 - [Kinpesa: a system for building reciprocity games](https://github.com/utunga/thankful/blob/master/doc/theory.md) outlines a framework for an abundance economy based on gifting, which focuses on de-leveraging debt and could be built on top of REA data
 - A [great list of value accounting initiatives](https://docs.google.com/document/d/1UK9eWFjQRbGtF7wAMBNyntT7kZNpvSIe5cSY_VAuE0Q/edit)
 
