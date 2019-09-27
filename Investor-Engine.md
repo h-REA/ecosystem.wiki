@@ -40,7 +40,7 @@ startup and investment and any company looking to secure holochain assets.
 
 ## Location
 
-worldwide
+Brisbane
 
 ## Status of engagement
 
