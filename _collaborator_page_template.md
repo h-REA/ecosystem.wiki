@@ -1,8 +1,8 @@
 <!--
 INSTRUCTIONS:
 
-Simply replace all sections contained within curly braces {like this} with appropriate content as described.
-If you're unsure, just write "TBC".
+Simply replace all sections contained within curly braces {like this} with appropriate content as described. Remove the curly braces as you make the replacements.
+If you're unsure on some details, just write "TBC".
 
 For the "Status of engagement" section, please assign each item one of the following values:
 
