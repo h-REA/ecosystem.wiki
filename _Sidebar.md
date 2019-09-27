@@ -12,4 +12,5 @@
 
 **Collaborating projects**
 
+- [[InvestorEngine]]
 - [[Comakery]]
