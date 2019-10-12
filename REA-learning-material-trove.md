@@ -53,6 +53,7 @@ An (incomplete) consolidation of works relevant to REA accounting, ValueFlows an
 ## REA: The Theory
 
 - Bill McCarthy's [seminal paper that defines REA](https://msu.edu/user/mccarth4/McCarthy.pdf)
+    - [Addendum from Bob Haugen](https://github.com/valueflows/valueflows/wiki/REA-Processes) clarifying additions to the model not covered in the original paper
 - McCarthy's other [early papers on the REA theoretical model](https://msu.edu/~mccarth4/)
 - Bob Haugen & Bill McCarthy evolve [the application of REA to internet supply chains](http://www.jeffsutherland.org/oopsla2000/mccarthy/mccarthy.htm)
 - [Expanding REA to cover ad-hoc networks](http://mikorizal.org/BeyondTheEnterprise.html) of external economic entities
