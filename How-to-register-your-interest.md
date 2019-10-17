@@ -1,8 +1,9 @@
+Adding the details of your organisation, community or business to this wiki is a great way to showcase your project and connect with others who may be able to provide valuable resources & services. There are two easy ways to get this done:
+
 1. Create your own wiki page using **[the provided template](https://github.com/holo-rea/ecosystem/wiki/_collaborator_page_template/_edit)**. This is the preferred option for those who are familiar with Markdown syntax, as entering a page directly means no further admin work is needed.
     - You can clone the wiki via `https://github.com/holo-rea/ecosystem.wiki.git` and edit as a normal git repository or [create a new page online](https://github.com/holo-rea/ecosystem/wiki/_new).
     - After you've saved your page, [add a link to it in the side menu](https://github.com/holo-rea/ecosystem/wiki/_Sidebar/_edit).
 2. If the above daunts you, another option is to copy the template into a [new issue in the holo-rea/ecosystem project](https://github.com/holo-rea/ecosystem/issues/new), or simply write your own words and ask to be included in the index.
-3. If you're super super pressed for time then feel free to just reply here in brief and one of our team can follow up with an issue etc to track the necessary admin work.
 
 All responses will also be included in a larger "ecosystem map" diagram / document. This is currently an early work in progress but will be shared as soon as it's been cleaned up a bit. Also note that this map extends beyond the Holochain ecosystem ;)
 
