@@ -9,6 +9,7 @@
 **Group structure**
 
 - [[Coordinating the REA community of practise]]
+- [[How to register your interest]]
 
 **Collaborating projects**
 
