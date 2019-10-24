@@ -187,6 +187,7 @@ A technique for balancing supply & demand to avoid overproduction.
 
 ### Implementation guidelines for developers and communities
 
+- [https://github.com/valueflows/vf-apps](Efforts to create ValueFlows app specifications)- for example see [#3](https://github.com/valueflows/vf-apps/issues/3) & [#4](https://github.com/valueflows/vf-apps/issues/4)
 - [Holochain REA community of practise](https://github.com/holo-rea/ecosystem/wiki/Coordinating-the-REA-community-of-practise)
 
 
