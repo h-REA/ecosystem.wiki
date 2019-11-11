@@ -66,6 +66,11 @@ An (incomplete) consolidation of works relevant to REA accounting, ValueFlows an
 
 ## ValueFlows: The Protocol
 
+- [App functional specifications](https://github.com/valueflows/vf-apps)
+- [Flow traversal algorithm](https://github.com/valueflows/vf-apps-traversing-the-flows)
+- [Recipes for repeated process flows](https://github.com/valueflows/vf-apps-recipes)
+- Use of ValueFlows in [planning within federated economic networks](https://github.com/valueflows/vf-apps-planning/)
+- [Requirements for agent functionality](https://github.com/valueflows/vf-apps-agents) in VF-compatible apps
 - [April 2019 deep dive on ValueFlows protocol](https://www.youtube.com/watch?v=N4M0hmq3GEc) (video, 2hrs)
 
 ### ValueFlows code
@@ -96,7 +101,7 @@ These are public domain systems which implement the ValueFlows protocol.
 
 ## ValueFlows-compatible apps
 
-- Older [list of apps](https://github.com/valueflows/vf-apps) in the VF wiki
+- List in the [vf-apps readme](https://github.com/valueflows/vf-apps)
 - https://www.workday.com/
 - http://www.fifthseasoncoop.com/
 - [Quick Response Engine](https://en.wikipedia.org/wiki/Quick_Response_Engine), the original prototype built by [@bhaugen](https://github.com/bhaugen) at Bosch. Featured realtime material requirements planning and immediate interactive trouble-shooting of problems.
