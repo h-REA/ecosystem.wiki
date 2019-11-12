@@ -277,6 +277,8 @@ It should be noted that there are many differing views about how appreciations s
     - `Appreciation.appreciationOf` some `EconomicEvent`
     - `Appreciation.appreciationWith` some `EconomicEvent`
 
+> @sidsthalekar: Potentially, could this be used for non-material wealth like reputation? Validation of any form like claps, likes, ratings etc., which are acknowledgements more than transactions? 
+
 #### Collaborators
 
 We'd love to hear from anyone interested in building this functionality or in creating alternative implementations with different social considerations.
