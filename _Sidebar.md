@@ -1,17 +1,32 @@
 - [[Home]]
 - [[REA learning material trove]]
 
-**System architecture**
+### Ecosystem information
+
+- [[Groups using HoloREA]]
+    - [[Coordinating the REA community of practise]]
+- [[How to register your interest]]
+
+### Project information
 
 - [[System design rationale]]
 - [[Modules in the HoloREA framework]]
 
-**Group structure**
+### For integrators
 
-- [[Coordinating the REA community of practise]]
-- [[How to register your interest]]
+- [[Requesting consultation services]]
+- [[Engaging with other ecosystem members]]
 
-**Collaborating projects**
+### For contributors
 
-- [[Investor-Engine]]
-- [[Comakery]]
+**General information**
+
+- [[How to contribute to the HoloREA project]]
+- [[Financial support for contributions]]
+
+**Developer guidelines**
+
+- [[For new code contributors]] **\(read this first!\)**
+- [[Setting up HoloREA for development]] \(required software\)
+- [[Contributor workflow]] \(git usage & project management workflows\)
+- [[Platform maintenance tasks]] \(scaffolding, upgrading Holochain etc\)
