@@ -3,6 +3,7 @@
 - [Quick start](#quick-start)
     - [Install Nix](#install-nix)
     - [Init the project](#init-the-project)
+- [Multi-project setup](#multi-project-setup)
 - [Recommended dev tools](#recommended-dev-tools)
     - [Code quality](#code-quality)
         - [Linters](#linters)
@@ -34,6 +35,12 @@ You should now have `nix-shell` available in your PATH and be able to proceed wi
 2. Run `yarn` to install project dependencies.
 
 Once configured, you should run `nix-shell` any time you're working on this project to bring all tooling online.
+
+
+
+## Multi-project setup
+
+For developers who need to work on other ValueFlows-related codebases whilst developing HoloREA, check out the [ValueFlows project metarepo](https://github.com/holo-rea/valueflows-project-metarepo/).
 
 
 
