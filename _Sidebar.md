@@ -1,16 +1,16 @@
 - [[Home]]
 - [[REA learning material trove]]
 
+### Project information
+
+- [[System design rationale]]
+- [[Modules in the HoloREA framework]]
+
 ### Ecosystem information
 
 - [[Groups using HoloREA]]
     - [[Coordinating the REA community of practise]]
 - [[How to register your interest]]
-
-### Project information
-
-- [[System design rationale]]
-- [[Modules in the HoloREA framework]]
 
 ### For integrators
 
