@@ -1,23 +1,23 @@
 - [[Home]]
 - [[REA learning material trove]]
 
-#### Ecosystem information
+### Ecosystem information
 
 - [[Groups using HoloREA]]
     - [[Coordinating the REA community of practise]]
 - [[How to register your interest]]
 
-#### Project information
+### Project information
 
 - [[System design rationale]]
 - [[Modules in the HoloREA framework]]
 
-#### For integrators
+### For integrators
 
 - [[Requesting consultation services]]
 - [[Engaging with other ecosystem members]]
 
-#### For contributors
+### For contributors
 
 **General information**
 
