@@ -1,0 +1,1 @@
+> @sidsthalekar: Would you guys be open to a few hyper-collaborative funding options? We think there might be merit in keeping our dev team ultra-thin, and instead building it as a community curated through HoloREA. I can share details :) 
