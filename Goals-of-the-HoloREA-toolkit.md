@@ -1,0 +1,35 @@
+*(TODO: this page needs expanding upon with some better words, it's just to get things started!)*
+
+## High-level project goals
+
+- Enable groups of any kind to create and own their economic and social independence.
+- Create the most powerful software available for coordinating & managing resources and people.
+- Provide a base layer for a new economy that can freely transfer value within and inbetween communities whilst also allowing them to function autonomously and resiliently.
+- Make using the stuff accessible to all peoples.
+- Make developing the stuff accessible to all peoples.
+- Make governing the stuff accessible to all peoples.
+- Move slow and fix things.
+
+
+## Guardrails in place
+
+- accountability (I answer to others)
+    - (for those using)
+        - [Enable third-party critique](https://github.com/holo-rea/ecosystem/wiki/Modules-in-the-HoloREA-framework#links) <!-- [Bob's images of cake waste are good here] -->
+    - (for those building)
+        - A discussion needs to be started! (`#protocol-councils`)
+- interoperability (I can speak with others)
+    - protocol bridges
+    - data translators
+    - choice of platform (protocol, integration & consultation work)
+- accessibility (I can use it)
+    - simplicity
+    - configurability
+- extensibility (I can build with it)
+    - hyper-modularity
+    - pluggability
+    - good architecture (the simplest code that can do the job)
+- agility
+    - (see 'extensibility')
+    - re-questioning appropriateness of protocol & technology
+    - receptivity to other protocols and technologies
