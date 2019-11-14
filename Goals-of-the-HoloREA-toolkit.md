@@ -29,6 +29,7 @@
         - Governance of [shared language structures](https://github.com/holo-rea/ecosystem/wiki/Modules-in-the-HoloREA-framework#specification) for describing resources and processes
         - A discussion needs to be started! (`#protocol-councils`)
 - **interoperability** (I can speak with others)
+    - common vocabularies (especially resource ontologies)
     - protocol bridges
     - data translators
     - choice of platform (protocol, integration & consultation work)
