@@ -3,6 +3,7 @@
 
 ### Project information
 
+- [[Goals of the HoloREA toolkit]]
 - [[System design rationale]]
 - [[Modules in the HoloREA framework]]
 
