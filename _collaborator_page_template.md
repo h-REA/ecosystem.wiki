@@ -20,7 +20,7 @@ http://example.com
 - [About](#about)
 - [Interest area / market vertical](#interest-area--market-vertical)
 - [Location](#location)
-- [Collaboration structure](#collaboration-structure
+- [Collaboration structure](#collaboration-structure)
 - [Status of engagement](#status-of-engagement)
 - [Internal economy](#internal-economy)
     - [Skills utilised](#skills-utilised)
