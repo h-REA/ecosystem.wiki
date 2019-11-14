@@ -1,3 +1,12 @@
+<!-- MarkdownTOC -->
+
+- [High-level project goals](#high-level-project-goals)
+- [Guardrails in place](#guardrails-in-place)
+- [Lines of inquiry](#lines-of-inquiry)
+
+<!-- /MarkdownTOC -->
+
+
 *(TODO: this page needs expanding upon with some better words, it's just to get things started!)*
 
 ## High-level project goals
@@ -33,3 +42,9 @@
     - (see 'extensibility')
     - re-questioning appropriateness of protocol & technology
     - receptivity to other protocols and technologies
+
+## Lines of inquiry
+
+- How do we create frameworks that explicitly draw in the sociologists?
+- How do we create frameworks that allow local inhabitants of land to own their economic independence?
+- How do we create frameworks that allow local languages to flourish?
