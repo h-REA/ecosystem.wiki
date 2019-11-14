@@ -20,6 +20,7 @@ http://example.com
 - [About](#about)
 - [Interest area / market vertical](#interest-area--market-vertical)
 - [Location](#location)
+- [Collaboration structure](#collaboration-structure
 - [Status of engagement](#status-of-engagement)
 - [Internal economy](#internal-economy)
     - [Skills utilised](#skills-utilised)
@@ -41,6 +42,12 @@ http://example.com
 ## Location
 
 {If this is a place-based project, indicate the locality / region. Otherwise, just write "worldwide".}
+
+## Collaboration structure
+
+- Group type: {eg. company, not for profit, social enterprise, consortium, community, village}
+- Access type: {open access, permissioned, private OR mixed}
+- Software type: {open source OR proprietary}
 
 ## Status of engagement
 
