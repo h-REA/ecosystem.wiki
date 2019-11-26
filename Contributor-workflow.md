@@ -31,6 +31,10 @@ If you are unsalaried or experiencing financial hardship, please consider becomi
 
 We try to keep process overhead to a minimum when managing HoloREA's development. We all quit our day jobs to do this, after all. Nevertheless, some formality is necessary to keep things streamlined as we move together and ensure that everybody's work can be smoothly combined.
 
+Our daily workflow looks like this:
+
+![Everyday developer workflow](images/everyday-developer-workflow.svg)
+
 If you would like to improve these processes, we love you! Please [file an issue](https://github.com/holo-rea/ecosystem/issues/new) and tell us your thoughts.
 
 
