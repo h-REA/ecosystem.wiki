@@ -19,6 +19,7 @@ To explore and understand the rationale behind this plan and architectural decis
     - [Ontology](#ontology)
     - [Registry](#registry)
 - [Specialised module breakdown](#specialised-module-breakdown)
+    - [Value Equations \(income distribution\)](#value-equations-income-distribution)
     - [Conversations for Action](#conversations-for-action)
     - [Compositional smart contracts](#compositional-smart-contracts)
     - [Legal dispute resolution](#legal-dispute-resolution)
@@ -445,6 +446,23 @@ Further details will be uncovered naturally as development progresses.
 ## Specialised module breakdown
 
 There are some specific use-cases that consumers of the HoloREA framework will likely want solved in some particular scenarios. Good examples are environments that require more legal rigour around agreement management procedures, repudiation and accountability.
+
+
+
+
+### Value Equations (income distribution)
+
+A *Value Equation* is an algorithm originally proposed by Lynn Foster and Tiberius Brastaviceanu as part of Sensorica's original NRP system. Value equations codify sets of contribution / reward agreements and manage automatic equity distributions in response to recorded REA event observations.
+
+Further reading:
+
+- [NRP Value Equation Concepts and Tutorial](https://speakerdeck.com/mikorizal/10-nrp-value-equation-concepts-and-tutorial)
+- [NRP Value Equation Algorithm](https://docs.google.com/document/d/1hg0q7zNyuM1OM-8OOoZrkCPpB_EUH8YGLLnfoDFopy4/edit)
+
+#### Dependencies
+
+- [Observation](#observation) and [specification](#specification) modules
+
 
 
 
