@@ -33,7 +33,7 @@ If you have a project which is building digital commons or open source infrastru
 
 ## How can I get paid for code contributions?
 
-If you don't have a day job and take care of your own tax then there are no potential legal issues with us paying you for your time.
+If your employer is not already paying you for time spent contributing to HoloREA and you manage your own tax, then there are no potential legal issues with us paying you for your time.
 
 Per our [contributor workflow notes on picking up new tasks](https://github.com/holo-rea/ecosystem/wiki/Contributor-workflow#picking-up-new-work), simply assign an issue to take ownership of it. If you wish to be paid for the work, login to CoMakery and create a new batch and/or task which references the issue. 
 
