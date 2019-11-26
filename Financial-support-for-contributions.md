@@ -35,7 +35,7 @@ If you have a project which is building digital commons or open source infrastru
 
 If your employer is not already paying you for time spent contributing to HoloREA and you manage your own tax, then there are no potential legal issues with us paying you for your time.
 
-Per our [contributor workflow notes on picking up new tasks](https://github.com/holo-rea/ecosystem/wiki/Contributor-workflow#picking-up-new-work), simply assign an issue to take ownership of it. If you wish to be paid for the work, login to CoMakery and create a new batch and/or task which references the issue. 
+Per our [contributor workflow notes on picking up new tasks](https://github.com/holo-rea/ecosystem/wiki/Contributor-workflow#picking-up-new-work), simply assign an issue to take ownership of it. If you wish to be paid for the work, login to CoMakery and create a new batch and/or task which references the issue- an admin will assign tokens to the batch so that you can get a gauge of what the work is worth before starting.
 
 Note that this is a temporary workflow which we'll revisit when we have the ability to provide CoMakery with an equivalent REA-based feature set to that which Github currently affords us; or when CoMakery supports syncing of Github issues and milestones into tasks and batches.
 
