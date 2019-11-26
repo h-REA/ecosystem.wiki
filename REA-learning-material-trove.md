@@ -71,6 +71,7 @@ An (incomplete) consolidation of works relevant to REA accounting, ValueFlows an
 - [Recipes for repeated process flows](https://github.com/valueflows/vf-apps-recipes)
 - Use of ValueFlows in [planning within federated economic networks](https://github.com/valueflows/vf-apps-planning/)
 - [Requirements for agent functionality](https://github.com/valueflows/vf-apps-agents) in VF-compatible apps
+- [ValueFlows project wiki](https://github.com/valueflows/valueflows/wiki)
 - [April 2019 deep dive on ValueFlows protocol](https://www.youtube.com/watch?v=N4M0hmq3GEc) (video, 2hrs)
 
 ### ValueFlows code
@@ -189,6 +190,7 @@ A technique for balancing supply & demand to avoid overproduction.
     - start with [the overview](https://speakerdeck.com/mikorizal/1-nrp-overview)
     - and then [the one about configuration](https://speakerdeck.com/mikorizal/configuring-nrp)
     - and then follow your nose from there.
+- Sensorica [NRP wiki](https://github.com/valnet/valuenetwork/wiki)
 
 ### Implementation guidelines for developers and communities
 
