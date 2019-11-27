@@ -26,6 +26,7 @@ So far, these are the projects that will be funded by the group. Projects typica
 - [Holo-REA](https://www.comakery.com/p/9511fbeab84d92c940f9d30b4e509c8ea3c07079)
 - [ValueFlows UI](https://www.comakery.com/p/50adf8e2a97dd0159c0de9d768200038eaa3cf59)
 - [InvestorEngine](https://www.comakery.com/p/5f5156f5924427360564306d66e1b93ca3f7d138)
+- [Sacred Capital](https://www.comakery.com/p/149f330ec93688c0bb0a5714925f87517dd2ca98)
 
 If you have a project which is building digital commons or open source infrastructure for new economic and social coordination paradigms, please [get in touch](https://github.com/holo-rea/ecosystem/issues/new) and tell us about your work!
 
