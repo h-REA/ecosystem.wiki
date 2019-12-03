@@ -21,7 +21,7 @@
 
 You need to run your Holochain tooling (`hc` & `holochain` binaries, `cargo`, `rustc`, `node` etc **and your editor**) from within a Nix shell in order to have access to all the CLI applications you'll need in development. It is installed via:
 
-  curl https://nixos.org/nix/install | sh
+    curl https://nixos.org/nix/install | sh
 
 You should now have `nix-shell` available in your PATH and be able to proceed with running this package's installation steps.
 
