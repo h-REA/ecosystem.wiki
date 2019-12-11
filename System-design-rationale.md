@@ -20,6 +20,10 @@ This page explores the thinking and reasoning behind the proposed [[Modules in t
     - [Holochain](#holochain)
     - [REA](#rea)
 - [Open questions for Holochain team](#open-questions-for-holochain-team)
+    - [Group agent functionality](#group-agent-functionality)
+    - [Data integrity](#data-integrity)
+    - [Addressing](#addressing)
+    - [Packaging and deployment](#packaging-and-deployment)
 
 <!-- /MarkdownTOC -->
 
@@ -56,9 +60,14 @@ This page explores the thinking and reasoning behind the proposed [[Modules in t
 
 ### Holochain guiding truths
 
+- Holochain's architecture does not allow agent keys that are under the control of multiple entities. An agent key corresponds to a single device; that device is *always* a single point of failure.
+    - As such, any "group agent" abstractions created for Holochain apps need to be implement as just that - abstractions.
+- It is not possible to create a capability token and lock it up within a DNA somehow, so that it can *only* be used in operations that are triggered by the DNA (rather than triggered directly by an agent). Any capability token created can always be used in its raw form by a savvy human agent.
 - It is possible to create entries of types defined in other zomes, provided the target zome is in the same DNA. This allows for behaviours where the logic of a module needs to be constrained. You can see this in operation in the bindings between the `EconomicEvent` and `EconomicResource` zomes- if event were to `call` the resource creation process through the zome API gateway, then third-parties would be able to call that method directly as well and thus bypass the resource field instantiation logic that depends on the event data.
 - Entry types can only be defined once per DNA. It crashes Holochain to have the same entry type defined in multiple zomes within the same DNA.
 - We shouldn't see cross-zome or cross-DNA communication as a significant performance issue, nor let it influence our design choices. [Via](https://chat.holochain.org/appsup/pl/7x35bffjfbysfk3bkjo1h8othw) [@lucksus](https://github.com/lucksus): *"The extra run-time effort of spawning a clean WASM sandbox for this other call is something that was optimized a bit and will get optimized even more in the future. That should not be a reason to not do that."*
+- There is always a copy of any publicly published DHT entry stored in the local source chain of the agent who authored it. Thus no extra effort is needed to manage data sovereignty.
+    - Counter-signing a record means manually sharing the provenance metadata between two different agent's source chains.
 
 ### REA guiding truths
 
@@ -158,17 +167,44 @@ More outlined in https://github.com/holo-rea/holo-rea/issues/26.
 
 ## Open questions for Holochain team
 
+### Group agent functionality
+
 - What do we think of a pattern for capability management DNA which applies capabilities to *other* DNAs?
-- Can you have an agent key which no single person has access to? NO.
-    - Can you generate a capability token for a non-agent identity?
-        - Can you generate arbitrary capability tokens on the fly & validate them by hand within a zome callback?
-- How is validation for links deferred until the source entry is present?
-    - Could the same logic be used from the HDK layer to defer an update until dependant pieces of data have been written?
-- How will 'UI DNA packages' work? What will be involved in releasing Holochain apps with no DNA backend which connect to *other* installed DNAs?
-- What will configuring an app like a HoloREA installation look like to the end-participant; regarding the need for so many bridge configurations?
-- How will data migration look when upgrading an hApp? What is the usability cost to the end-participant?
-- How can one bridge an arbitrary number of networks which all provide the same functionality trait?
+    - Why it would need to be an app, could it not just be a configuration generator for 'app bundles'?
+    - Does it really need to be distributed?
+
+- Can you generate arbitrary capability tokens on the fly & validate them by hand within a zome callback?
+- Can you generate a capability token for a non-agent identity?
+    - Can I verify a capability token against a non-agent identity?
+    - Validation callbacks might be much more appropriate way of doing this: they could check the [agent-relationships](https://github.com/holo-rea/ecosystem/wiki/Modules-in-the-HoloREA-framework#agent-relationships) DNA
+
+### Data integrity
+
+- How can transaction atomicity be handled in Holochain apps?
+    - Currently, validation for links is deferred until the source entry is present, as a special case.
+    - Eventually there will be a general-purpose framework for describing dependencies between entries and links.
+    - See [issue with `EconomicEvent` validation](https://github.com/holo-rea/holo-rea/issues/99) as an example of the repercussions of this limitation.
+
+- Are validation callbacks allowed to `call`?
+    - For now they can, but it's probably a code smell (leads to nondeterministic validation). Instead, it's expected that the "data dependency framework" and transactional capabilities to be added in future will provide all the necessary functionality for validating entries and links in foreign zomes and DNAs; whilst also ensuring the absence of nondeterminism in validation logic.
+
+### Addressing
+
+- How can one bridge to an arbitrary number of DNAs which all provide the same zome traits?
+    - We're expecting there to be a way that one can connect multiple DNAs which satisfy the same trait, which the target DNA can then iterate through to apply particular operations against all of the conforming DNAs.
+
 - What's the best way of implementing general-purpose data lookups by network hash / entry hash?
-    - How do I call a remote DNA by network hash rather than bridge ID?
-- Is it possible to create a capability token and lock it up within a DNA somehow, so that it can *only* be used in operations that are triggered by the DNA (rather than triggered directly by an agent)?
-- Are validation callbacks allowed to `call`? If not- what if there was a system trait (even a compiler-enforced one?) that indicated that a DNA method was read-only?
+    - How do I call a remote DNA by network hash rather than bridge ID? **(should be coming soon)**
+
+### Packaging and deployment
+
+- How will 'UI DNA packages' work? What will be involved in releasing Holochain apps with no DNA backend which connect to *other* installed DNAs?
+    - Don't yet know the exact form this will take, but will be possible (via [@wollum](https://github.com/wollum))
+
+- What will configuring an app like a HoloREA installation look like to the end-participant; regarding the need for so many bridge configurations?
+    - Will be done via capabilities, not much else known yet
+    - See https://github.com/Holo-Host/hp-admin
+
+- How will data migration look when upgrading an hApp? What is the usability cost to the end-participant?
+    - Unresolved problem for hApps... requires a workable implementation to be considered "production capable".
+    - You cannot change agent keys in the update process (for continuity)
