@@ -42,6 +42,12 @@ startup and investment and any company looking to secure holochain assets.
 
 Brisbane
 
+## Collaboration structure
+
+- Group type: social enterprise
+- Access type: open access
+- Software type: open source
+
 ## Status of engagement
 
 - Project stage: `under development`
