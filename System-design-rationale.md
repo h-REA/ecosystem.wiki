@@ -56,6 +56,8 @@ This page explores the thinking and reasoning behind the proposed [[Modules in t
 
 ### Holochain guiding truths
 
+- It is possible to create entries of types defined in other zomes, provided the target zome is in the same DNA. This allows for behaviours where the logic of a module needs to be constrained. You can see this in operation in the bindings between the `EconomicEvent` and `EconomicResource` zomes- if event were to `call` the resource creation process through the zome API gateway, then third-parties would be able to call that method directly as well and thus bypass the resource field instantiation logic that depends on the event data.
+- Entry types can only be defined once per DNA. It crashes Holochain to have the same entry type defined in multiple zomes within the same DNA.
 - We shouldn't see cross-zome or cross-DNA communication as a significant performance issue, nor let it influence our design choices. [Via](https://chat.holochain.org/appsup/pl/7x35bffjfbysfk3bkjo1h8othw) [@lucksus](https://github.com/lucksus): *"The extra run-time effort of spawning a clean WASM sandbox for this other call is something that was optimized a bit and will get optimized even more in the future. That should not be a reason to not do that."*
 
 ### REA guiding truths
