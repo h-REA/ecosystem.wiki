@@ -42,6 +42,13 @@ Food security and measurement of externalities in Cattle Supply Chain in Austral
 
 Brisbane
 
+## Collaboration structure
+
+- Group type: company
+- Access type: private OR mixed
+- Software type: open source
+
+
 ## Status of engagement
 
 - Project stage: `under development`
