@@ -18,7 +18,6 @@
 - [[Engaging with other ecosystem members]]
 - [[How to register your interest]]
 - [[Groups using HoloREA]]
-
 - [[How to contribute to the HoloREA project]]
 - [[For new code contributors]] **\(read this first!\)**
 - [[Financial support for contributions]]
