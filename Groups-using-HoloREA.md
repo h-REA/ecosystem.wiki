@@ -11,4 +11,4 @@ If you have a project which should be on this list, see [[How to register your i
 - [[Investor-Engine]]
 - [[Comakery]]
 - [[BeefLedger]]
-- [[Comakery]]
+- [[CommonDB]]
