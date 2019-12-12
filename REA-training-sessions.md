@@ -18,6 +18,8 @@ This is an ongoing effort to describe a series of training sessions and tutorial
 - Event (action, qty, resource or spec)
     - Commitment & Intent
 - Process
+-- How to create a process
+
 
 ## 2. The GraphQL schema
 
