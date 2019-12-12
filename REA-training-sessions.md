@@ -38,6 +38,12 @@ This is an ongoing effort to describe a series of training sessions and tutorial
 - Designing collaboration spaces without coding
 - Implementing domain-specific knowledge system extensions
 - Restricting `EconomicEvent` functionality
+- Designing an REA backend to a traditional website:
+    - Identifying which components need to be serviced by which hApps (i.e. profile data can be serviced by Holochain Identity Manager)
+    - Create Resource Specification Sheets for the other persistent data.
+    - Create the processes the resources will undergo
+    - Work out which action/functions will need to be used in order to manipulate the resources to the end goal resource.
+
 
 
 ## Extended sessions: potential use-cases to explore
