@@ -59,6 +59,13 @@ For Rust, install [Clippy]. `rustup component add clippy` is executed after sett
   - Set `rust-client.disableRustup = false` in the editor configuration (Rust versions are managed by Nix)
   - For advanced users you can also setup a language server to get realtime code hinting & errors as you type, [for more info, see here](https://hoverbear.org/2017/03/03/setting-up-a-rust-devenv/).
 
+For JavaScript, install [eslint]. All necessary dependencies should be installed via NPM upon initialising the repository, but you must still configure your editor to show linter output:
+
+- **Sublime Text:**
+    - `SublimeLinter-eslint` and `SublimeLinter-tslint` are both used, depending on whether editing JS or TS files.
+- **VSCode:**
+    - Install the `ESLint` extension via the marketplace.
+
 #### Editorconfig
 
 This ensures consistency in file formatting. Install a plugin for your editor according to the following:
