@@ -31,7 +31,7 @@ An (incomplete) consolidation of works relevant to REA accounting, ValueFlows an
 
 
 ## The 10,000ft Overview
-- [Accounting Is Big Data: How Research Becomes Reality](https://aaahq.org/Meetings/2016/Accounting-Is-Big-Data-Conference/Video-Gallery/AIBD-Video-10-Public) - REA Accounting as described by its original designer, William E. McCarthy (video, 31min)
+
 - The [official ValueFlows site](https://valueflo.ws) details the protocol & conceptual overview as well as some examples and use-cases.
 - [What is REA?](http://reatechnology.com/what-is-rea.html) on the REA Technology website provides a good overview from a business perspective, though some terminology is outdated.
 - The [P2P Foundation wiki page on REA](https://wiki.p2pfoundation.net/Resource-Event-Agent_Model)
@@ -45,6 +45,7 @@ An (incomplete) consolidation of works relevant to REA accounting, ValueFlows an
 
 - [Chronology of events](https://github.com/django-rea/rea-app/wiki#background-info) in `rea-app` wiki (most material also linked on this page)
 - [Mikorizal's 3.5 paths to the future](http://mikorizal.org/futures.html)
+- [Accounting Is Big Data: How Research Becomes Reality](https://aaahq.org/Meetings/2016/Accounting-Is-Big-Data-Conference/Video-Gallery/AIBD-Video-10-Public) - REA Accounting as described by its original designer, William E. McCarthy (video, 31min)
 
 
 
