@@ -129,9 +129,9 @@ Being able to have globally accessible deployments of this module which come wit
 
 #### Collaborators
 
-- **Code:** to be implemented as part of [HoloREA codebase](https://github.com/holo-rea/holo-rea)
+- **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/specification
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** unstarted
+- **Status:** public beta
 
 
 
@@ -173,7 +173,7 @@ This is the 'bottom' layer of the REA vocabulary and serves to record participan
 
 - **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/observation
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** in progress
+- **Status:** public beta
 
 
 
@@ -220,7 +220,7 @@ The *planning* module will be often used with the *observation* module for opera
 
 - **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/planning
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** in progress
+- **Status:** public beta
 
 
 
