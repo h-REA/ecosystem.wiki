@@ -91,8 +91,8 @@ These are public domain systems which implement the ValueFlows protocol.
 
 - [Django (Sensorica NRP)](https://github.com/django-rea/nrp)
     - See also these forks: [OCP](https://github.com/django-rea/rea-app/), [FreedomCoop](https://github.com/freedomcoop/valuenetwork/), [LearnDeep](https://github.com/LearnDeepMilwaukee/valuenetwork)
-- [Holochain (HoloREA)](https://github.com/holo-rea/holo-rea)
-    - [Module breakdown](https://github.com/holo-rea/ecosystem/wiki/Modules-in-the-HoloREA-framework)
+- [Holochain (Holo-REA)](https://github.com/holo-rea/holo-rea)
+    - [Module breakdown](https://github.com/holo-rea/ecosystem/wiki/Modules-in-the-Holo-REA-framework)
     - [Prototype demo](https://www.youtube.com/watch?v=4MujZoqZx70&feature=youtu.be) (video)
 - [Scuttlebutt (`economic-sentences-graphql`)](https://github.com/open-app/economic-sentences-graphql)
 - [Solid (SolidBase)](https://app.solidbase.info/)
@@ -239,4 +239,4 @@ These projects have no official affiliation with REA accounting or the ValueFlow
 - Official [ValueFlows chat group](https://gitter.im/valueflows/welcome)
 - [Open App Ecosystem](https://www.loomio.org/g/exAKrBUp/open-app-ecosystem) Loomio group (broader discussion of projects involved with the creation of independent economic networks)
 - The `#valueflows` channel on [Scuttlebutt](https://www.scuttlebutt.nz/)
-- The [HoloREA project section](https://forum.holochain.org/c/projects/holorea) on the Holochain forum
+- The [Holo-REA project section](https://forum.holochain.org/c/projects/holorea) on the Holochain forum

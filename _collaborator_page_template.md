@@ -53,7 +53,7 @@ http://example.com
 
 - Project stage: {eg. conceptual, under development, internal alpha, public alpha, open beta, launched}
 - Adopting the ValueFlows protocol: `PLANNING`
-- Building on HoloREA: `PLANNING`
+- Building on Holo-REA: `PLANNING`
 - Collaborating on shared UI frameworks: `UNSTARTED`
 - ValueFlows GraphQL API has been integrated: `PLANNING`
 

@@ -16,20 +16,20 @@
 
 ## External contributors and pull requests
 
-All external contributions in the form of PRs are welcomed. If there are existing issues within HoloREA that you plan to work on, please comment on the relevant issue thread asking to be assigned.
+All external contributions in the form of PRs are welcomed. If there are existing issues within Holo-REA that you plan to work on, please comment on the relevant issue thread asking to be assigned.
 
 In the way that internal contributors use Github you should be able to have confidence that any unassigned issue is ready to be taken on by anyone who wishes to do so.
 
-If you are unsalaried or experiencing financial hardship, please consider becoming part of the HoloREA team and see [[Financial support for contributions]].
+If you are unsalaried or experiencing financial hardship, please consider becoming part of the Holo-REA team and see [[Financial support for contributions]].
 
 
 
 
 ## Team workflow & coordination protocol
 
-[Joining the HoloREA team](How-to-contribute-to-the-HoloREA-project) basically means being added to the Github org so that issues can be assigned to you and you can publish your work as feature branches within the main repository. Joining the team also presumes you adhere to our workflows and processes.
+[Joining the Holo-REA team](How-to-contribute-to-the-Holo-REA-project) basically means being added to the Github org so that issues can be assigned to you and you can publish your work as feature branches within the main repository. Joining the team also presumes you adhere to our workflows and processes.
 
-We try to keep process overhead to a minimum when managing HoloREA's development. We all quit our day jobs to do this, after all. Nevertheless, some formality is necessary to keep things streamlined as we move together and ensure that everybody's work can be smoothly combined.
+We try to keep process overhead to a minimum when managing Holo-REA's development. We all quit our day jobs to do this, after all. Nevertheless, some formality is necessary to keep things streamlined as we move together and ensure that everybody's work can be smoothly combined.
 
 Our daily workflow looks like this:
 

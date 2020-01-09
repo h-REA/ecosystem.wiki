@@ -40,7 +40,7 @@ Once configured, you should run `nix-shell` any time you're working on this proj
 
 ## Multi-project setup
 
-For developers who need to work on other ValueFlows-related codebases whilst developing HoloREA, check out the [ValueFlows project metarepo](https://github.com/holo-rea/valueflows-project-metarepo/).
+For developers who need to work on other ValueFlows-related codebases whilst developing Holo-REA, check out the [ValueFlows project metarepo](https://github.com/holo-rea/valueflows-project-metarepo/).
 
 
 

@@ -1,4 +1,4 @@
-So you'd like to help us build HoloREA? Amazing!
+So you'd like to help us build Holo-REA? Amazing!
 
 To get everything set up ready to develop on, please see [[Setting up HoloREA for development]].
 

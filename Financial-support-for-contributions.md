@@ -11,7 +11,7 @@
 
 ## Which work gets funded?
 
-> @sidsthalekar: Would you guys be open to a few hyper-collaborative funding options? We think there might be merit in keeping our dev team ultra-thin, and instead building it as a community curated through HoloREA. I can share details :) 
+> @sidsthalekar: Would you guys be open to a few hyper-collaborative funding options? We think there might be merit in keeping our dev team ultra-thin, and instead building it as a community curated through Holo-REA. I can share details :) 
 
 Along with a handful of other groups in the Holochain ecosytem, we have begun by setting up this mission on CoMakery:
 
@@ -34,7 +34,7 @@ If you have a project which is building digital commons or open source infrastru
 
 ## How can I get paid for code contributions?
 
-If your employer is not already paying you for time spent contributing to HoloREA and you manage your own tax, then there are no potential legal issues with us paying you for your time.
+If your employer is not already paying you for time spent contributing to Holo-REA and you manage your own tax, then there are no potential legal issues with us paying you for your time.
 
 Per our [contributor workflow notes on picking up new tasks](https://github.com/holo-rea/ecosystem/wiki/Contributor-workflow#picking-up-new-work), simply assign an issue to take ownership of it. If you wish to be paid for the work, login to CoMakery and create a new batch and/or task which references the issue- an admin will assign tokens to the batch so that you can get a gauge of what the work is worth before starting.
 
