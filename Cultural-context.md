@@ -37,10 +37,10 @@ If you'd like to add some things to this list but would rather do it anonymously
     - Sustainable fishing networks
 - Distributed open source hardware manufacturing
 - [Contributory](https://wiki.p2pfoundation.net/Economy_of_Contribution) online economies
+- Freelancer cooperatives
+- Banking services & cryptocurrency payments
 - Alternative anarchist economies in Spain, Greece & wider Europe
-- Refugee support networks
 - High school fabrication labs and maker-spaces
-- Time banking in rural Brazil
 
 
 
