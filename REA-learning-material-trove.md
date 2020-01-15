@@ -15,6 +15,7 @@ An (incomplete) consolidation of works relevant to REA accounting, ValueFlows an
     - [Dependant demand](#dependant-demand)
     - [Others](#others)
 - [Case studies](#case-studies)
+    - [Circular economy](#circular-economy)
 - [Visions of the future](#visions-of-the-future)
     - [Specific topics](#specific-topics)
     - [System designs & technical explorations](#system-designs--technical-explorations)
@@ -155,7 +156,11 @@ A technique for balancing supply & demand to avoid overproduction.
 - [Sensorica](http://www.sensorica.co/): the world's first *Open Value Network*
     - [on what it means](https://www.youtube.com/watch?v=Ixgp8_B9g5A) (video, 18min)
     - [on how it works](https://www.youtube.com/watch?v=CKrScVH0NlY) (video, 19min)
+
+### Circular economy
+
 - Sensorica [proposal to develop a recycling economy](https://docs.google.com/document/d/1g-7Xopde463xW0dGSDwZudhWlUFLzBhnJLzxOBxDEqE/edit) in Montreal
+- Various initiatives of the [Reflow Project](https://reflowproject.eu/)
 
 
 
