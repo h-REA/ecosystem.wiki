@@ -36,6 +36,7 @@ An (incomplete) consolidation of works relevant to REA accounting, ValueFlows an
 - The [official ValueFlows site](https://valueflo.ws) details the protocol & conceptual overview as well as some examples and use-cases.
 - [What is REA?](http://reatechnology.com/what-is-rea.html) on the REA Technology website provides a good overview from a business perspective, though some terminology is outdated.
 - The [P2P Foundation wiki page on REA](https://wiki.p2pfoundation.net/Resource-Event-Agent_Model)
+- [Understanding the ValueFlows model](https://www.lowimpact.org/value-flows-model-lynn-foster-mikorizal-part-1/) and [How the ValueFlows model can change the world](https://www.lowimpact.org/value-flows-model-lynn-foster-mikorizal-part-2/) (2-part series)
 - A recorded [ValueFlows information session](https://soundcloud.com/pos-pi/valueflows-info-session-scuttlecamp2019) from the inaugral [Scuttlebutt](https://www.scuttlebutt.nz/) camp (audio, 42min)
 
 
