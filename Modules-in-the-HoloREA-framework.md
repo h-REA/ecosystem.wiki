@@ -716,6 +716,7 @@ Listed in order of start date:
 - [Hylo-redux](https://github.com/Hylozoic/hylo-redux)
 - [Holochain UI](https://github.com/holochain/holochain-ui/)
 - [Shroom](https://github.com/ivanminutillo/shroom/)
+- [MoodleNet client](https://gitlab.com/moodlenet/clients/react/tree/feature/activity/src/ui)
 
 See also https://github.com/valueflows/vf-apps.
 
