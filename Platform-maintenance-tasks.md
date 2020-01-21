@@ -1,11 +1,20 @@
 
 <!-- MarkdownTOC -->
 
+- [Task automation](#task-automation)
 - [Creating new DNAs](#creating-new-dnas)
 - [Creating new zomes](#creating-new-zomes)
 - [Updating the Holochain platform](#updating-the-holochain-platform)
 
 <!-- /MarkdownTOC -->
+
+
+## Task automation
+
+We use [Hygen](https://www.hygen.io/) to manage repetitive tasks within the codebase. The `_templates` folder in the root of the repository contains [ejs templates](https://github.com/mde/ejs) that deploy sets of parameterised files into the correct directory structures.
+
+Whenever you find yourself doing something repetitive, consider adding a Hygen template for it. This will speed up your work, make it easier for others to contribute and also creates a set of self-documenting code patterns used in the project.
+
 
 
 ## Creating new DNAs
@@ -22,7 +31,7 @@
 
 ## Creating new zomes
 
-1. From the root directory, run `hc generate happs/DNA_NAME/zomes/ZOME_NAME`, substituting the name of the DNA you're targeting and zome you're creating. Or you can `cd` to the folder yourself&mdash; the argument to `hc generate` is just a path.
+1. From the root directory, run `npx hygen init-zome with-prompt`. Answering the questions will yield a generated directory structure that neatly separates the zome code, optimally organised for zome integration, re-use and recomposition.
 2. Add the new zome path to the `members` section of `Cargo.toml` workspace in *this* directory.
 3. Edit `code/Cargo.toml` in the new zome folder:
 	- Give the package a nice name; and **ensure the same name is present in `.hcbuild`**.
