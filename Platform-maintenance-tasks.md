@@ -31,13 +31,10 @@ Whenever you find yourself doing something repetitive, consider adding a Hygen t
 
 ## Creating new zomes
 
-1. From the root directory, run `npx hygen init-zome with-prompt`. Answering the questions will yield a generated directory structure that neatly separates the zome code, optimally organised for zome integration, re-use and recomposition.
-2. Add the new zome path to the `members` section of `Cargo.toml` workspace in *this* directory.
-3. Edit `code/Cargo.toml` in the new zome folder:
-	- Give the package a nice name; and **ensure the same name is present in `.hcbuild`**.
-	- Add the comment `# :DUPE: hdk-rust-revid` above the Holochain dependencies so that these version tags can be easily located later.
-	- Add any dependencies to shared library code using path references, eg. `vf_core = { path = "../../../../../lib/vf_core" }`
-4. Set the description in `zome.json`
+1. From the root directory, run `npx hygen init-zome mixin-zome-libs`. Answering the questions will yield a generated directory structure that defines the zome code, optimally organised for zome integration, re-use and recomposition.
+2. After generating the zome module crates, you usually want to generate the zome definition itself, using `npx hygen init-zome new-zome`. This will yield a zome directory configuration suitable for placement inside an existing DNA directory that has some initial imports configured to load a corresponding *'mixin zome lib'*.
+3. Add the new zome & library paths to the `members` section of `Cargo.toml` workspace in *this* directory.
+4. Begin filling in the blanks or removing CRUD API routes as needed.
 
 
 ## Updating the Holochain platform
