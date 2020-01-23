@@ -5,6 +5,7 @@
 - [Creating new DNAs](#creating-new-dnas)
 - [Creating new zomes](#creating-new-zomes)
 - [Updating the Holochain platform](#updating-the-holochain-platform)
+    - [Updating your local workspace after an upgrade](#updating-your-local-workspace-after-an-upgrade)
 
 <!-- /MarkdownTOC -->
 
@@ -50,3 +51,25 @@ The instructions apply to the officially supported Nix release of Holochain. An 
 4. Change `HDK_RUST_REVID` in `scripts/postinstall.sh` to match the version you have updated to so that new contributors have their tooling configured properly. The appropriate HDK revision ID can be found in `dist/config.nix` in the Holonix repository.
 5. Locate all other references to the old Holochain dependency versions in `Cargo.toml` files and update to the new `HDK_RUST_REVID` version. All instances should be locateable by searching the codebase for the string `:DUPE: hdk-rust-revid`.
 6. Ensure the latest available version of [Try-o-rama](https://www.npmjs.com/package/@holochain/try-o-rama) is also configured in `test/package.json`.
+
+
+### Updating your local workspace after an upgrade
+
+When another contributor upgrades the Nix or Node configurations in this repository, you will need to perform some steps to re-sync your working copy with the new version after pulling such changes.
+
+If in doubt, you can generally get back up and running again using `npm run clean` and then re-entering `nix-shell`, but often this is overkill (and will result in you unnecessarily downloading a lot of data).
+
+**After an update to `config.nix`:**
+
+1. Enter the project's `nix-shell` as usual.
+2. `npm run clean:build` from the root directory to wipe all Rust build artifacts and caches completely.
+3. Exit the Nix shell.
+4. Re-enter the Nix shell, and you are ready to re-build the DNA modules.
+
+**After an update to any `package.json`:**
+
+*(Note: this is only necessary if `dependencies` or `devDependencies` have changed.)*
+
+1. Run `yarn` again.
+2. Node-based commands (eg. `build:graphql-adapter`, `dev:graphql-explorer`) should all run fine now.
+3. If any errors persist, try `npm run clean:modules && yarn` to ensure your module folders have been pruned.
