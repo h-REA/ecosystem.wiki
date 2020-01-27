@@ -364,9 +364,9 @@ Rationale for keeping this separate is much the same as for [agreement](#agreeme
 
 #### Collaborators
 
-- **Code:** to be implemented as part of [Holo-REA codebase](https://github.com/holo-rea/holo-rea)
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** unstarted
+- **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/proposal
+- **Community:** https://forum.holochain.org/c/projects/holorea/84
+- **Status:** public beta
 
 
 
