@@ -52,10 +52,7 @@ Otherwise, see below:
 
 ### Developer guidelines
 
-- [[For new code contributors]] **\(read this first!\)**
-- [[Setting up HoloREA for development]] \(required software\)
-- [[Contributor workflow]] \(git usage & project management workflows\)
-- [[Platform maintenance tasks]] \(scaffolding, upgrading Holochain etc\)
+- [[For new code contributors]]
 
 
 
