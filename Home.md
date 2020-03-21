@@ -4,6 +4,7 @@ Holo-REA is developing an internet-age resource coordination framework on Holoch
 
 - A [quick overview of the project](https://cryptpad.fr/pad/#/2/pad/view/IXAcC-s+GaMNbeujxpDr5jb0Fqz1aU7x+MUBnAeqNcE/)
 - [Video demo of the prototype](https://chat.holochain.org/appsup/pl/okokr5f1ujg95qaasamc8r6ige) built on Holochain-proto
+- [Technical deep dive](https://www.youtube.com/watch?v=CHbl_tHtr3o) (Feb 2020)
 
 There is a *lot* of content in this wiki, and what is relevant likely depends on your interests and area of expertise. The index below is maintained as an effort to group content into logical sections.
 
