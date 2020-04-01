@@ -80,6 +80,10 @@ It would also assign a set of initial capability grants to the agent deploying i
 
 We probably want this module to orchestrate permissions and bridging for agents who join & leave managed groups, and filter those permissions down through the connected / deployed networks via way of capability grants. In implementing this we may want a split- one zome for the governance processes & agent relationships, another for applying REA-specific capabilities to the rest of the network. The latter would be reusable with other governance frameworks, the former would not. Capabilities (and access control logic) are always local to each module- to modules other than *agent relationships*, the agents who interact with them are all just anonymous people who happen to have permission to do certain things.
 
+> [name=pospi] Turns out I've been interpreting capabilities wrong, so the above is not an appropriate design pattern at all. Holochain capabilities are agent-to-agent&mdash; they allow agents to authorise others to write entries into their own source chain. This means that their only applicability with groups is to have a trusted "shared agent" that others in the network can all write to... not ideal.
+>
+> Rather than capabilities, it's actually standard Holochain **validations** which provide the necessary groupwise functionality. It will all be custom app logic, with a set of zome API traits that other DNAs will need to integrate with in order to make access & role checks against the group. Will probably develop a mixin zome to handle the registration of groups with a network, and library crates that client DNAs can build with. Will loop back and update the above once there is a working method... these things tend to be easier to figure out by attempting to code them than by speculating as to platform features.
+
 **API compatibility patterns**
 
 The expected parameters needed to allow for delegated authority are detailed [in this Github issue](https://github.com/holo-rea/holo-rea/issues/9) but the details are pending decisions to be made by the HDK core team.
