@@ -92,6 +92,7 @@ The expected parameters needed to allow for delegated authority are detailed [in
 
 - https://pad.disroot.org/p/group-agents
 - https://pad.disroot.org/p/how-group-agents-work
+- https://forum.holochain.org/t/how-will-holochain-handle-group-agents/1095
 
 
 #### Dependencies
