@@ -7,7 +7,7 @@
 <!-- /MarkdownTOC -->
 
 
-*(TODO: this page needs expanding upon with some better words, it's just to get things started!)*
+*(TODO: this page needs expanding upon with some better words, it's just to get things started... for a more up to date work in progress, see https://economikit-alliance.github.io/)*
 
 ## High-level project goals
 
