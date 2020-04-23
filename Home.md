@@ -14,8 +14,6 @@ If you are interested in understanding specifically which features Holo-REA prov
 
 Otherwise, see below:
 
-----
-
 <!-- MarkdownTOC -->
 
 - [Project information](#project-information)
@@ -27,6 +25,8 @@ Otherwise, see below:
 - [Other efforts like this](#other-efforts-like-this)
 
 <!-- /MarkdownTOC -->
+
+----
 
 ## Project information
 
