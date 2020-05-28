@@ -1,0 +1,5 @@
+Video walkthroughs, community calls and live project demonstrations.
+
+- [Holo-REA in the Holochain modularity hackalong](https://youtu.be/fkvocy6qClk)
+- [Technical deep dive](https://www.youtube.com/watch?v=CHbl_tHtr3o) of Rust version (Feb 2020)
+- [Video demo of the prototype](https://youtu.be/4MujZoqZx70) built on Holochain-proto (Apr 2019)
