@@ -149,6 +149,10 @@ This is the 'bottom' layer of the REA vocabulary and serves to record participan
 - *EconomicResource*s (the 'things' in the economy) & *EconomicEvent*s (which track when *EconomicResource*s are transformed, transported, or transferred by *Agent*s)
 - *Process*es (which transform or transport input *EconomicResource*s into outputs)
 
+> @fosterlynn: Connection with transactionality, as discussed in holochain and other distributed projects: My thinking is that the pattern should be that every event (and commitment and probably a bunch of other things) should be signed/agreed and saved in each involved agent's data store. Every event (and commitment) has a provider and receiver, which can be the same or different, and possibly a scope agent, same or different. Different is where this discussion comes in. Seems like the transaction pattern, whatever it is, should apply to all event types (actions).
+>
+> See also https://github.com/valueflows/vf-graphql/pull/43#issuecomment-512986651
+
 #### Dependencies
 
 - *observation* `isPlannedWithin` zero or more *planning* modules:
@@ -383,7 +387,7 @@ Rationale for keeping this separate is much the same as for [agreement](#agreeme
 
 A robust ontology system for defining the classifications of *Event*s, *Resource*s, *Process*es & *AgentRelationship*s is **of utmost importance** when considering implementing a ValueFlows app. Essentially, defining your own terms here means you're making it harder for other economies to integrate with yours (eg. if you have two different ontologies with ideas about "tomatoes", you are going to have to translate between those two types of *Resource* classifications when managing interactions between them. If they are the same, it already works without effort).
 
-It seems sensible that the `ontology` service always be deployed as a separate isolated DHT. It also likely makes sense that every existing semantic web ontology be deployed as its own DNA, and that these be global public services which anyone can join and help to distribute.
+It seems sensible that the `ontology` service always be deployed as a separate isolated DHT so that ontologies can be readily used between networks without also needing to share actions & resource specifications. We will probably also want multiple ontology DNAs per network, and want to leverage redundancy by having more commonly used ontologies shared *between* networks. It also likely makes sense that every existing semantic web ontology be deployed as its own DNA, and that these be global public services which anyone can join and help to distribute.
 
 > @fosterlynn: A terminology note to minimize confusion.  Some people (like me) would call this "taxonomy", although it will include more than taxonomies - other classification schemes like facets, tags, etc.  So maybe "classification" or something similar.  Those people would call models like REA an "ontology" (a domain ontology in that case) - because it contains relationships besides hierarchy.  I understand some people use the word "ontology" in the way used here, at least for the taxonomy structure.  So all cool, maybe just clarify the definition somewhere.
 
