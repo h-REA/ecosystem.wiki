@@ -1,5 +1,7 @@
 Video walkthroughs, community calls and live project demonstrations.
 
+*(Newest first)*
+
 - Holochain "modularity hackalong sessions":
     - [More shared marketplaces: Hylo, BASYN, Shiro & modular UI](https://www.youtube.com/watch?v=shUZ7F6iRXY) (Jul 2020)
     - [Network architecture, economic networks and inter-platform marketplaces](https://www.youtube.com/watch?v=38m5sMsRto0) (Jul 2020)
