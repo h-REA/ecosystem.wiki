@@ -19,6 +19,7 @@ An (incomplete) consolidation of works relevant to REA accounting, ValueFlows an
 - [Visions of the future](#visions-of-the-future)
     - [Specific topics](#specific-topics)
     - [System designs & technical explorations](#system-designs--technical-explorations)
+    - [Warnings & words of caution](#warnings--words-of-caution)
 - [Documentation and guides](#documentation-and-guides)
     - [Documentation for particular REA-based systems](#documentation-for-particular-rea-based-systems)
     - [Implementation guidelines for developers and communities](#implementation-guidelines-for-developers-and-communities)
@@ -186,6 +187,10 @@ A technique for balancing supply & demand to avoid overproduction.
 - ValueFlows as an [economic sentence structure](https://ivanminutillo.com/2018/10/14/an-enconomic-markdown/), and [possible UI/UX](https://cryptpad.fr/pad/#/2/pad/view/64P7o1b-7n8WCppvlhlHoC6xqs6TYqgfuQsE7rrMxn8/) to fit
 - Sensorica's [OVN 3.0](https://docs.google.com/document/d/1QX2TK_UaQhSQubp01fByk6_Ruxae7pY8rJ_pWt2xut4/edit) proposal and [technical designs](https://docs.google.com/document/d/1tQXSUid9dvjz8IJ6sM-l77sinR3CPaR6y027lVrlEio/edit)
 
+
+### Warnings & words of caution
+
+- [Open Value Networks: a Panopticon for Makers](https://larszimmermann.de/open-value-networks-a-panopticon-for-makers/)
 
 
 
