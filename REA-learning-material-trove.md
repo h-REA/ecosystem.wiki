@@ -190,6 +190,7 @@ A technique for balancing supply & demand to avoid overproduction.
 
 ### Warnings & words of caution
 
+- [ValueFlows, Responsible Technology & Indigenous Wisdom](https://docs.google.com/presentation/d/1qPlu9Z-UJYtoCjpTbCFMyhm74vNPRNlYsWgOmDqhbJY/edit)
 - [Open Value Networks: a Panopticon for Makers](https://larszimmermann.de/open-value-networks-a-panopticon-for-makers/)
 
 
