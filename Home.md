@@ -2,13 +2,9 @@
 
 Holo-REA is developing an internet-age resource coordination framework on Holochain for operational management and accounting in economic networks, communities and single business organizations. The goal is to provide an accessible foundation for building social and economic coordination applications of any kind, and to empower more people to build such apps. We also iterate and build to common protocols to encourage diversity and prevent vendor lock-in.
 
-- A [quick overview of the project](https://cryptpad.fr/pad/#/2/pad/view/IXAcC-s+GaMNbeujxpDr5jb0Fqz1aU7x+MUBnAeqNcE/)
-- [Video demo of the prototype](https://chat.holochain.org/appsup/pl/okokr5f1ujg95qaasamc8r6ige) built on Holochain-proto
-- [Technical deep dive](https://www.youtube.com/watch?v=CHbl_tHtr3o) (Feb 2020)
-
 There is a *lot* of content in this wiki, and what is relevant likely depends on your interests and area of expertise. The index below is maintained as an effort to group content into logical sections.
 
-If you are new to the concept of REA Accounting or the ValueFlows protocol, a wealth of information is available in the [[REA learning material trove]].
+If you are new to the concept of REA Accounting or the ValueFlows protocol, a wealth of information is available in the [[REA learning material trove]]. There is also a [quick overview of the project](https://cryptpad.fr/pad/#/2/pad/view/IXAcC-s+GaMNbeujxpDr5jb0Fqz1aU7x+MUBnAeqNcE/).
 
 If you are interested in understanding specifically which features Holo-REA provides, see [[Modules in the HoloREA framework]].
 
@@ -26,11 +22,14 @@ Otherwise, see below:
 
 <!-- /MarkdownTOC -->
 
+----
+
 ## Project information
 
 - [[Goals of the HoloREA toolkit]]
 - [[System design rationale]]
 - [[Modules in the HoloREA framework]]
+- [[Walkthroughs, presentations and videos]]
 
 ## Ecosystem information
 

@@ -349,7 +349,7 @@ It also allows for more complex agreement processes or agreement records to be i
 
 - **Code:** to be implemented as part of [Holo-REA codebase](https://github.com/holo-rea/holo-rea)
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** unstarted
+- **Status:** public beta
 
 
 
