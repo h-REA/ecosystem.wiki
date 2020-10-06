@@ -649,9 +649,10 @@ Utility zome- most components are going to want such functionality. Integrators 
 
 #### Collaborators
 
-Official Holochain project, originally started by [@RyanHow](https://github.com/RyanHow). Looking for new stewards, please contact [@RyanHow](https://github.com/RyanHow) or [@pdaoust](https://github.com/pdaoust) if interested.
+[@GuillemCordoba](https://github.com/guillemcordoba) is developing an implementation of file uploads in the *HC Open Dev* Github group.
 
-- **Code:** https://github.com/holochain/file-storage-zome
+- **Code:** https://github.com/holochain-open-dev/file-storage-module
+    - Older version, originally started by [@RyanHow](https://github.com/RyanHow) (probably abandoned) @ https://github.com/holochain/file-storage-zome
 - **Community:** https://chat.holochain.org/appsup/channels/app-file-storage
 - **Status:** in progress
 
