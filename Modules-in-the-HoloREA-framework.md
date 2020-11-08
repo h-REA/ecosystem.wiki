@@ -10,6 +10,7 @@ To explore and understand the rationale behind this plan and architectural decis
     - [Agent relationships](#agent-relationships)
     - [Specification](#specification)
     - [Observation](#observation)
+    - [Inventory](#inventory)
     - [Planning](#planning)
     - [Recipe](#recipe)
     - [Appreciation](#appreciation)
@@ -185,6 +186,14 @@ This is the 'bottom' layer of the REA vocabulary and serves to record participan
 - **Status:** public beta
 
 
+
+### Inventory
+
+#### Description / rationale
+
+There is a [future plan](https://github.com/holo-rea/holo-rea/issues/154) to move *EconomicResource*s (the 'things' in the economy) out of the [Observation](#observation) module and into their own separate piece of functionality.
+
+This would allow for experimentation with different architectures for inventorying, for example [event sourcing](http://natpryce.com/articles/000819.html) for conflict-free updates vs explicit conflict checks to avoid double-spending. It also makes the complexity of deriving *EconomicResource* states from *EconomicEvent* inputs an optional feature that implementations can choose to skip implementing if they don't feel it is needed.
 
 
 
