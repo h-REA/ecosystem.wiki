@@ -27,6 +27,7 @@ Otherwise, see below:
 ## Project information
 
 - [[Goals of the HoloREA toolkit]]
+- [[How to build apps on Holo-REA]]
 - [[System design rationale]]
 - [[Modules in the HoloREA framework]]
 - [[Walkthroughs, presentations and videos]]
