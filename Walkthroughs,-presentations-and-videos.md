@@ -4,7 +4,10 @@ Video walkthroughs, community calls and live project demonstrations.
 
 - [Holochain Ecosystem Session conversation](https://www.youtube.com/watch?v=o4xcaYnI9iY) (Dec 2020)
 - Holochain "modularity hackalong sessions":
+    - [UI considerations for agent-centric apps, subjective reputation and price matching](https://www.youtube.com/watch?v=Md1EIH6TB5w) (Aug 2020)
+    - [Exploring agent-centric marketplaces and radical modularity](https://www.youtube.com/watch?v=R_aL9Ngt6QM) with the [CRISPR](https://blog.holochain.org/introducing-crispr-a-happ-hacking-lab/) project (Aug 2020)
     - [Translating the language of marketplaces into the REA grammar](https://www.youtube.com/watch?v=4xa8xAsr37E) (Aug 2020)
+    - [Project progress recap](https://www.youtube.com/watch?v=zcRcIP23XG0) with reflections on inter-network comms and [Sacred Capital](https://www.sacred.capital/)'s proposed reputational layers (Aug 2020)
     - [Modular UIs & inter-platform marketplaces: Hylo, BASYN, Shiro & Seedshare](https://www.youtube.com/watch?v=shUZ7F6iRXY) (Jul 2020)
     - [Architectures & bridging protocols for economic networks](https://www.youtube.com/watch?v=38m5sMsRto0) (Jul 2020)
     - [Integrating into browser & nodejs apps](https://www.youtube.com/watch?v=FIUT_GeJ28E) (hackalong with the BASYN project, Jul 2020)
