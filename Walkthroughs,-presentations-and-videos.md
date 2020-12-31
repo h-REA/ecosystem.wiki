@@ -2,6 +2,7 @@ Video walkthroughs, community calls and live project demonstrations.
 
 *(Newest first)*
 
+- [Holochain Ecosystem Session conversation](https://www.youtube.com/watch?v=o4xcaYnI9iY) (Dec 2020)
 - Holochain "modularity hackalong sessions":
     - [Translating the language of marketplaces into the REA grammar](https://www.youtube.com/watch?v=4xa8xAsr37E) (Aug 2020)
     - [Modular UIs & inter-platform marketplaces: Hylo, BASYN, Shiro & Seedshare](https://www.youtube.com/watch?v=shUZ7F6iRXY) (Jul 2020)
