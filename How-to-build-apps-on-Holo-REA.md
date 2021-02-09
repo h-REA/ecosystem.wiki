@@ -18,4 +18,4 @@ For non-JavaScript apps or other applications not wanting to connect through Gra
 
 ## Other resources
 
-There is also a detailed video walkthrough going through the integration of Holo-REA's backend into a React app [available here](https://www.youtube.com/watch?v=FIUT_GeJ28E).
+There is also a detailed video walkthrough going through the integration of Holo-REA's backend into a React app [available here](https://www.youtube.com/watch?v=FIUT_GeJ28E) (details start at about 41:00).
