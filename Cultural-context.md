@@ -6,7 +6,7 @@ We acknowledge and celebrate this diversity, whilst also acknowledging that the 
 
 This document serves to briefly outline some of this history. It was originally sourced in late 2019 from a list of 23 contributors and influencers that its instigator had existing personal & professional connections with (not all of whom responded), and continues to be added to by anyone who feels themselves to be a part of this collective undertaking and moved to contribute. It is in no particular order- precedence does not indicate priority, and bickering over what is most important to show here is a pointless use of energy. It is also unfiltered- some responses might carry cultural presuppositions with them that are problematic to some readers; but they are here for their 'realness' and not their relative display of awareness. Asking us to do better or for other things to be made visible is welcomed- please [file an issue](https://github.com/holo-rea/ecosystem/issues/new) if you have suggestions. More structured processes for managing expressions of interest and explicitly including marginalised perspectives in the stewardship of this work is an ongoing effort, and our goal is to provide more well-formed avenues for such input in future.
 
-If you'd like to add some things to this list but would rather do it anonymously, please get in touch with pospi ([contact details here](http://pospi.spadgos.com/)) and he will be happy to add them on your behalf.
+If you'd like to add some things to this list but would rather do it anonymously, please get in touch with pospi ([contact details here](http://pospi.spadgos.com/)) and they will be happy to add them on your behalf.
 
 
 
