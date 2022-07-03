@@ -32,7 +32,7 @@ https://beefledger.io/
 
 ## About
 
-Supply Chain for Beef Industry powered by Holo-REA
+Supply Chain for Beef Industry powered by hREA
 
 ## Interest area / market vertical
 
@@ -53,7 +53,7 @@ Brisbane
 
 - Project stage: `under development`
 - Adopting the ValueFlows protocol: `ACTUALIZING`
-- Building on Holo-REA: `ACTUALIZING`
+- Building on hREA: `ACTUALIZING`
 - Collaborating on shared UI frameworks: `PLANNING`
 - ValueFlows GraphQL API has been integrated: `PLANNING`
 

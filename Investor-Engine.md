@@ -32,7 +32,7 @@ http://InvestorEngine.org
 
 ## About
 
-Web3 Asset securitisation modules powered by Holo-REA
+Web3 Asset securitisation modules powered by hREA
 
 ## Interest area / market vertical
 
@@ -52,7 +52,7 @@ Brisbane
 
 - Project stage: `under development`
 - Adopting the ValueFlows protocol: `ACTUALIZING`
-- Building on Holo-REA: `ACTUALIZING`
+- Building on hREA: `ACTUALIZING`
 - Collaborating on shared UI frameworks: `PLANNING`
 - ValueFlows GraphQL API has been integrated: `PLANNING`
 

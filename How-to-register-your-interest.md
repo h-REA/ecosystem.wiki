@@ -1,14 +1,14 @@
-Adding the details of your organisation, community, platform or business to this wiki is a great way to showcase your project and connect with others who may be able to provide valuable resources & services. There is **[a template page](https://github.com/holo-rea/ecosystem/wiki/_collaborator_page_template/_edit)** which you can copy to add details of your group. You have two options:
+Adding the details of your organisation, community, platform or business to this wiki is a great way to showcase your project and connect with others who may be able to provide valuable resources & services. There is **[a template page](https://github.com/h-rea/ecosystem/wiki/_collaborator_page_template/_edit)** which you can copy to add details of your group. You have two options:
 
 **Best option:** 
 
-1. [Create a new wiki page](https://github.com/holo-rea/ecosystem/wiki/_new) and paste the content of the above template into it.
+1. [Create a new wiki page](https://github.com/h-rea/ecosystem/wiki/_new) and paste the content of the above template into it.
 2. Follow the instructions in the page text and then save it, giving it the name of your group.
-3. After you've saved your page, [add a link to it in the group index page](https://github.com/holo-rea/ecosystem/wiki/Groups-using-HoloREA/_edit).
+3. After you've saved your page, [add a link to it in the group index page](https://github.com/h-rea/ecosystem/wiki/Groups-using-hREA/_edit).
 
 **Simple option:**
 
-Copy the template into a [new issue in the holo-rea/ecosystem project](https://github.com/holo-rea/ecosystem/issues/new), or simply write your own words and ask to be included in the index.
+Copy the template into a [new issue in the h-rea/ecosystem project](https://github.com/h-rea/ecosystem/issues/new), or simply write your own words and ask to be included in the index.
 
 --------
 

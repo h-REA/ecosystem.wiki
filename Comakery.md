@@ -1,8 +1,8 @@
 We are exploring a collaboration with CoMakery to start learning through "eating our own dogfood".  CoMakery is being discussed as an app that can be used to log contributions to Holochain and pay for those contributions.
 
-As an initial exploration, here is a rough mapping of CoMakery and Holo-REA. (Once we get too much information here, this can be broken off into a separate page.)
+As an initial exploration, here is a rough mapping of CoMakery and hREA. (Once we get too much information here, this can be broken off into a separate page.)
 
-| CoMakery | Holo-REA | Comments |
+| CoMakery | hREA | Comments |
 | -------- | ------- | -------- |
 | Mission | ? | This is a vision that people can opt into further by creating a project |
 | Project |  Agent? | a group agent. Projects represent work to be done. The work in the project is defined by a project owner. Project owner's can be an abstract group like a DAO or Company that can specify work to be done and compensation denominated in tokens. |
@@ -10,7 +10,7 @@ As an initial exploration, here is a rough mapping of CoMakery and Holo-REA. (On
 | Project.token | ? | a resource classification, not sure how to best relate it to the project. This is the incentive for completing tasks. Could be a unit used in a value equation. CoMakery has models where tokens are equal to revenue share / royalty or company stock. If a future payout will be calculated the token can be the contribution unity that is the input for the value equation. Token does not necessarily have to be transferable and could be reputational, etc. |
 | Project.description | Agent.note |  |
 | Project.video | ? | possibly a resource related to the project. The video is to describe the project to people working on the project. Also, the video helps the project convince investors of time or money of the value of the project to them. |
-| Project.budget | Intent.quantity? | not completely spec'd out in Holo-REA. This is uppper limit of tokens / units / stock that will be distributed to contributors for this project. This matters not just if there are fixed tokens - it also matters for dynamic equity, to avoid having your past contribution overly diluted by contributors in the future. |
+| Project.budget | Intent.quantity? | not completely spec'd out in hREA. This is uppper limit of tokens / units / stock that will be distributed to contributors for this project. This matters not just if there are fixed tokens - it also matters for dynamic equity, to avoid having your past contribution overly diluted by contributors in the future. |
 | Project.visibility | ? | don't have |
 | Project.url | Agent.uri |  |
 | Project.awardsVisibility | ? | don't have |

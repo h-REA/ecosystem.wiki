@@ -4,10 +4,10 @@
 - [[REA learning material trove]]
 - [[Cultural context]]
 
-### About Holo-REA
+### About hREA
 
-- [[Goals of the HoloREA toolkit]]
-- [[Modules in the HoloREA framework]]
+- [[Goals of the hREA toolkit]]
+- [[Modules in the hREA framework]]
 
 ### Technical details
 
@@ -18,7 +18,7 @@
 - [[Requesting consultation services]]
 - [[Engaging with other ecosystem members]]
 - [[How to register your interest]]
-- [[Groups using HoloREA]]
-- [[How to contribute to the HoloREA project]]
+- [[Groups using hREA]]
+- [[How to contribute to the hREA project]]
 - [[For new code contributors]] **\(read this first!\)**
 - [[Financial support for contributions]]

@@ -57,7 +57,7 @@ Town of Carrboro in the Piedmont Region of the state of North Carolina in the US
 
 - Project stage: under development
 - Adopting the ValueFlows protocol: `NEGOTIATING`
-- Building on Holo-REA: `NEGOTIATING`
+- Building on hREA: `NEGOTIATING`
 - Collaborating on shared UI frameworks: `UNSTARTED` (I will probably build my front-end with Elm)
 - ValueFlows GraphQL API has been integrated: `PLANNING` (I might be naive, but I'm not sold yet on using a separate query layer)
 

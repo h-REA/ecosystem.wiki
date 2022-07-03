@@ -1,10 +1,10 @@
-This is an ongoing effort to describe a series of training sessions and tutorials appropriate for instructing software developers on the integration and use of Holo-REA's framework.
+This is an ongoing effort to describe a series of training sessions and tutorials appropriate for instructing software developers on the integration and use of hREA's framework.
 
 <!-- MarkdownTOC -->
 
 - [1. The REA concepts](#1-the-rea-concepts)
 - [2. The GraphQL schema](#2-the-graphql-schema)
-- [3a. Holo-REA internals](#3a-holo-rea-internals)
+- [3a. hREA internals](#3a-holo-rea-internals)
 - [3b. Integrating REA accounting](#3b-integrating-rea-accounting)
 - [Extended sessions: potential use-cases to explore](#extended-sessions-potential-use-cases-to-explore)
 
@@ -27,7 +27,7 @@ This is an ongoing effort to describe a series of training sessions and tutorial
 - schema as implementation & as validator
 - integrating with the UI
 
-## 3a. Holo-REA internals
+## 3a. hREA internals
 
 - understanding resolver logic & zome API bindings
 - integration testing via GraphQL

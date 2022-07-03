@@ -48,7 +48,7 @@ Worldwide
 
 - Project stage: `PLANNING`
 - Adopting the ValueFlows protocol: `PLANNING`
-- Building on Holo-REA: `PLANNING`
+- Building on hREA: `PLANNING`
 - Collaborating on shared UI frameworks: `UNSTARTED`
 - ValueFlows GraphQL API has been integrated: `PLANNING`
 

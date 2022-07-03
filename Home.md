@@ -1,12 +1,12 @@
 # About this project
 
-Holo-REA is developing an internet-age resource coordination framework on Holochain for operational management and accounting in economic networks, communities and single business organizations. The goal is to provide an accessible foundation for building social and economic coordination applications of any kind, and to empower more people to build such apps. We also iterate and build to common protocols to encourage diversity and prevent vendor lock-in.
+hREA is developing an internet-age resource coordination framework on Holochain for operational management and accounting in economic networks, communities and single business organizations. The goal is to provide an accessible foundation for building social and economic coordination applications of any kind, and to empower more people to build such apps. We also iterate and build to common protocols to encourage diversity and prevent vendor lock-in.
 
 There is a *lot* of content in this wiki, and what is relevant likely depends on your interests and area of expertise. The index below is maintained as an effort to group content into logical sections.
 
 If you are new to the concept of REA Accounting or the ValueFlows protocol, a wealth of information is available in the [[REA learning material trove]]. There is also a [quick overview of the project](https://cryptpad.fr/pad/#/2/pad/view/IXAcC-s+GaMNbeujxpDr5jb0Fqz1aU7x+MUBnAeqNcE/).
 
-If you are interested in understanding specifically which features Holo-REA provides, see [[Modules in the HoloREA framework]].
+If you are interested in understanding specifically which features hREA provides, see [[Modules in the hREA framework]].
 
 Otherwise, see below:
 
@@ -26,15 +26,15 @@ Otherwise, see below:
 
 ## Project information
 
-- [[Goals of the HoloREA toolkit]]
-- [[How to build apps on Holo-REA]]
+- [[Goals of the hREA toolkit]]
+- [[How to build apps on hREA]]
 - [[System design rationale]]
-- [[Modules in the HoloREA framework]]
+- [[Modules in the hREA framework]]
 - [[Walkthroughs, presentations and videos]]
 
 ## Ecosystem information
 
-- [[Groups using HoloREA]]
+- [[Groups using hREA]]
     - [[Coordinating the REA community of practise]]
 - [[How to register your interest]]
 - [[Cultural context]]
@@ -48,7 +48,7 @@ Otherwise, see below:
 
 ### General information
 
-- [[How to contribute to the HoloREA project]]
+- [[How to contribute to the hREA project]]
 - [[Financial support for contributions]]
 
 ### Developer guidelines

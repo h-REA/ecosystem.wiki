@@ -1,4 +1,4 @@
-This is an attempt to put to paper all of the various groups & projects interested in REA accounting on Holochain, specifically the Holo-REA project (and the [ValueFlows](http://valueflo.ws/) protocol on which it is based).
+This is an attempt to put to paper all of the various groups & projects interested in REA accounting on Holochain, specifically the hREA project (and the [ValueFlows](http://valueflo.ws/) protocol on which it is based).
 
 The intention for this document is for it to be a foundation and a starting point for further clarification. I *have* made assumptions. I *will* be misrepresenting things. I *might* be putting you on the spot. Your job, as the reader, is to edit this page and correct me where I'm wrong (;
 
@@ -35,7 +35,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 
 
 
-**[Holo-REA](https://github.com/holo-rea/)** - [@pospi](https://github.com/pospi), [@sqykly](https://github.com/sqykly)
+**[hREA](https://github.com/h-rea/)** - [@pospi](https://github.com/pospi), [@sqykly](https://github.com/sqykly)
 
 - two developers currently avoiding paid work to build this system; and hopefully creating future work for themselves in the process
 - consulting with [@bhaugen](https://github.com/bhaugen) & [@fosterlynn](https://github.com/fosterlynn) on protocol & implementation ([Mikorizal Software](http://mikorizal.org))
@@ -56,13 +56,13 @@ The github accounts & names I have tagged here are simply those I managed to loc
  - A community of practice with a [makerspace-type lab](http://www.sensorica.co/home/working-space/labonline-network/montreal-labonline) in Montreal, Canada. 
  - An incubator for collaborative ventures, using [collaborative entrepreneurship methodologies](http://www.sensorica.co/home/education/collaborative-entrepreneurship). 
  - Was involved in the making of the [NRP (network resource planning)](http://nrp.sensorica.co/), developed in collaboration by Bob and Lynn, with help from Tiberius [(Tibi)](http://www.sensorica.co/home/about-us/tiberius-brastaviceanu)
- - Interested in building the next generation NRP, as the IT infrastructure to support economic activity in network environments, based on Valueflows / Holo-REA 
+ - Interested in building the next generation NRP, as the IT infrastructure to support economic activity in network environments, based on Valueflows / hREA 
 
 **Peer7** - [@seajones7](https://github.com/seajones7), [@dukejones](https://github.com/dukejones)
 
 - goals: build the resource economy, fix the soil
 - REA-powered market-maker that isn't beholden to corporate politics. Legal entity to protect IP. Aims to use the Cryptographic Autonomy License, [Peer Production License](https://wiki.p2pfoundation.net/Peer_Production_License) or similar to safeguard IP. Looking to La Via Campesina as benchmark of board calibre.
-- **DirectHarvest** is current project in the works: P2P market maker for natural resources. Structured as a for-profit C-corp. **Peer7** will license software to **DirectHarvest** via one of the above licenses. [@dukejones](https://github.com/dukejones) currently on board as lead developer, working on upgrading UI to GraphQL for eventual migration to Holo-REA backend.
+- **DirectHarvest** is current project in the works: P2P market maker for natural resources. Structured as a for-profit C-corp. **Peer7** will license software to **DirectHarvest** via one of the above licenses. [@dukejones](https://github.com/dukejones) currently on board as lead developer, working on upgrading UI to GraphQL for eventual migration to hREA backend.
 - future project lined up with Mwamba Mining (Gold industry)
 - primarily interested in `planning` & `observation` layers
 - currently contributing future financial support by way of **DirectHarvest** equity
@@ -85,7 +85,7 @@ The github accounts & names I have tagged here are simply those I managed to loc
 - distributed CMS and website builder
 - Patreon-like funding mixin (currently talking to Colin and Peer7 about this)
 - Creation economy and currency - tracking value and funding flows from intention to impact 
-- currently working towards 3 month beta (basic blogging app), Holo-REA / economy stuff comes after that
+- currently working towards 3 month beta (basic blogging app), hREA / economy stuff comes after that
 - working on legal frameworks, licensing and IP with our legal team and liasing with David Atkinson from Holochain. 
 - primarily interested in `planning` layer & agreement-forming tools
 - interested in lending development support when it becomes relevant, if necessary
@@ -146,9 +146,9 @@ NOTE: Intellectual Property of works by @webcivics (inc. Trust Factory as regist
 
 ## Copyright, IP and license holding
 
-It is of really no consequence to the Holo-REA team who develops which modules and who holds their IP, so long as the IP is sufficiently protected in the public domain and uses open and permissive licenses (any of the above-mentioned more cutting-edge ones should they emerge under favourable light in the OSS community; otherwise Apache or MIT).
+It is of really no consequence to the hREA team who develops which modules and who holds their IP, so long as the IP is sufficiently protected in the public domain and uses open and permissive licenses (any of the above-mentioned more cutting-edge ones should they emerge under favourable light in the OSS community; otherwise Apache or MIT).
 
-For those groups already working on such legal protections, what is known about their efforts is detailed above. The hope is that some of these groups can collaborate and share learnings as they forge new territory into the legal system. In any case, the first one to get their ducks in order and offer something appropriate will likely become holder of the Holo-REA IP.
+For those groups already working on such legal protections, what is known about their efforts is detailed above. The hope is that some of these groups can collaborate and share learnings as they forge new territory into the legal system. In any case, the first one to get their ducks in order and offer something appropriate will likely become holder of the hREA IP.
 
 [@artbrock](https://github.com/artbrock) tells us the Holochain Foundation could be used as a fallback copyright holder in the event of unforseen delays and complications, though it's stewarded by a loose handshake agreement.
 
@@ -162,9 +162,9 @@ If there is something you are struggling to model that you believe is missing, i
 
 The standard is continually evolving, but the core is solid enough to depend upon on a release-by-release basis. One current effort is to tie off all loose ends and decide how things look in [GraphQL](https://graphql.org/)-land, as the project has been documented as RDF.
 
-As mentioned in the Holo-REA team summary, ValueFlows is a collaboration ongoing across many platforms, programming languages and systems. This necessitates some powerful tooling for keeping all efforts synchronised and compatible. That's what the [ValueFlows GraphQL reference](https://github.com/valueflows/vf-graphql/) is for- not just as a reference specification, but as a validator which can detect incompatibilities in any API aiming to work to the spec. The issues in this repo are the best indication as to the progress & readiness of the GraphQL version of the protocol. Note the potential & desire to [use the reference spec *as* the implementation](https://github.com/valueflows/vf-graphql/issues/8) where possible.
+As mentioned in the hREA team summary, ValueFlows is a collaboration ongoing across many platforms, programming languages and systems. This necessitates some powerful tooling for keeping all efforts synchronised and compatible. That's what the [ValueFlows GraphQL reference](https://github.com/valueflows/vf-graphql/) is for- not just as a reference specification, but as a validator which can detect incompatibilities in any API aiming to work to the spec. The issues in this repo are the best indication as to the progress & readiness of the GraphQL version of the protocol. Note the potential & desire to [use the reference spec *as* the implementation](https://github.com/valueflows/vf-graphql/issues/8) where possible.
 
-For many reasons GraphQL is becoming the de-facto standard for defining system boundaries, and all ValueFlows-related projects have been independently converging on this area. In the event that your backend system does not present a GraphQL API, creating a client-side adapter is [reasonably straightforward](https://github.com/holo-rea/holo-rea-proto/tree/9d9de6c/src/graphql-adapter) already and will only get easier.
+For many reasons GraphQL is becoming the de-facto standard for defining system boundaries, and all ValueFlows-related projects have been independently converging on this area. In the event that your backend system does not present a GraphQL API, creating a client-side adapter is [reasonably straightforward](https://github.com/h-rea/holo-rea-proto/tree/9d9de6c/src/graphql-adapter) already and will only get easier.
 
 This technology also provides a foundation for drop-in UI components which can be ported between systems as simple, lightweight modules *including all necessary backend logic*, without any code changes necessary to port between different backend platforms. This is why related efforts such as the [Open App Ecosystem](https://github.com/open-app/), [Open Cooperative Ecosystem](https://opencoopecosystem.net/) and [Holochain UI](https://github.com/holochain/holochain-ui/) are considered as "ValueFlows-compatible" software.
 
@@ -193,7 +193,7 @@ VF will also continue to maintain its RDF-based standard at its core.  And will 
 
 ## Modules in the REA API suite
 
-Details of the proposed module breakdown and user-interface components have now been moved to [[Modules in the Holo-REA framework]].
+Details of the proposed module breakdown and user-interface components have now been moved to [[Modules in the hREA framework]].
 
 
 
@@ -202,12 +202,12 @@ Details of the proposed module breakdown and user-interface components have now 
 
 ## Strategic summary
 
-**Outdated:** this section requires review and re-alignment with the revised [[Modules in the HoloREA framework]] and new potential integration partners in the mix.
+**Outdated:** this section requires review and re-alignment with the revised [[Modules in the hREA framework]] and new potential integration partners in the mix.
 
 
 ### Required REA dependencies
 
-There are certainly some components which can be considered as standard requirements likely to be used by most systems implementing REA-like functionality. These are listed below, along with the groups who (based on initial analysis) depend on different parts of the Holo-REA framework for core functionality. It is presumed that pretty much everyone will need things like 'file upload' and 'comments'.
+There are certainly some components which can be considered as standard requirements likely to be used by most systems implementing REA-like functionality. These are listed below, along with the groups who (based on initial analysis) depend on different parts of the hREA framework for core functionality. It is presumed that pretty much everyone will need things like 'file upload' and 'comments'.
 
 This matrix can help us to inform the relative priority and importance of different modules when scheduling milestones; and may provide clarity for organisations wondering where to place their development effort.
 
@@ -235,16 +235,16 @@ This matrix can help us to inform the relative priority and importance of differ
 
 ### Module stewards
 
-Unless indicated otherwise above, all modules are currently being developed by the Holo-REA team. There are some informal offers for assistance from a handful of community members, but regardless we are a small and understaffed team given the task ahead.
+Unless indicated otherwise above, all modules are currently being developed by the hREA team. There are some informal offers for assistance from a handful of community members, but regardless we are a small and understaffed team given the task ahead.
 
 Our hope is that other groups will take on the responsibility of engineering some modules and drive their development with 'external' (hoping this term loses all meaning) involvement from *us*, not the other way around. [@pospi](https://github.com/pospi) has put some suggestions in the below table where stewardship seems appropriate to them.
 
 | Stewards   |           |
 |:-----------|:----------|
-| agent      | Holo-REA   |
+| agent      | hREA   |
 | group      | Holochain (delegated authority = core feature?) |
-| observation | Holo-REA  |
-| planning   | Holo-REA   |
+| observation | hREA  |
+| planning   | hREA   |
 | knowledge  | Metavents |
 | ontology   | WebCivics |
 | CFAs       | Metavents |
@@ -279,6 +279,6 @@ Relevant prior art in this area:
 
 - https://www.topincs.com/SemanticCartography - via [@babonet13](https://github.com/babonet13)
 
-Just some hair-brained suggestions. All comment, improvement & thoughts welcome. Please feel free to update this page directly and to use [this project's issues](https://github.com/holo-rea/ecosystem/issues) to debate topics, ask questions or coordinate with other contributors.
+Just some hair-brained suggestions. All comment, improvement & thoughts welcome. Please feel free to update this page directly and to use [this project's issues](https://github.com/h-rea/ecosystem/issues) to debate topics, ask questions or coordinate with other contributors.
 
-You can also clone this wiki as a git repo for editing via `git@github.com:holo-rea/ecosystem.wiki.git` and subscribe to its feed at `https://github.com/holo-rea/ecosystem/wiki.atom`.
+You can also clone this wiki as a git repo for editing via `git@github.com:h-rea/ecosystem.wiki.git` and subscribe to its feed at `https://github.com/h-rea/ecosystem/wiki.atom`.

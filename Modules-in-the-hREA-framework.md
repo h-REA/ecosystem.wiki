@@ -1,6 +1,6 @@
-# Modules in the Holo-REA framework
+# Modules in the hREA framework
 
-**Work in progress!** Content not yet final, pending discussion with other Holo-REA core contributors.
+**Work in progress!** Content not yet final, pending discussion with other hREA core contributors.
 
 To explore and understand the rationale behind this plan and architectural decisions, see [[System design rationale]]. This also covers some of the [terminology used on this page](./System-design-rationale#terminology).
 
@@ -87,7 +87,7 @@ We probably want this module to orchestrate permissions and bridging for agents 
 
 **API compatibility patterns**
 
-The expected parameters needed to allow for delegated authority are detailed [in this Github issue](https://github.com/holo-rea/holo-rea/issues/9) but the details are pending decisions to be made by the HDK core team.
+The expected parameters needed to allow for delegated authority are detailed [in this Github issue](https://github.com/h-rea/hrea/issues/9) but the details are pending decisions to be made by the HDK core team.
 
 **Further reading**
 
@@ -135,7 +135,7 @@ Being able to have globally accessible deployments of this module which come wit
 
 #### Collaborators
 
-- **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/specification
+- **Code:** https://github.com/h-rea/hrea/tree/sprout/happs/specification
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** public beta
 
@@ -181,7 +181,7 @@ This is the 'bottom' layer of the REA vocabulary and serves to record participan
 
 #### Collaborators
 
-- **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/observation
+- **Code:** https://github.com/h-rea/hrea/tree/sprout/happs/observation
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** public beta
 
@@ -191,7 +191,7 @@ This is the 'bottom' layer of the REA vocabulary and serves to record participan
 
 #### Description / rationale
 
-There is a [future plan](https://github.com/holo-rea/holo-rea/issues/154) to move *EconomicResource*s (the 'things' in the economy) out of the [Observation](#observation) module and into their own separate piece of functionality.
+There is a [future plan](https://github.com/h-rea/hrea/issues/154) to move *EconomicResource*s (the 'things' in the economy) out of the [Observation](#observation) module and into their own separate piece of functionality.
 
 This would allow for experimentation with different architectures for inventorying, for example [event sourcing](http://natpryce.com/articles/000819.html) for conflict-free updates vs explicit conflict checks to avoid double-spending. It also makes the complexity of deriving *EconomicResource* states from *EconomicEvent* inputs an optional feature that implementations can choose to skip implementing if they don't feel it is needed.
 
@@ -236,7 +236,7 @@ The *planning* module will be often used with the *observation* module for opera
 
 #### Collaborators
 
-- **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/planning
+- **Code:** https://github.com/h-rea/hrea/tree/sprout/happs/planning
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** public beta
 
@@ -273,7 +273,7 @@ It is yet to be determined as to the appropriate coupling between *Recipe* modul
 
 #### Collaborators
 
-- **Code:** to be implemented as part of [Holo-REA codebase](https://github.com/holo-rea/holo-rea)
+- **Code:** to be implemented as part of [hREA codebase](https://github.com/h-rea/hrea)
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** unstarted
 
@@ -327,7 +327,7 @@ Given the way this plays into the social dynamics of the gift economy and contri
 
 #### Collaborators
 
-- **Code:** to be implemented as part of [Holo-REA codebase](https://github.com/holo-rea/holo-rea)
+- **Code:** to be implemented as part of [hREA codebase](https://github.com/h-rea/hrea)
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** unstarted
 
@@ -356,7 +356,7 @@ It also allows for more complex agreement processes or agreement records to be i
 
 #### Collaborators
 
-- **Code:** to be implemented as part of [Holo-REA codebase](https://github.com/holo-rea/holo-rea)
+- **Code:** to be implemented as part of [hREA codebase](https://github.com/h-rea/hrea)
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** public beta
 
@@ -382,7 +382,7 @@ Rationale for keeping this separate is much the same as for [agreement](#agreeme
 
 #### Collaborators
 
-- **Code:** https://github.com/holo-rea/holo-rea/tree/master/happs/proposal
+- **Code:** https://github.com/h-rea/hrea/tree/sprout/happs/proposal
 - **Community:** https://forum.holochain.org/c/projects/holorea/84
 - **Status:** public beta
 
@@ -412,7 +412,7 @@ None.
 
 #### Collaborators
 
-Despite the importance of this feature it is a low priority for the Holo-REA dev team, who need to focus on the core ValueFlows system first. Appropriate emphasis on the importance of good ontological choices should be made at every available opportunity when assisting app developers with the creation of ValueFlows systems. We acknowledge that this is a far from perfect solution, and that developers are lazy. Some mess is bound to occur which will have to be resolved when proper stringent ontological frameworks are in place... but hey, it's an imperfect world and this is the nature of software. In the meantime developers should simply reference existing semantic web ontology terms via their absolute HTTP URLs. 
+Despite the importance of this feature it is a low priority for the hREA dev team, who need to focus on the core ValueFlows system first. Appropriate emphasis on the importance of good ontological choices should be made at every available opportunity when assisting app developers with the creation of ValueFlows systems. We acknowledge that this is a far from perfect solution, and that developers are lazy. Some mess is bound to occur which will have to be resolved when proper stringent ontological frameworks are in place... but hey, it's an imperfect world and this is the nature of software. In the meantime developers should simply reference existing semantic web ontology terms via their absolute HTTP URLs. 
 
 Good places to start searching for common vocabs are https://lov.linkeddata.es/dataset/lov and http://linkeddata.org/data-sets.  Also check out https://www.wikidata.org/wiki/Wikidata:Main_Page.  And there are lots of domain specific ones - the food/ag group has a number identified.
 
@@ -445,7 +445,7 @@ Further details will be uncovered naturally as development progresses.
 
 [@pospi](https://github.com/pospi) has a strong interest in assisting with the development of the value flow explorer UI. See [valueflows/#507](https://github.com/valueflows/valueflows/issues/507).
 
-- **Code:** to be implemented as part of [Holo-REA codebase](https://github.com/holo-rea/holo-rea)
+- **Code:** to be implemented as part of [hREA codebase](https://github.com/h-rea/hrea)
 - **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
 - **Status:** unstarted
 
@@ -463,7 +463,7 @@ Further details will be uncovered naturally as development progresses.
 
 ## Specialised module breakdown
 
-There are some specific use-cases that consumers of the Holo-REA framework will likely want solved in some particular scenarios. Good examples are environments that require more legal rigour around agreement management procedures, repudiation and accountability.
+There are some specific use-cases that consumers of the hREA framework will likely want solved in some particular scenarios. Good examples are environments that require more legal rigour around agreement management procedures, repudiation and accountability.
 
 
 
@@ -576,7 +576,7 @@ TBC.
 
 ## Dependent module breakdown
 
-These are lower-level modules which are not considered part of the Holo-REA components, but are necessary building blocks in order for an REA-based collaboration space to function.
+These are lower-level modules which are not considered part of the hREA components, but are necessary building blocks in order for an REA-based collaboration space to function.
 
 
 
@@ -605,7 +605,7 @@ None.
 
 #### Description / rationale
 
-An external "link visibility network" for broadcasting links between Holo-REA (and other) networks. Such a network becomes very important in achieving one of the [ultimate goals](https://medium.com/holochain/holochain-reinventing-applications-d2ac1e4f25ef) of Holochain&mdash; essentially, an ability to discover new content from neighbouring networks and click-to-install specific user interface applications for interacting with it.
+An external "link visibility network" for broadcasting links between hREA (and other) networks. Such a network becomes very important in achieving one of the [ultimate goals](https://medium.com/holochain/holochain-reinventing-applications-d2ac1e4f25ef) of Holochain&mdash; essentially, an ability to discover new content from neighbouring networks and click-to-install specific user interface applications for interacting with it.
 
 Having a public broadcast space for linked REA data also plays a role in ensuring strong ethics and accountability in the value flow models used by different groups. REA itself has no particular ideological leanings, and it is accepted that 'improper' use of REA datasets may arise&mdash; not only can recordings be compromised but the resource flows depicted may omit important details and paint a more sustainable picture than the reality, especially when considering waste or pollution flows. The solution to combat this is visibility of links *entering* such an obfuscated network- this allows participants to spin up 'observation' DNAs around the offending data and 'fill in' the blanks with crowdsourced corrections and additions.
 
@@ -700,10 +700,10 @@ None.
 
 #### Collaborators
 
-[@pospi](https://github.com/pospi) has already started work on this as a learning exercise, but it has been decided that their efforts are better spent on stewarding Holo-REA. The code is being used in [Hylo's backend](https://github.com/Hylozoic/hylo-holo-dnas) reliably. Module needs to be taken over for stewardship elsewhere. *([@lorenjohnson](https://github.com/lorenjohnson)? Perhaps collaboration with [@forcize](https://github.com/forcize), [@delroh](https://github.com/delroh), [@nmitch17](https://github.com/nmitch17) of Humm?)*
+[@pospi](https://github.com/pospi) has already started work on this as a learning exercise, but it has been decided that their efforts are better spent on stewarding hREA. The code is being used in [Hylo's backend](https://github.com/Hylozoic/hylo-holo-dnas) reliably. Module needs to be taken over for stewardship elsewhere. *([@lorenjohnson](https://github.com/lorenjohnson)? Perhaps collaboration with [@forcize](https://github.com/forcize), [@delroh](https://github.com/delroh), [@nmitch17](https://github.com/nmitch17) of Humm?)*
 
 - **Code:** https://github.com/pospi/holo-threaded-comments/
-- **Community:** https://github.com/holo-rea/ecosystem/issues/1 (awaiting adoption)
+- **Community:** https://github.com/h-rea/ecosystem/issues/1 (awaiting adoption)
 - **Status:** prototype
 
 
@@ -757,7 +757,7 @@ Another thing to note about UIs is that most groups seem to be focused on React.
 
 ## UI applications
 
-These are "end-user facing" applications which could be (and are being) built on top of the Holo-REA DNA modules. Note that they also aim for compatibility with Scuttlebutt, Django and other REA implementations via the `vf-graphql` schema bindings.
+These are "end-user facing" applications which could be (and are being) built on top of the hREA DNA modules. Note that they also aim for compatibility with Scuttlebutt, Django and other REA implementations via the `vf-graphql` schema bindings.
 
 Each application is listed along with its DNA module dependencies. Those under active development are expanded with details & current status of the project.
 
@@ -777,7 +777,7 @@ General-purpose functionality required for configuring & managing groups and org
 
 (*Indexing & discoverability*)-
 
-- Network index showcasing and describing the economic activity of every publicly registered Holo-REA collaboration space (*Registry* or built-in Holochain hApp store functionality)
+- Network index showcasing and describing the economic activity of every publicly registered hREA collaboration space (*Registry* or built-in Holochain hApp store functionality)
 - Master value flow explorer allowing traversal of resource flows between networks (*Registry* or built-in Holochain hApp store functionality; plus connected *Observation*, *Planning* & potentially *Recipe* DNAs)
 
 
@@ -792,7 +792,7 @@ General-purpose functionality required for configuring & managing groups and org
 
 ### Economy configuration
 
-More or less any application integrating with Holo-REA will require these interfaces to be present in order to configure and set up a network.
+More or less any application integrating with hREA will require these interfaces to be present in order to configure and set up a network.
 
 - Administrative configuration interface for managing available resource, process & unit types (*Specification*)
 - UI for importing predefined configurations and/or knowledge definitions from other DNAs (*Specification*)
@@ -805,7 +805,7 @@ More or less any application integrating with Holo-REA will require these interf
 
 ### Operational system
 
-These are "runtime" Holo-REA modules which the bulk of participants interact with in their daily activities.
+These are "runtime" hREA modules which the bulk of participants interact with in their daily activities.
 
 - Supply chain provenance & resource tracking apps (*Specification* & *Observation*)
 - Inventory management (*Specification* & *Observation*)

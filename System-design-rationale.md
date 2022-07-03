@@ -1,6 +1,6 @@
 # System design rationale
 
-This page explores the thinking and reasoning behind the proposed [[Modules in the HoloREA framework]].
+This page explores the thinking and reasoning behind the proposed [[Modules in the hREA framework]].
 
 <!-- MarkdownTOC levels="2,3" -->
 
@@ -34,11 +34,11 @@ This page explores the thinking and reasoning behind the proposed [[Modules in t
 
 - People using our apps are equal **participants within** a system, not **users of** a system.
 - **Module**: in the context of this discussion, a 'module' refers to a logically discrete component of ValueFlows functionality and is delivered as a **framework DNA**.
-- **Framework DNA**: a Holochain app DNA built as part of the Holo-REA framework. Includes both backend DNA code and one or more 'default' UI apps. *Every framework DNA is a separate, isolated, one-click installable Holochain network.*
+- **Framework DNA**: a Holochain app DNA built as part of the hREA framework. Includes both backend DNA code and one or more 'default' UI apps. *Every framework DNA is a separate, isolated, one-click installable Holochain network.*
     - Framework DNAs have Apache-style licenses.
     - Framework DNAs can be built and contributed to by any external contributors.
     - Ongoing effort is made to reward contributors (technical and non-technical) for their contributions to this digital commons.
-- **Third-party DNA**: a Holochain app developed by an external developer for another organisation or company's purposes which aims to consume the functionality of Holo-REA DNA modules.
+- **Third-party DNA**: a Holochain app developed by an external developer for another organisation or company's purposes which aims to consume the functionality of hREA DNA modules.
 - **Dependent DNA**: a Holochain app DNA provided by an unrelated project team which can be deployed into a network and integrated with **framework DNA** components.
     - Our goal in the recommendations presented on this list is to aim for Apache-compatible licensing, but your individual use-case may allow for mixing other license styles. Decomposable, pluggable, highly configurable options will take priority over less flexible or less easily integrated modules.
 - **Framework zome**: a Holochain app zome module bundled as a Rust crate. Like a DNA, it includes both 'backend' DNA code and one or more apps. The difference is that it provides functionality *relative to* a **framework DNA**, not *independently of* a **framework DNA**. In other words, its data is stored once for every module it is paired with, rather than in one single network-global store.
@@ -71,7 +71,7 @@ This page explores the thinking and reasoning behind the proposed [[Modules in t
 
 ### REA guiding truths
 
-[@bhaugen](https://github.com/bhaugen) has started a great list of these stemming from past experience at [holo-rea#30](https://github.com/holo-rea/holo-rea/issues/30).
+[@bhaugen](https://github.com/bhaugen) has started a great list of these stemming from past experience at [hrea issue #30](https://github.com/h-rea/hrea/issues/30).
 
 
 ## Guiding questions
@@ -107,7 +107,7 @@ This page explores the thinking and reasoning behind the proposed [[Modules in t
     - For many utility DNAs, a common pattern will be to have a single "global" network deployed as the default network to be targeted by the Rust crate library functions.
 - Common ValueFlows framework code is best managed as library crates. This allows different VF datatypes to be shared between app DNA boundaries more easily and for foreign DNAs to parse and validate the data of their peers.
 
-More outlined in https://github.com/holo-rea/holo-rea/issues/26.
+More outlined in https://github.com/h-rea/hrea/issues/26.
 
 
 ### Advantages of modularisation
@@ -176,14 +176,14 @@ More outlined in https://github.com/holo-rea/holo-rea/issues/26.
 - Can you generate arbitrary capability tokens on the fly & validate them by hand within a zome callback?
 - Can you generate a capability token for a non-agent identity?
     - Can I verify a capability token against a non-agent identity?
-    - Validation callbacks might be much more appropriate way of doing this: they could check the [agent-relationships](https://github.com/holo-rea/ecosystem/wiki/Modules-in-the-HoloREA-framework#agent-relationships) DNA
+    - Validation callbacks might be much more appropriate way of doing this: they could check the [agent-relationships](https://github.com/h-rea/ecosystem/wiki/Modules-in-the-hREA-framework#agent-relationships) DNA
 
 ### Data integrity
 
 - How can transaction atomicity be handled in Holochain apps?
     - Currently, validation for links is deferred until the source entry is present, as a special case.
     - Eventually there will be a general-purpose framework for describing dependencies between entries and links.
-    - See [issue with `EconomicEvent` validation](https://github.com/holo-rea/holo-rea/issues/99) as an example of the repercussions of this limitation.
+    - See [issue with `EconomicEvent` validation](https://github.com/h-rea/hrea/issues/99) as an example of the repercussions of this limitation.
 
 - Are validation callbacks allowed to `call`?
     - For now they can, but it's probably a code smell (leads to nondeterministic validation). Instead, it's expected that the "data dependency framework" and transactional capabilities to be added in future will provide all the necessary functionality for validating entries and links in foreign zomes and DNAs; whilst also ensuring the absence of nondeterminism in validation logic.
@@ -201,7 +201,7 @@ More outlined in https://github.com/holo-rea/holo-rea/issues/26.
 - How will 'UI DNA packages' work? What will be involved in releasing Holochain apps with no DNA backend which connect to *other* installed DNAs?
     - Don't yet know the exact form this will take, but will be possible (via [@wollum](https://github.com/wollum))
 
-- What will configuring an app like a Holo-REA installation look like to the end-participant; regarding the need for so many bridge configurations?
+- What will configuring an app like a hREA installation look like to the end-participant; regarding the need for so many bridge configurations?
     - Will be done via capabilities, not much else known yet
     - See https://github.com/Holo-Host/hp-admin
 
