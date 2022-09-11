@@ -36,10 +36,11 @@ Otherwise, see below:
 
 ## Ecosystem information
 
-- [[Groups using hREA]]
-    - [[Coordinating the REA community of practise]]
+- [[Coordinating the REA community of practise]]
 - [[How to register your interest]]
 - [[Cultural context]]
+
+There is also a [diagram of the ValueFlows ecosystem](https://miro.com/app/board/o9J_kwtA2gM=/?moveToWidget=3074457346971368635)
 
 ## For integrators
 
