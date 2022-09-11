@@ -1,3 +1,5 @@
+# Warning: This content is highly outdated, and should not be taken as representative of current project status at all
+
 # About this project
 
 hREA is developing an internet-age resource coordination framework on Holochain for operational management and accounting in economic networks, communities and single business organizations. The goal is to provide an accessible foundation for building social and economic coordination applications of any kind, and to empower more people to build such apps. We also iterate and build to common protocols to encourage diversity and prevent vendor lock-in.
