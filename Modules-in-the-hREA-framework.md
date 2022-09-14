@@ -1,45 +1,42 @@
 # Modules in the hREA framework
 
-**Work in progress!** Content not yet final, pending discussion with other hREA core contributors.
-
-To explore and understand the rationale behind this plan and architectural decisions, see [[System design rationale]]. This also covers some of the [terminology used on this page](./System-design-rationale#terminology).
+See [[Terminology]] for a description of some of the terms used on this page.
 
 <!-- MarkdownTOC levels="2,3" -->
 
 - [Core module breakdown](#core-module-breakdown)
-    - [Agent relationships](#agent-relationships)
-    - [Specification](#specification)
-    - [Observation](#observation)
-    - [Inventory](#inventory)
-    - [Planning](#planning)
-    - [Recipe](#recipe)
-    - [Appreciation](#appreciation)
-    - [Claim](#claim)
-    - [Agreement](#agreement)
-    - [Proposal](#proposal)
-    - [Ontology](#ontology)
-    - [Registry](#registry)
+	- [Agent profiles](#agent-profiles)
+	- [Agent relationships](#agent-relationships)
+	- [Specification](#specification)
+	- [Observation](#observation)
+	- [Inventory](#inventory)
+	- [Planning](#planning)
+	- [Recipe](#recipe)
+	- [Appreciation](#appreciation)
+	- [Claim](#claim)
+	- [Agreement](#agreement)
+	- [Proposal](#proposal)
+	- [Ontology](#ontology)
+	- [Registry](#registry)
 - [Specialised module breakdown](#specialised-module-breakdown)
-    - [Value Equations \(income distribution\)](#value-equations-income-distribution)
-    - [Conversations for Action](#conversations-for-action)
-    - [Compositional smart contracts](#compositional-smart-contracts)
-    - [Legal dispute resolution](#legal-dispute-resolution)
+	- [Value Equations \(income distribution\)](#value-equations-income-distribution)
+	- [Conversations for Action](#conversations-for-action)
+	- [Compositional smart contracts](#compositional-smart-contracts)
+	- [Legal dispute resolution](#legal-dispute-resolution)
 - [Dependent module breakdown](#dependent-module-breakdown)
-    - [Personas](#personas)
-    - [Links](#links)
-    - [Location mapping](#location-mapping)
-    - [File uploads](#file-uploads)
-    - [Indexing](#indexing)
-    - [Threaded conversations](#threaded-conversations)
+	- [Location mapping](#location-mapping)
+	- [File uploads](#file-uploads)
+	- [Indexing](#indexing)
+	- [Threaded conversations](#threaded-conversations)
 - [UI framework](#ui-framework)
-    - [UI collaboration](#ui-collaboration)
-- [UI applications](#ui-applications)
-    - [Network configuration](#network-configuration)
-    - [Knowledge management](#knowledge-management)
-    - [Economy configuration](#economy-configuration)
-    - [Operational system](#operational-system)
-    - [Agreement management](#agreement-management)
-    - [Dependent functionality](#dependent-functionality)
+	- [UI collaboration](#ui-collaboration)
+- [UI applications wishlist](#ui-applications-wishlist)
+	- [Network configuration](#network-configuration)
+	- [Knowledge management](#knowledge-management)
+	- [Economy configuration](#economy-configuration)
+	- [Operational system](#operational-system)
+	- [Agreement management](#agreement-management)
+	- [Dependent functionality](#dependent-functionality)
 
 <!-- /MarkdownTOC -->
 
@@ -52,38 +49,37 @@ These are the set of modules deemed to be necessary to implement a general-purpo
 
 
 
+### Agent profiles
+
+A configuration layer for describing the profile metadata of various Holochain agents, and to facilitate the creation of abstract "group agents" which correspond to organisations rather than single-agent Holochain public keys.
+
+#### Description / rationale
+
+Holochain by its nature is fully agent-centric and manages provenance entirely on the basis of singular entities writing to its datastores. As such, there is no built-in facility for group management; and groups must be abstracted as they are in the real world&mdash; as groups of people with different roles local to the group.
+
+In order to maintain a uniformity of how agents are described in REA terms, it is therefore necessary for all agents to be described via associated storage abstractions within a shared Holochain DHT local to each collaboration space.
+
+#### Dependencies
+
+None.
+
+#### Status
+
+Public beta
+
+
 
 ### Agent relationships
 
-<!-- I'm not too worried about these right now; Holochain needs to provide for them anyway -->
-
-We suspect that the Holochain team might want to provide for this functionality, but aren't sure what the name for that is or where to look for it. The REA team also have [a very flexible model](https://github.com/valueflows/vf-graphql/blob/master/lib/schemas/agent.gql#L185) for managing agent relationships that has worked well in real projects. Most of the organisational management stuff we've seen on Holochain so far has been based on rigid predefined hierarchical relationships between entities.
+REA has [a very flexible model](https://lab.allmende.io/valueflows/vf-schemas/vf-graphql/-/blob/sprout/lib/schemas/agent.gql) for managing agent relationships that has worked well in real projects.
 
 #### Description / rationale
 
 A common use-case in REA networks is to have application-specific behaviour in other modules coded to respond to different types of *AgentRelationship*s. For example, a *Person* who is a `member` of an *Organisation* may have special privileges that non-members do not.
 
-It seems ideal to split this module into two zomes- one for managing agent relationships and another for managing group configurations.
-
-**The agent relationships zome** deals with *People*, *Organisation*s and recording the *AgentRelationship*s between different entities- nothing further. It manages the governance system of a participant's collaboration space. Having a separate **framework zome** to record this information allows for organisational structures to be experimented with and evolved more easily, without requiring the logic for managing the permissions stemming from such structures to be replicated in each module.
+**The agent relationships zome** deals with recording the *AgentRelationship*s between different entities- nothing further. It manages the governance system of a participant's collaboration space. Having a separate module to record this information allows for organisational structures to be experimented with and evolved more easily, without requiring the logic for managing the permissions stemming from such structures to be replicated in each module.
 
 It may be accessed via other modules to perform access checks; though it is more likely that such access checks would reference their local Holochain capability register rather than data in other modules.
-
-> @fosterlynn: I wonder if it should be Person:Profile/Persona 1:M, or 1:1, or just the Profile is the Person and we handle equivalence in the vocabulary somehow?
->
-> @philipbeadle: what you have is, Device:Person:Personas:Profiles; so yes 1:M
->
-> @fosterlynn: Thanks, so 1:M. Note for future conversation, we will want Person:Device as a 1:M (or M:M?), so will need to reconcile that into the picture somehow.  (Our Person tries to be actually a person.)
-
-**The capability management zome** manages sets of zome capabilities across (and beyond) the REA suite of apps. For example- there is related functionality for querying REA `Fulfillments` on both the *'observation'* and *'planning'* **framework DNAs**. Users of a network will often want a shared space to store document attachments which refer to other records; or comment messages to anchor conversations off economic events. A typical *'genesis sequence'* for an REA-based Open Value Network might be to deploy one of these 'master' capability management networks which in turn would install a set of dependent **framework DNAs** & **dependent DNAs** based on one's initial configuration options (chosen from a bundled UI). This functionality may also fall to "app bundles", but it's as yet unknown what this Holochain core functionality will provide.
-
-It would also assign a set of initial capability grants to the agent deploying it, which that agent would then be free to delegate or share with other agents. The role played by a participant undergoing this process is very much one of the systems administrator.
-
-We probably want this module to orchestrate permissions and bridging for agents who join & leave managed groups, and filter those permissions down through the connected / deployed networks via way of capability grants. In implementing this we may want a split- one zome for the governance processes & agent relationships, another for applying REA-specific capabilities to the rest of the network. The latter would be reusable with other governance frameworks, the former would not. Capabilities (and access control logic) are always local to each module- to modules other than *agent relationships*, the agents who interact with them are all just anonymous people who happen to have permission to do certain things.
-
-> @pospi: Turns out I've been interpreting capabilities wrong, so the above is not an appropriate design pattern at all. Holochain capabilities are agent-to-agent&mdash; they allow agents to authorise others to write entries into their own source chain. This means that their only applicability with groups is to have a trusted "shared agent" that others in the network can all write to... not ideal.
->
-> Rather than capabilities, it's actually standard Holochain **validations** which provide the necessary groupwise functionality. It will all be custom app logic, with a set of zome API traits that other DNAs will need to integrate with in order to make access & role checks against the group. Will probably develop a mixin zome to handle the registration of groups with a network, and library crates that client DNAs can build with. Will loop back and update the above once there is a working method... these things tend to be easier to figure out by attempting to code them than by speculating as to platform features.
 
 **API compatibility patterns**
 
@@ -99,7 +95,6 @@ The expected parameters needed to allow for delegated authority are detailed [in
 #### Dependencies
 
 - [Ontology modules](#ontology) for referencing agent & relationship classifications
-- [Links](#links) DNA may be needed to extend network management functionality 
 
 #### Collaborators
 
@@ -107,7 +102,11 @@ The expected parameters needed to allow for delegated authority are detailed [in
 
 As such, it is recommended that development of this module be postponed until an appropriate implementation architecture becomes clear, and that extensive consultation with the Holochain core & HDK teams is undertaken prior to starting any development.
 
-- **Status:** on hold
+- **Code:** https://github.com/holochain-open-dev/membrane-roles requires only a few additions to become compatible with the REA Agent model.
+
+#### Status
+
+Pending implementation
 
 
 
@@ -118,11 +117,7 @@ As such, it is recommended that development of this module be postponed until an
 
 This module is provided to manage the *ResourceSpecification*s which define the behaviour of types of *Resource*s, *ProcessSpecification*s which define the behavior of types of processes, *Unit* types for measuring resources, and *Action*s which define the behavioural characteristics of different *Event*s.
 
-*(\*Note: in almost all cases, the default hard-coded actions are all that is needed.)*
-
-> @fosterlynn: We think at this point that all the actions will be hard-coded.  If a new action is needed, it would be good to get that added to ValueFlows.  But we'll see how it goes...
-
-Keeping this module separate from the recipe creation behaviours allows for a more refined data sharing approach than if the two were combined. Such specifications need to be referenced in other modules when identifying resources & events (eg. [observation](#observation) & [planning](#planning)), as well as in flow planning workflows like [recipe creation](#recipe). It is also likely that they can be integrated with [registry](#registry) functionality in order to intelligently discover and manage the ontological relationships between data from different networks.
+Such specifications need to be referenced in other modules when identifying resources & events (eg. [observation](#observation) & [planning](#planning)), as well as in flow planning workflows like [recipe creation](#recipe). It is also likely that they can be integrated with [registry](#registry) functionality in order to intelligently discover and manage the ontological relationships between data from different networks.
 
 *ResourceSpecifications*, *ProcessSpecifications*, *Units* and *Actions* are tightly coupled since they form the core *'signal'* grammar found within each collaboration space (where ValueFlows is the *'carrier'* grammar which transmits the signal). As such, it makes sense to have these attributes encapsulated within the same module in order that other DNAs which need to know about the semantic cartography of networks can query them.
 
@@ -133,11 +128,9 @@ Being able to have globally accessible deployments of this module which come wit
 - May have a dependency on [agent relationships](#agent-relationships) functionality for managing access, or may simply be administered by a participant in a 'sysadmin' type role.
 - [Ontology modules](#ontology) for referencing related classification data
 
-#### Collaborators
+#### Status
 
-- **Code:** https://github.com/h-rea/hrea/tree/sprout/happs/specification
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** public beta
+Public beta
 
 
 
@@ -145,14 +138,10 @@ Being able to have globally accessible deployments of this module which come wit
 
 #### Description / rationale
 
-This is the 'bottom' layer of the REA vocabulary and serves to record participant's observed details about the real world into an economic ledger. It includes:
+This is the most concrete layer of the REA vocabulary and serves to record participant's observed details about the real world into an economic ledger. It includes:
 
 - *EconomicResource*s (the 'things' in the economy) & *EconomicEvent*s (which track when *EconomicResource*s are transformed, transported, or transferred by *Agent*s)
 - *Process*es (which transform or transport input *EconomicResource*s into outputs)
-
-> @fosterlynn: Connection with transactionality, as discussed in holochain and other distributed projects: My thinking is that the pattern should be that every event (and commitment and probably a bunch of other things) should be signed/agreed and saved in each involved agent's data store. Every event (and commitment) has a provider and receiver, which can be the same or different, and possibly a scope agent, same or different. Different is where this discussion comes in. Seems like the transaction pattern, whatever it is, should apply to all event types (actions).
->
-> See also https://github.com/valueflows/vf-graphql/pull/43#issuecomment-512986651
 
 #### Dependencies
 
@@ -179,11 +168,9 @@ This is the 'bottom' layer of the REA vocabulary and serves to record participan
 
 > @fosterlynn: I don't think the need for data 'broadcast' between networks is a real one.  If there is no organizational scope, then it will be done by different agents without considering themselves a team or project or whatever.  But I think mostly there will be an organizational scope, and every agent working on a process will have some relationship with that organization.  But, probably needs some discussion and an example, I may be wrong.
 
-#### Collaborators
+#### Status
 
-- **Code:** https://github.com/h-rea/hrea/tree/sprout/happs/observation
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** public beta
+Public beta
 
 
 
@@ -214,8 +201,6 @@ Note that not all organisations use *Intent*s - if an organization plans with no
 
 The *planning* module will be often used with the *observation* module for operational apps, as most organizations combine these functions, planning their work then recording the actual work.  The *planning* module could be used by itself for such applications as intent matching, budgeting, etc.
 
-> @fosterlynn: Yeah, I wonder if intent matching, or more so budgeting, should be separate apps. Part of why I say that is that separate apps exist for those things now out in the world.  Might depend on architectural considerations.  Note the VF model for budgeting is under discussion, related to the discussion on Plan.
-
 #### Dependencies
 
 - *planning* `isObservedWithin` one or more *observation* modules:
@@ -234,11 +219,9 @@ The *planning* module will be often used with the *observation* module for opera
 - [Ontology modules](#ontology) for referencing resource & process classifications
 - [Location mapping](#location-mapping) to link observations & resources to physical locations
 
-#### Collaborators
+#### Status
 
-- **Code:** https://github.com/h-rea/hrea/tree/sprout/happs/planning
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** public beta
+Public beta
 
 
 
@@ -271,12 +254,9 @@ It is yet to be determined as to the appropriate coupling between *Recipe* modul
 >
 > @fosterlynn: I did a PR for ValueFlows to separate out the specifications (types) from the recipe.  This should help, and I think that while we are waiting for VF to wind through its sometimes lengthy discussion, we should go with that here.  In general, I think the planning and observation layers should be decoupled from the recipe, but will need to know their specifications.  But I agree with Bob, we'll find out in practice.  (We have practice with planning from recipe, but we haven't tried versioning and forking of recipes, or more than one recipe that creates a specified resource.)
 
-#### Collaborators
+#### Status
 
-- **Code:** to be implemented as part of [hREA codebase](https://github.com/h-rea/hrea)
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** unstarted
-
+Unstarted, implementation TBC
 
 
 
@@ -296,14 +276,13 @@ It should be noted that there are many differing views about how appreciations s
     - `Appreciation.appreciationOf` some `EconomicEvent`
     - `Appreciation.appreciationWith` some `EconomicEvent`
 
-> @sidsthalekar: Potentially, could this be used for non-material wealth like reputation? Validation of any form like claps, likes, ratings etc., which are acknowledgements more than transactions? 
-
 #### Collaborators
 
 We'd love to hear from anyone interested in building this functionality or in creating alternative implementations with different social considerations.
 
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** unstarted, currently low priority
+#### Status
+
+Unstarted, currently low priority.
 
 
 
@@ -325,11 +304,9 @@ Given the way this plays into the social dynamics of the gift economy and contri
     - The recording of `EconomicEvent`s may trigger participants to create `Claim`s
     - Observed `EconomicEvent`s may `settle` the requirements of previously created `Claim`s
 
-#### Collaborators
+#### Status
 
-- **Code:** to be implemented as part of [hREA codebase](https://github.com/h-rea/hrea)
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** unstarted
+Unstarted, currently low priority.
 
 
 
@@ -341,10 +318,6 @@ A dedicated framework DNA for managing agreements between various actors allows 
 
 It also allows for more complex agreement processes or agreement records to be implemented in place of a basic no-frills agreement tracking module. For example, a [conversation for action](#conversations-for-action) module could generate its own agreement data and be used in place of this DNA; or it could be connected via a bridge and simply drive the management of agreement records rather than re-implementing them.
 
-> @fosterlynn: I think this is a pretty loose part of VF and can use some work.  I suspect that others will take on complex agreement logic (including smart contracts).  What we do need in VF is something that acts as an "exchange", bundling commitments that are part of that exchange agreement.  Many other kinds of agreements (like say a value equation, but lots of other things) may be referenced outside of VF with "under".  Given all that, I'd recommend this should be pretty low priority.  Also note that the commitments that are part of an exchange (agreement) are all part of planning, possibly as simple as an order.
->
-> @pospi: makes sense. I think it's good to have this super-simple form as part of the suite- simply so that we have a place to dangle something that semantically means 'agreement' in a note and tag some agents in it.
-
 #### Dependencies
 
 - *agreement* `governs` one or more *observation* modules:
@@ -354,12 +327,9 @@ It also allows for more complex agreement processes or agreement records to be i
     - An `Agreement` may require that `Commmitment`s be logged to indicate that parties are prepared to carry out the required steps
 - Likely depends on [agent relationships](#agent-relationships) in order to manage more complex agreements between groups of participants
 
-#### Collaborators
+#### Status
 
-- **Code:** to be implemented as part of [hREA codebase](https://github.com/h-rea/hrea)
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** public beta
-
+Public beta
 
 
 
@@ -371,21 +341,14 @@ Proposals are a proposed addition to the ValueFlows spec which allows relating a
 
 Rationale for keeping this separate is much the same as for [agreement](#agreement)&mdash; namely, more fluid collaboration across organisational boundaries and an ability to experiment with alternative proposal creation & management workflows.
 
-> @fosterlynn: Thinking about this, it is hard to imagine `Proposal` in a separate app from `Intent`.  But it might make sense if we can't duplicate schemas in different apps. I have general questions about technical constraints on modularizing by feature or use case vs modularizing by data.
->
-> @fosterlynn: Under discussion in VF: the scope of Intent outside of Proposals.
-
 #### Dependencies
 
 - *proposal* `coordinatesActionsWithin` *planning*:
     - A `ProposedIntent` may `publish` any `Intent` considered part of the proposal
 
-#### Collaborators
+#### Status
 
-- **Code:** https://github.com/h-rea/hrea/tree/sprout/happs/proposal
-- **Community:** https://forum.holochain.org/c/projects/holorea/84
-- **Status:** public beta
-
+Public beta
 
 
 
@@ -416,7 +379,9 @@ Despite the importance of this feature it is a low priority for the hREA dev tea
 
 Good places to start searching for common vocabs are https://lov.linkeddata.es/dataset/lov and http://linkeddata.org/data-sets.  Also check out https://www.wikidata.org/wiki/Wikidata:Main_Page.  And there are lots of domain specific ones - the food/ag group has a number identified.
 
-- **Status:** unknown, though some work likely exists
+#### Status
+
+Unknown, though some pre-existing work likely exists.
 
 
 
@@ -436,19 +401,13 @@ Further details will be uncovered naturally as development progresses.
 
 #### Dependencies
 
-- May depend on a [link indexing DNA](#links) for discovering connections between networks.
 - Likely depends on the [specification](#specification) DNAs from different networks in order to discover resource & action types.
 - Will probably also depend on the [observation](#observation) and [planning](#planning) DNAs from other networks in order to explore and make visible their flow data.
 - Depending on the amount of detail desirable in the master flow explorer UI, could bridge to yet more apps to (for example) show the status of agreements between networks by accessing an [agreements](#agreements) DNA.
 
-#### Collaborators
+#### Status
 
-[@pospi](https://github.com/pospi) has a strong interest in assisting with the development of the value flow explorer UI. See [valueflows/#507](https://github.com/valueflows/valueflows/issues/507).
-
-- **Code:** to be implemented as part of [hREA codebase](https://github.com/h-rea/hrea)
-- **Community:** https://chat.holochain.org/appsup/channels/holorea-contributors
-- **Status:** unstarted
-
+Unstarted, implementation TBC.
 
 
 
@@ -481,6 +440,10 @@ Further reading:
 
 - [Observation](#observation) and [specification](#specification) modules
 
+#### Status
+
+Unstarted
+
 
 
 
@@ -508,7 +471,9 @@ Further reading:
 
 [@bhaugen](https://github.com/bhaugen) has a strong interest in consulting on development of this functionality with anyone who is interested in the implementation.
 
-- **Status:** unstarted
+#### Status
+
+Unstarted
 
 
 
@@ -530,12 +495,9 @@ Further reading:
 
 TBC.
 
-#### Collaborators
+#### Status
 
-[@tommycp3](https://github.com/tommycp3) and [@seajones7](https://github.com/seajones7) have both expressed a wish to see this module developed.
-
-- **Status:** unstarted
-
+Unstarted
 
 
 
@@ -545,6 +507,7 @@ TBC.
 #### Description / rationale
 
 A useful component for any collaboration spaces coordinating loosely-trusted parties who may require help in solving disputes from time to time.  We could focus on Alternative Dispute Resolution (ADR).  Alternative Dispute Resolution is an umbrella term for a variety of means designed to assist people and organisations to settle a legal dispute without having to go to court.  The current accepted ADRs are:
+
 * Mediation
 * Conciliation
 * Arbitration
@@ -560,11 +523,9 @@ All these also need to fall under a jurisdiction.
 
 TBC.
 
-#### Collaborators
+#### Status
 
-[@tommycp3](https://github.com/tommycp3) is working on this module along with collaborators at [NXT.Legal](https://www.nxt.legal/).
-
-- **Status:** undergoing initial research & design
+Unstarted
 
 
 
@@ -580,47 +541,10 @@ These are lower-level modules which are not considered part of the hREA componen
 
 
 
-### Personas
-
-#### Description / rationale
-
-The standard Holochain 'Personas & Profiles' hApp should be used to manage an REA agent's profile data- limited to name, image, email address, primary location & other basic fields. No bespoke logic is needed, the app services all needs via its detailed 'fieldspec' API.
-
-#### Dependencies
-
-None.
-
-#### Collaborators
-
-[@philipbeadle](https://github.com/philipbeadle) is currently leading this project as of July 2019.
-
-- **Code:** https://github.com/holochain/personas-profiles
-- **Community:** https://github.com/holochain/personas-profiles/issues
-- **Status:** open beta in tandem with HOLO testnet
 
 
 
 
-### Links
-
-#### Description / rationale
-
-An external "link visibility network" for broadcasting links between hREA (and other) networks. Such a network becomes very important in achieving one of the [ultimate goals](https://medium.com/holochain/holochain-reinventing-applications-d2ac1e4f25ef) of Holochain&mdash; essentially, an ability to discover new content from neighbouring networks and click-to-install specific user interface applications for interacting with it.
-
-Having a public broadcast space for linked REA data also plays a role in ensuring strong ethics and accountability in the value flow models used by different groups. REA itself has no particular ideological leanings, and it is accepted that 'improper' use of REA datasets may arise&mdash; not only can recordings be compromised but the resource flows depicted may omit important details and paint a more sustainable picture than the reality, especially when considering waste or pollution flows. The solution to combat this is visibility of links *entering* such an obfuscated network- this allows participants to spin up 'observation' DNAs around the offending data and 'fill in' the blanks with crowdsourced corrections and additions.
-
-The most likely applicable format for the data in this module is the [XDI standard](https://en.wikipedia.org/wiki/XDI)- many fields of which can be filled in by the Holochain platform request context.
-
-#### Dependencies
-
-- The [hApp Store](https://github.com/holochain/hApp-Store) is needed to provide on-demand installation functionality
-
-#### Collaborators
-
-[@lucksus](https://github.com/lucksus) is very interested in assisting with development of this module.
-
-- **Community:** https://chat.holochain.org/appsup/channels/dev-cross-dna-links
-- **Status:** unstarted
 
 
 
@@ -640,8 +564,10 @@ None.
 [@vanarchist](https://github.com/vanarchist) has been working on a module which uses geoJSON for location data. It uses geohash to group points into buckets to reduce DHT hotspots.
 
 - **Code:** https://github.com/vanarchist/holochain-point-of-interest
-- **Community:** ?
-- **Status:** unknown (contact author)
+
+#### Status
+
+Unknown (contact author)
 
 
 
@@ -662,8 +588,10 @@ Utility zome- most components are going to want such functionality. Integrators 
 
 - **Code:** https://github.com/holochain-open-dev/file-storage-module
     - Older version, originally started by [@RyanHow](https://github.com/RyanHow) (probably abandoned) @ https://github.com/holochain/file-storage-zome
-- **Community:** https://chat.holochain.org/appsup/channels/app-file-storage
-- **Status:** in progress
+
+#### Status
+
+In progress
 
 
 
@@ -674,6 +602,8 @@ Utility zome- most components are going to want such functionality. Integrators 
 
 Similar to the [Holodex](https://github.com/holochain/holodex) written for the Holochain Go prototype. It may be highly advantageous to have a plug-and-play module that can provide high-performance search capabilities over data from other networks so that such functionality does not have to be written within the source DNA each time.
 
+At present, there is indexing functionality included within hREA as locally stored search indexes within each module.
+
 #### Dependencies
 
 None.
@@ -682,8 +612,9 @@ None.
 
 [@willemolding](https://github.com/willemolding/) has expressed an interest on working on this app and essentially packaging up [holochain-collections](https://github.com/willemolding/holochain-collections) for easy integration in other DNAs.
 
-- **Community:** https://chat.holochain.org/appsup/channels/dev-collections
-- **Status:** various experiments ongoing
+#### Status
+
+Various experiments ongoing.
 
 
 
@@ -694,17 +625,19 @@ None.
 
 Pretty much every piece of data in REA needs an ability for participants to comment on it, negotiate & generally discuss things. An abstract "comments" module could easily service this functionality with the correct architecture.
 
+The [Flux codebase](https://github.com/fluxsocial/flux) is likely to provide pluggable commenting functionality as part of their "social toolkit" in the near future, in a format that would be easily combined with hREA's modules.
+
 #### Dependencies
 
 None.
 
 #### Collaborators
 
-[@pospi](https://github.com/pospi) has already started work on this as a learning exercise, but it has been decided that their efforts are better spent on stewarding hREA. The code is being used in [Hylo's backend](https://github.com/Hylozoic/hylo-holo-dnas) reliably. Module needs to be taken over for stewardship elsewhere. *([@lorenjohnson](https://github.com/lorenjohnson)? Perhaps collaboration with [@forcize](https://github.com/forcize), [@delroh](https://github.com/delroh), [@nmitch17](https://github.com/nmitch17) of Humm?)*
+Other than the efforts of Flux, there is also a very outdated but much simpler threaded comments implementation created as a learning exercise [here](https://github.com/pospi/holo-threaded-comments/). It is mentioned as it fills all necessary requirements for this module, namely: an ability to use any arbitrary URI as a comment anchor, and an ability to thread recursively.
 
-- **Code:** https://github.com/pospi/holo-threaded-comments/
-- **Community:** https://github.com/h-rea/ecosystem/issues/1 (awaiting adoption)
-- **Status:** prototype
+#### Status
+
+Experiments ongoing.
 
 
 
@@ -721,7 +654,7 @@ None.
 
 ## UI framework
 
-An important part of the roadmap is migrating all the UIs building value-based Holochain apps toward using GraphQL to interface with the DHT. This enables composition of multiple ValueFlows applications at the UI layer, including implementations authored on other platforms (such as Scuttlebutt and ActivityPub). To quote the OAE description: the goal is to make experimenting with "transparent, democratic, and decentralized organizing" as frictionless as possible.
+An important part of the roadmap is migrating all the UIs building value-based Holochain apps toward using GraphQL to interface with the DHT. This enables composition of multiple ValueFlows applications at the UI layer, including implementations authored on other platforms (such as Scuttlebutt and ActivityPub). To quote the [Open App Ecosystem](https://github.com/pospi/holo-threaded-comments/) description: the goal is to make experimenting with "transparent, democratic, and decentralized organizing" as frictionless as possible.
 
 Some effort needs to be put in to align us all on common UI patterns and reusable UI kits. With so many efforts underway it is hard to know who should take the lead on this.
 
@@ -755,7 +688,7 @@ Another thing to note about UIs is that most groups seem to be focused on React.
 
 
 
-## UI applications
+## UI applications wishlist
 
 These are "end-user facing" applications which could be (and are being) built on top of the hREA DNA modules. Note that they also aim for compatibility with Scuttlebutt, Django and other REA implementations via the `vf-graphql` schema bindings.
 
@@ -836,7 +769,6 @@ These are "runtime" hREA modules which the bulk of participants interact with in
 
 ### Dependent functionality
 
-- Something as detailed in [@lucksus](https://github.com/lucksus)' ultimate goals linked above; probably similar to [Noomap](http://iwg.life/s7foundation/) in appearance and functionality (*Links*)
 - Map interface for authoring and exploring geospatial datasets (no proprietary UI frameworks preferred- use [Leaflet](http://leafletjs.com/) & OpenStreetMap instead of Google Maps!). Ability to share and collaborate on mapping efforts. (*Location Mapping*)
 - File manager for accessing, searching and viewing all files (*File uploads*)
 - A powerful search interface similar to LogStash or GrayLog which redirects to the appropriate app for interacting with matched content (*Indexing*)
