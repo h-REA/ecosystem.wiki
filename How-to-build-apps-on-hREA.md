@@ -1,3 +1,1 @@
-<meta http-equiv="refresh" content="5; url=https://docs.hrea.io">
-
-### redirecting...
+Please see latest developer documentation at https://docs.hrea.io
