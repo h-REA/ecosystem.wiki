@@ -2,6 +2,7 @@ Video walkthroughs, community calls and live project demonstrations.
 
 *(Newest first)*
 
+- [Holochain Ecosystem Session #2](https://www.youtube.com/watch?v=WsIut-gtCvQ) (Oct 2022)
 - [Holochain Ecosystem Session conversation](https://www.youtube.com/watch?v=o4xcaYnI9iY) (Dec 2020)
 - Holochain "modularity hackalong sessions":
     - [UI considerations for agent-centric apps, subjective reputation and price matching](https://www.youtube.com/watch?v=Md1EIH6TB5w) (Aug 2020)
