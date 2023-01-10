@@ -2,6 +2,7 @@ Video walkthroughs, community calls and live project demonstrations.
 
 *(Newest first)*
 
+- [hREA discussed in Holochain AMA No.52](https://youtu.be/yJdByIWBGic?t=2087) (Dec 2022)
 - [Holochain Ecosystem Session #2](https://www.youtube.com/watch?v=WsIut-gtCvQ) (Oct 2022)
 - [Holochain Ecosystem Session conversation](https://www.youtube.com/watch?v=o4xcaYnI9iY) (Dec 2020)
 - Holochain "modularity hackalong sessions":
