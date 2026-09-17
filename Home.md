@@ -4,13 +4,11 @@ hREA is a resource coordination framework on [Holochain](https://holochain.org) 
 
 **This wiki is the "why and who" layer.** It carries the project's context, its history, the reading that shaped it, and who is building on it. It deliberately does not document the API or how to install anything, because that documentation lives with the code and goes stale here.
 
-| You want | Go to |
-|---|---|
-| To build on hREA | [docs.hrea.io](https://docs.hrea.io) and the repository's [`docs/`](https://github.com/h-REA/hREA/tree/sprout/docs) |
-| To compose hREA into your own hApp | [`docs/consuming-a-release.md`](https://github.com/h-REA/hREA/blob/sprout/docs/consuming-a-release.md) |
-| The code | [github.com/h-REA/hREA](https://github.com/h-REA/hREA) |
-| Releases | [the releases page](https://github.com/h-REA/hREA/releases) (the ones prefixed `happ-`) |
-| The ValueFlows vocabulary itself | [valueflo.ws](https://www.valueflo.ws/) |
+- **To build on hREA**: [docs.hrea.io](https://docs.hrea.io) for the GraphQL API, and the repository's [`docs/`](https://github.com/h-REA/hREA/tree/sprout/docs) for everything else.
+- **To compose hREA into your own hApp**: [`docs/consuming-a-release.md`](https://github.com/h-REA/hREA/blob/sprout/docs/consuming-a-release.md).
+- **The code**: [github.com/h-REA/hREA](https://github.com/h-REA/hREA).
+- **Releases**: [the releases page](https://github.com/h-REA/hREA/releases), the ones prefixed `happ-`.
+- **The ValueFlows vocabulary itself**: [valueflo.ws](https://www.valueflo.ws/).
 
 ## Where the project is
 
