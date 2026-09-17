@@ -1,4 +1,8 @@
+# Walkthroughs, presentations and videos
+
 Video walkthroughs, community calls and live project demonstrations.
+
+> **This list stops in December 2022 and is known to be incomplete.** Talks, demos and community calls have happened since, across the 0.3, 0.4 and 0.5 release lines, and none of them are recorded here. If you know of one, please add it or [open an issue](https://github.com/h-REA/hREA/issues) with the link and the date. Checked and left unchanged on 2026-09-16 because nothing newer could be verified.
 
 *(Newest first)*
 
@@ -18,3 +22,7 @@ Video walkthroughs, community calls and live project demonstrations.
     - [General project info session](https://youtu.be/fkvocy6qClk) (May 2020)
 - **[Technical deep dive](https://www.youtube.com/watch?v=CHbl_tHtr3o) of Rust version (Feb 2020)**
 - [Video demo of the prototype](https://youtu.be/4MujZoqZx70) built on Holochain-proto (Apr 2019)
+
+---
+
+*Last reviewed: 2026-09-16.*

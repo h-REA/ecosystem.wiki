@@ -1,4 +1,8 @@
+# REA learning material trove
+
 An (incomplete) consolidation of works relevant to REA accounting, ValueFlows and the various implementations thereof.
+
+> **Link maintenance, 2026-09-16.** Every external link on this page was checked. Where a page had moved, it now points at its new home; where it was gone, it points at an Internet Archive snapshot, which is why some links read `web.archive.org`. Two sources were gone and unarchived, and are named in the text without a link. If you find a link that has rotted since, please fix it or [open an issue](https://github.com/h-REA/hREA/issues).
 
 <!-- MarkdownTOC -->
 
@@ -37,7 +41,7 @@ An (incomplete) consolidation of works relevant to REA accounting, ValueFlows an
 - The [official ValueFlows site](https://valueflo.ws) details the protocol & conceptual overview as well as some examples and use-cases.
 - [What is REA?](http://reatechnology.com/what-is-rea.html) on the REA Technology website provides a good overview from a business perspective, though some terminology is outdated.
 - The [P2P Foundation wiki page on REA](https://wiki.p2pfoundation.net/Resource-Event-Agent_Model)
-- [Understanding the ValueFlows model](https://www.lowimpact.org/value-flows-model-lynn-foster-mikorizal-part-1/) and [How the ValueFlows model can change the world](https://www.lowimpact.org/value-flows-model-lynn-foster-mikorizal-part-2/) (2-part series)
+- [Understanding the ValueFlows model](https://www.lowimpact.org/posts/value-flows-model-lynn-foster-mikorizal-part-1) and [How the ValueFlows model can change the world](https://www.lowimpact.org/posts/value-flows-model-lynn-foster-mikorizal-part-2) (2-part series)
 - A recorded [ValueFlows information session](https://soundcloud.com/pos-pi/valueflows-info-session-scuttlecamp2019) from the inaugral [Scuttlebutt](https://www.scuttlebutt.nz/) camp (audio, 42min)
 
 
@@ -98,7 +102,7 @@ These are public domain systems which implement the ValueFlows protocol.
     - [Module breakdown](https://github.com/h-rea/ecosystem/wiki/Modules-in-the-hREA-framework)
     - [Prototype demo](https://www.youtube.com/watch?v=4MujZoqZx70&feature=youtu.be) (video)
 - [Scuttlebutt (`economic-sentences-graphql`)](https://github.com/open-app/economic-sentences-graphql)
-- [Solid (SolidBase)](https://app.solidbase.info/)
+- [Solid (SolidBase)](https://web.archive.org/web/20210120093104/https://app.solidbase.info/)
 
 
 
@@ -108,7 +112,7 @@ These are public domain systems which implement the ValueFlows protocol.
 
 - List in the [vf-apps readme](https://github.com/valueflows/vf-apps)
 - https://www.workday.com/
-- http://www.fifthseasoncoop.com/
+- https://web.archive.org/web/20220108125920/http://www.fifthseasoncoop.com/
 - [Quick Response Engine](https://en.wikipedia.org/wiki/Quick_Response_Engine), the original prototype built by [@bhaugen](https://github.com/bhaugen) at Bosch. Featured realtime material requirements planning and immediate interactive trouble-shooting of problems.
 
 https://openfoodnetwork.org/ also deserves an honourable mention, as it is an REA-like system.
@@ -125,7 +129,7 @@ These are things that REA accounting can be applied in order to achieve. In most
 
 Open networks of contributors co-creating value, pioneered by Sensorica.
 
-- Fantastic [definition of OVNs](http://valuenetwork.referata.com/wiki/Main_Page) on the ValueNetwork wiki
+- Fantastic [definition of OVNs](https://web.archive.org/web/20220529084808/http://valuenetwork.referata.com/wiki/Main_Page) on the ValueNetwork wiki
 - [Open Value Networks: A Third Coasian Alternative to Firms and Markets](https://drive.google.com/file/d/0BxlqOeaPnXHfTkpPRlFNbzcxR0k/view) (slides)
 
 ### Value Equations
@@ -140,12 +144,12 @@ One possible model for determining exchange rates and value equivalence in REA s
 
 A technique for balancing supply & demand to avoid overproduction.
 
-- [How the signals used by capitalist supply chains could serve a mutual coordination economy](https://blog.p2pfoundation.net/how-the-signals-used-by-capitalist-supply-chains-could-serve-a-mutual-coordination-economy/2016/02/10) (article)
+- [How the signals used by capitalist supply chains could serve a mutual coordination economy](https://blog.p2pfoundation.net/how-the-signals-used-by-capitalist-supply-chains-could-serve-a-mutual-coordination-economy/) (article)
 - [Dependent Demand - a Business Pattern for Balancing Supply and Demand](https://hillside.net/plop/plop97/Proceedings/haugen.pdf) (paper)
 
 ### Others
 
-- [Automatic always up-to-date accounting](https://valueflo.ws/introduction/accounting.html)
+- [Automatic always up-to-date accounting](https://www.valueflo.ws/concepts/accounting/)
 - [Ethics equations](https://www.youtube.com/watch?v=O69MWPHYBL8) (video, 45min)
 
 
@@ -153,7 +157,7 @@ A technique for balancing supply & demand to avoid overproduction.
 
 ## Case studies
 
-- [Local economic development](http://locecon.org/) case studies
+- [Local economic development](https://web.archive.org/web/20210616145422/http://locecon.org/) case studies
     - [more on Mikorizal site](http://mikorizal.org/groups.html)
 - [Sensorica](http://www.sensorica.co/): the world's first *Open Value Network*
     - [on what it means](https://www.youtube.com/watch?v=Ixgp8_B9g5A) (video, 18min)
@@ -170,7 +174,7 @@ A technique for balancing supply & demand to avoid overproduction.
 
 ## Visions of the future
 
-- [P2P Accounting for Planetary Survival](http://commonstransition.org/p2p-accounting-for-planetary-survival/) (report)
+- [P2P Accounting for Planetary Survival](https://web.archive.org/web/20220118035212/http://commonstransition.org/p2p-accounting-for-planetary-survival/) (report)
 - [Value in the Commons Economy: Developments in Open and Contributory Value Accounting](https://www.boell.de/en/2017/02/01/value-commons-economy-developments-open-and-contributory-value-accounting) (report)
 - [Accounting for a New Economy](https://sites.google.com/site/economicgroups/neweconomy) (article)
 - [Accounting for good: Ending money and creating resilient communities](https://docs.google.com/presentation/d/1qpjqBv4dU4J7FxWTacFKfu-XqnsOx5GRYF58z9VKSMs/edit) (slides & notes)
@@ -184,14 +188,14 @@ A technique for balancing supply & demand to avoid overproduction.
 ### System designs & technical explorations
 
 - [A minimal bottom-up P2P economic system](https://docs.google.com/document/d/1fNcmyzol72FctBbF3Nh8gLoRj6UbL9CnqLM2F7iuF2o/edit#heading=h.3scqy3a7w6uv) (document)
-- ValueFlows as an [economic sentence structure](https://ivanminutillo.com/2018/10/14/an-enconomic-markdown/), and [possible UI/UX](https://cryptpad.fr/pad/#/2/pad/view/64P7o1b-7n8WCppvlhlHoC6xqs6TYqgfuQsE7rrMxn8/) to fit
+- ValueFlows as an economic sentence structure (Ivan Minutillo's post is gone and was never archived), and [possible UI/UX](https://cryptpad.fr/pad/#/2/pad/view/64P7o1b-7n8WCppvlhlHoC6xqs6TYqgfuQsE7rrMxn8/) to fit
 - Sensorica's [OVN 3.0](https://docs.google.com/document/d/1QX2TK_UaQhSQubp01fByk6_Ruxae7pY8rJ_pWt2xut4/edit) proposal and [technical designs](https://docs.google.com/document/d/1tQXSUid9dvjz8IJ6sM-l77sinR3CPaR6y027lVrlEio/edit)
 
 
 ### Warnings & words of caution
 
 - [ValueFlows, Responsible Technology & Indigenous Wisdom](https://docs.google.com/presentation/d/1qPlu9Z-UJYtoCjpTbCFMyhm74vNPRNlYsWgOmDqhbJY/edit)
-- [Open Value Networks: a Panopticon for Makers](https://larszimmermann.de/open-value-networks-a-panopticon-for-makers/)
+- [Open Value Networks: a Panopticon for Makers](https://web.archive.org/web/20211026160508/https://larszimmermann.de/open-value-networks-a-panopticon-for-makers/)
 
 
 
@@ -220,10 +224,10 @@ A technique for balancing supply & demand to avoid overproduction.
 Some REA-based systems feature publicly available datasets which can be used on other platforms, especially at the *Recipe* and *Knowledge* layers.
 
 - Sensorica:
-    - [Types of resources](http://nrp.sensorica.co/accounting/resources/) traded in Sensorica's contributory economy
-    - A [recipe for building a wind turbine](http://nrp.webfactional.com/accounting/xbomfg/16/)
-        - A [plan generated from that recipe](http://nrp.webfactional.com/accounting/order-schedule/7/)
-    - A [budgeting process](http://nrp.sensorica.co/accounting/process/1114/)
+    - [Types of resources](https://web.archive.org/web/20211019213638/http://nrp.sensorica.co/accounting/resources/) traded in Sensorica's contributory economy
+    - A [recipe for building a wind turbine](https://web.archive.org/web/20210126082951/http://nrp.webfactional.com/accounting/xbomfg/16/)
+        - A [plan generated from that recipe](https://web.archive.org/web/20190822202020/http://nrp.webfactional.com/accounting/order-schedule/7/)
+    - A budgeting process (this page is gone and was never archived)
     - *...and many more!*
 
 
@@ -233,16 +237,16 @@ Some REA-based systems feature publicly available datasets which can be used on 
 
 These projects have no official affiliation with REA accounting or the ValueFlows protocol, but have been explored in the context of REA and could provide mutually beneficial features.
 
-- [Conversations for Action](https://valueflo.ws/introduction/cfa.html)- a structured grammar for forming agreements ([possible revisions](https://github.com/valueflows/forum.valueflo.ws/issues/131))
+- [Conversations for Action](https://www.valueflo.ws/concepts/cfa/)- a structured grammar for forming agreements ([possible revisions](https://github.com/valueflows/forum.valueflo.ws/issues/131))
 - Compositional smart contracts: creating composable legal frameworks
     - [General overview](https://www.microsoft.com/en-us/research/publication/composing-contracts-an-adventure-in-financial-engineering/) from Microsoft (paper)
     - [Compositional contract specification for REA](https://www.academia.edu/2667600/Compositional_contract_specification_for_REA) (paper)
-    - [Structured REA contracts](http://www.itu.dk/people/kasper/REA2004/pospapers/KasperOsterbye.pdf) (paper)
+    - [Structured REA contracts](https://web.archive.org/web/20190917132351/http://www.itu.dk/people/kasper/REA2004/pospapers/KasperOsterbye.pdf) (paper)
 - The [MetaIntegral](https://www.metaintegral.com/) impact assessment framework are actively exploring ways to derive their qualitative metrics from quantitative REA data
 - [Rapid Sensemaking Framework](https://github.com/rapid-sensemaking-framework/noflo-rsf#non-technical-overview) has a lot of commonalities and some overlap with ValueFlows, particularly `Process`es and `Recipe`s.
 - [Modular Organizing Terminology](https://github.com/gcassel/Modular-Organizing-Terminology) intends to facilitate useful communication, coordination and collaboration in diverse social contexts without requiring potentially noisy complexity or specificity.
 - [Kinpesa: a system for building reciprocity games](https://github.com/utunga/thankful/blob/master/doc/theory.md) outlines a framework for an abundance economy based on gifting, which focuses on de-leveraging debt and could be built on top of REA data
-- A [great list of value accounting initiatives](https://docs.google.com/document/d/1UK9eWFjQRbGtF7wAMBNyntT7kZNpvSIe5cSY_VAuE0Q/edit)
+- A [great list of value accounting initiatives](https://web.archive.org/web/20240507045836/https://docs.google.com/document/d/1UK9eWFjQRbGtF7wAMBNyntT7kZNpvSIe5cSY_VAuE0Q/edit)
 - Another [list of economic experiments](http://mikorizal.org/links.html) on the Mikorizal site
 
 
@@ -251,4 +255,8 @@ These projects have no official affiliation with REA accounting or the ValueFlow
 - Official [ValueFlows chat group](https://gitter.im/valueflows/welcome)
 - [Open App Ecosystem](https://www.loomio.org/g/exAKrBUp/open-app-ecosystem) Loomio group (broader discussion of projects involved with the creation of independent economic networks)
 - The `#valueflows` channel on [Scuttlebutt](https://www.scuttlebutt.nz/)
-- The [hREA project section](https://forum.holochain.org/c/projects/holorea) on the Holochain forum
+- The [hREA project section](https://web.archive.org/web/20191215160546/https://forum.holochain.org/c/projects/holorea) on the Holochain forum
+
+---
+
+*Last reviewed: 2026-09-16.*
